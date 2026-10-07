@@ -1,0 +1,350 @@
+{
+  "desktop": {
+    "name": "Desktop",
+    "qty": "1 piece",
+    "spec": "1600 × 800 × 30 mm furniture board with an oak look. Underside at h 720. The pedestals screw into it from inside; the centre module hangs from it on six corner brackets.",
+    "links": [
+      {
+        "store": "Ozon",
+        "query": "столешница 1600x800",
+        "url": "https://www.ozon.ru/search/?text=%D1%81%D1%82%D0%BE%D0%BB%D0%B5%D1%88%D0%BD%D0%B8%D1%86%D0%B0%201600x800"
+      },
+      {
+        "store": "WB",
+        "query": "столешница 1600x800",
+        "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=%D1%81%D1%82%D0%BE%D0%BB%D0%B5%D1%88%D0%BD%D0%B8%D1%86%D0%B0%201600x800"
+      }
+    ]
+  },
+  "pedestal": {
+    "name": "Drawer pedestal",
+    "qty": "2 pieces",
+    "spec": "Ready-made, up to 480 wide and 600 deep, set 20 mm back from the front edge. Total height must be exactly 720 (adjust the feet or add a plinth). Left pedestal 4 drawers, right 3.",
+    "links": [
+      {
+        "store": "Ozon",
+        "query": "тумба с ящиками высота 70 см",
+        "url": "https://www.ozon.ru/search/?text=%D1%82%D1%83%D0%BC%D0%B1%D0%B0%20%D1%81%20%D1%8F%D1%89%D0%B8%D0%BA%D0%B0%D0%BC%D0%B8%20%D0%B2%D1%8B%D1%81%D0%BE%D1%82%D0%B0%2070%20%D1%81%D0%BC"
+      },
+      {
+        "store": "WB",
+        "query": "тумба с ящиками 70 см",
+        "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=%D1%82%D1%83%D0%BC%D0%B1%D0%B0%20%D1%81%20%D1%8F%D1%89%D0%B8%D0%BA%D0%B0%D0%BC%D0%B8%2070%20%D1%81%D0%BC"
+      }
+    ]
+  },
+  "cheek": {
+    "name": "Cheek P1, plywood 18 mm",
+    "qty": "2 pieces, mirror pair",
+    "spec": "780 × 720 × 18. Carries pivot P1 at (d 420, h 650), P2 at (d 420, h 580), the gas-spring T-nut at (d 480, h 160), the lock pad, the pedal slide and two connector bolts into the pedestal. Drill both as one stack.",
+    "links": [
+      {
+        "store": "Ozon",
+        "query": "фанера ФК 18 мм",
+        "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B0%D0%BD%D0%B5%D1%80%D0%B0%20%D0%A4%D0%9A%2018%20%D0%BC%D0%BC"
+      },
+      {
+        "store": "Ozon",
+        "query": "стяжка межсекционная",
+        "url": "https://www.ozon.ru/search/?text=%D1%81%D1%82%D1%8F%D0%B6%D0%BA%D0%B0%20%D0%BC%D0%B5%D0%B6%D1%81%D0%B5%D0%BA%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F"
+      }
+    ]
+  },
+  "backpanel": {
+    "name": "Back panel P2, plywood 18 mm",
+    "qty": "1 piece",
+    "spec": "604 × 720 × 18 between the cheeks at d 762 to 780, held by ten 7×50 confirmats. Stow catches at h 250, brace hinge knuckle at h 43, Ø60 cable grommet at (x 100, h 600).",
+    "links": [
+      {
+        "store": "Ozon",
+        "query": "фанера ФК 18 мм",
+        "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B0%D0%BD%D0%B5%D1%80%D0%B0%20%D0%A4%D0%9A%2018%20%D0%BC%D0%BC"
+      },
+      {
+        "store": "Ozon",
+        "query": "конфирмат 7x50",
+        "url": "https://www.ozon.ru/search/?text=%D0%BA%D0%BE%D0%BD%D1%84%D0%B8%D1%80%D0%BC%D0%B0%D1%82%207x50"
+      },
+      {
+        "store": "Ozon",
+        "query": "заглушка кабельная 60 мм",
+        "url": "https://www.ozon.ru/search/?text=%D0%B7%D0%B0%D0%B3%D0%BB%D1%83%D1%88%D0%BA%D0%B0%20%D0%BA%D0%B0%D0%B1%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%2060%20%D0%BC%D0%BC"
+      }
+    ]
+  },
+  "arm": {
+    "name": "Arm A1, aluminium flat bar 40 × 8 × 520",
+    "qty": "4 pieces",
+    "spec": "Pivot clearance holes Ø14 at 35 and 485 (450 centre to centre). Flange-bolt holes Ø6.5 at 12.5, 57.5, 462.5 and 507.5. Upper arms only: Ø8.5 stud hole at 155 and Ø12.5 plunger hole at 335.",
+    "links": [
+      {
+        "store": "Ozon",
+        "query": "полоса алюминиевая 40x8",
+        "url": "https://www.ozon.ru/search/?text=%D0%BF%D0%BE%D0%BB%D0%BE%D1%81%D0%B0%20%D0%B0%D0%BB%D1%8E%D0%BC%D0%B8%D0%BD%D0%B8%D0%B5%D0%B2%D0%B0%D1%8F%2040x8"
+      },
+      {
+        "store": "AliExpress",
+        "query": "aluminum flat bar 40x8",
+        "url": "https://aliexpress.ru/wholesale?SearchText=aluminum%20flat%20bar%2040x8"
+      }
+    ]
+  },
+  "bearing": {
+    "name": "KFL000 flange bearing, 10 mm bore",
+    "qty": "8 pieces",
+    "spec": "Zinc housing, 45 mm bolt spacing, bolted to each arm end with two M6×20 and nylon nuts, housing toward the cheek. Its set screws lock onto the stub bolt; the arm turns on the balls.",
+    "links": [
+      {
+        "store": "AliExpress",
+        "query": "KFL000",
+        "url": "https://aliexpress.ru/wholesale?SearchText=KFL000"
+      },
+      {
+        "store": "Ozon",
+        "query": "подшипник KFL000",
+        "url": "https://www.ozon.ru/search/?text=%D0%BF%D0%BE%D0%B4%D1%88%D0%B8%D0%BF%D0%BD%D0%B8%D0%BA%20KFL000"
+      },
+      {
+        "store": "Ozon",
+        "query": "болт М6х20 с гайкой",
+        "url": "https://www.ozon.ru/search/?text=%D0%B1%D0%BE%D0%BB%D1%82%20%D0%9C6%D1%8520%20%D1%81%20%D0%B3%D0%B0%D0%B9%D0%BA%D0%BE%D0%B9"
+      }
+    ]
+  },
+  "stub": {
+    "name": "Pivot stub, M10",
+    "qty": "8 stubs",
+    "spec": "Cheek side: countersunk M10×100 through the cheek, fender washer, nut tightened hard, 30 mm coupling nut as spacer, bearing with arm, washer, nylon lock nut. Tray side: M10×70 the same way, from the plate outward.",
+    "links": [
+      {
+        "store": "Ozon",
+        "query": "болт М10х100 потайной",
+        "url": "https://www.ozon.ru/search/?text=%D0%B1%D0%BE%D0%BB%D1%82%20%D0%9C10%D1%85100%20%D0%BF%D0%BE%D1%82%D0%B0%D0%B9%D0%BD%D0%BE%D0%B9"
+      },
+      {
+        "store": "Ozon",
+        "query": "гайка соединительная М10 30 мм",
+        "url": "https://www.ozon.ru/search/?text=%D0%B3%D0%B0%D0%B9%D0%BA%D0%B0%20%D1%81%D0%BE%D0%B5%D0%B4%D0%B8%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%9C10%2030%20%D0%BC%D0%BC"
+      },
+      {
+        "store": "Ozon",
+        "query": "гайка М10 с нейлоновым кольцом",
+        "url": "https://www.ozon.ru/search/?text=%D0%B3%D0%B0%D0%B9%D0%BA%D0%B0%20%D0%9C10%20%D1%81%20%D0%BD%D0%B5%D0%B9%D0%BB%D0%BE%D0%BD%D0%BE%D0%B2%D1%8B%D0%BC%20%D0%BA%D0%BE%D0%BB%D1%8C%D1%86%D0%BE%D0%BC"
+      }
+    ]
+  },
+  "spring": {
+    "name": "Gas spring 150 N",
+    "qty": "2 pieces",
+    "spec": "550 mm extended, 200 stroke, M8 ball ends. Lower stud in an M8 T-nut at (d 480, h 160), upper stud on the upper arm 120 mm from P1. Length 522 at game, 374 at dead centre, 402 at stow, so it holds the tray at either end.",
+    "links": [
+      {
+        "store": "AliExpress",
+        "query": "gas spring 550mm 150N ball",
+        "url": "https://aliexpress.ru/wholesale?SearchText=gas%20spring%20550mm%20150N%20ball"
+      },
+      {
+        "store": "Ozon",
+        "query": "газовая пружина 150N 550 мм",
+        "url": "https://www.ozon.ru/search/?text=%D0%B3%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D1%80%D1%83%D0%B6%D0%B8%D0%BD%D0%B0%20150N%20550%20%D0%BC%D0%BC"
+      },
+      {
+        "store": "Ozon",
+        "query": "гайка забивная М8",
+        "url": "https://www.ozon.ru/search/?text=%D0%B3%D0%B0%D0%B9%D0%BA%D0%B0%20%D0%B7%D0%B0%D0%B1%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F%20%D0%9C8"
+      }
+    ]
+  },
+  "plunger": {
+    "name": "Index plunger M12",
+    "qty": "2 pieces",
+    "spec": "Knob with rest-position lock, Ø8 pin. Through the upper arm 300 mm from P1, pin toward the cheek, knob toward you. Engages 6 to 8 mm into the lock pad at game.",
+    "links": [
+      {
+        "store": "AliExpress",
+        "query": "index plunger M12 knob",
+        "url": "https://aliexpress.ru/wholesale?SearchText=index%20plunger%20M12%20knob"
+      },
+      {
+        "store": "Ozon",
+        "query": "фиксатор пружинный индексный",
+        "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B8%D0%BA%D1%81%D0%B0%D1%82%D0%BE%D1%80%20%D0%BF%D1%80%D1%83%D0%B6%D0%B8%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B8%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%D0%BD%D1%8B%D0%B9"
+      }
+    ]
+  },
+  "lockpad": {
+    "name": "Lock pad",
+    "qty": "2 pieces",
+    "spec": "Two 18 mm plywood squares 80 × 80 glued to 36 mm, plus a 40 × 40 × 2 steel plate, centred at (d 120, h 650) on each cheek. The pin hole is drilled at fit-up with the tray locked.",
+    "links": [
+      {
+        "store": "Ozon",
+        "query": "пластина крепёжная 40x40",
+        "url": "https://www.ozon.ru/search/?text=%D0%BF%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D0%BD%D0%B0%20%D0%BA%D1%80%D0%B5%D0%BF%D1%91%D0%B6%D0%BD%D0%B0%D1%8F%2040x40"
+      },
+      {
+        "store": "Ozon",
+        "query": "саморез 4x50",
+        "url": "https://www.ozon.ru/search/?text=%D1%81%D0%B0%D0%BC%D0%BE%D1%80%D0%B5%D0%B7%204x50"
+      }
+    ]
+  },
+  "pinblock": {
+    "name": "Pin block",
+    "qty": "2 pieces",
+    "spec": "Plywood 18, 80 × 60, screwed under the desktop at d 0 to 60 over each pin. The platform’s two M8 pins rise 12 mm into Ø9 holes, drilled by transfer.",
+    "links": [
+      {
+        "store": "Ozon",
+        "query": "вставка резьбовая М8 для дерева",
+        "url": "https://www.ozon.ru/search/?text=%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%80%D0%B5%D0%B7%D1%8C%D0%B1%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%9C8%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B0"
+      },
+      {
+        "store": "Ozon",
+        "query": "саморез 4x35",
+        "url": "https://www.ozon.ru/search/?text=%D1%81%D0%B0%D0%BC%D0%BE%D1%80%D0%B5%D0%B7%204x35"
+      }
+    ]
+  },
+  "trayplate": {
+    "name": "Tray side plate P3",
+    "qty": "2 pieces",
+    "spec": "Plywood 18, 320 × 150. Pivot holes Ø10.5 at 240 from the front, 50 and 120 from the top, countersunk inside. Strike plate on the rear edge, 77 from the top.",
+    "links": [
+      {
+        "store": "Ozon",
+        "query": "фанера ФК 18 мм",
+        "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B0%D0%BD%D0%B5%D1%80%D0%B0%20%D0%A4%D0%9A%2018%20%D0%BC%D0%BC"
+      },
+      {
+        "store": "Ozon",
+        "query": "магнитная защелка усиленная",
+        "url": "https://www.ozon.ru/search/?text=%D0%BC%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%D0%BD%D0%B0%D1%8F%20%D0%B7%D0%B0%D1%89%D0%B5%D0%BB%D0%BA%D0%B0%20%D1%83%D1%81%D0%B8%D0%BB%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F"
+      }
+    ]
+  },
+  "platform": {
+    "name": "Platform P4",
+    "qty": "1 piece",
+    "spec": "Two 18 mm layers glued to 412 × 300 × 36, flush with the plates’ tops, held with 8 confirmats. The wheel clamps to its front edge. M8 inserts with 12 mm pins sit 40 from the sides, 15 from the rear.",
+    "links": [
+      {
+        "store": "Ozon",
+        "query": "фанера ФК 18 мм",
+        "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B0%D0%BD%D0%B5%D1%80%D0%B0%20%D0%A4%D0%9A%2018%20%D0%BC%D0%BC"
+      },
+      {
+        "store": "Ozon",
+        "query": "клей ПВА столярный D3",
+        "url": "https://www.ozon.ru/search/?text=%D0%BA%D0%BB%D0%B5%D0%B9%20%D0%9F%D0%92%D0%90%20%D1%81%D1%82%D0%BE%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B9%20D3"
+      }
+    ]
+  },
+  "wheel": {
+    "name": "PXN V10 wheel base and rim",
+    "qty": "1 set",
+    "spec": "About 270 × 280 × 249 mm and 2.9 kg, 270° or 900° rotation, force feedback. Clamped to the platform edge with its own two clamps. The rim centre lands at about h 850 in game mode.",
+    "links": [
+      {
+        "store": "Ozon",
+        "query": "PXN V10 руль",
+        "url": "https://www.ozon.ru/search/?text=PXN%20V10%20%D1%80%D1%83%D0%BB%D1%8C"
+      },
+      {
+        "store": "WB",
+        "query": "PXN V10",
+        "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=PXN%20V10"
+      },
+      {
+        "store": "AliExpress",
+        "query": "PXN V10",
+        "url": "https://aliexpress.ru/wholesale?SearchText=PXN%20V10"
+      }
+    ]
+  },
+  "pedals": {
+    "name": "PXN V10 pedals",
+    "qty": "1 set",
+    "spec": "Three-pedal unit from the V10 bundle. Heel edge 40 mm from the sled front, held by two plywood cleats and a velcro strap. Brake force goes through the sled into the brace and the back panel.",
+    "links": [
+      {
+        "store": "Ozon",
+        "query": "PXN V10 педали",
+        "url": "https://www.ozon.ru/search/?text=PXN%20V10%20%D0%BF%D0%B5%D0%B4%D0%B0%D0%BB%D0%B8"
+      },
+      {
+        "store": "Ozon",
+        "query": "стяжка липучка 25 мм",
+        "url": "https://www.ozon.ru/search/?text=%D1%81%D1%82%D1%8F%D0%B6%D0%BA%D0%B0%20%D0%BB%D0%B8%D0%BF%D1%83%D1%87%D0%BA%D0%B0%2025%20%D0%BC%D0%BC"
+      }
+    ]
+  },
+  "sled": {
+    "name": "Pedal sled",
+    "qty": "1 piece",
+    "spec": "Base 542 × 480 and two rails 480 × 60 in plywood 18, rear cleat, rubber mat on top, toe loop at the front. Rides at h 25 to 43 and travels 260 mm: d 260 to 740 parked, d 0 to 480 in game.",
+    "links": [
+      {
+        "store": "WB",
+        "query": "коврик резиновый противоскользящий",
+        "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=%D0%BA%D0%BE%D0%B2%D1%80%D0%B8%D0%BA%20%D1%80%D0%B5%D0%B7%D0%B8%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D1%82%D0%B8%D0%B2%D0%BE%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%B7%D1%8F%D1%89%D0%B8%D0%B9"
+      },
+      {
+        "store": "Ozon",
+        "query": "стропа 25 мм",
+        "url": "https://www.ozon.ru/search/?text=%D1%81%D1%82%D1%80%D0%BE%D0%BF%D0%B0%2025%20%D0%BC%D0%BC"
+      }
+    ]
+  },
+  "slides": {
+    "name": "Drawer slides 450 mm",
+    "qty": "1 pair",
+    "spec": "Ball-bearing, full extension, 45 mm tall. Fixed members on the cheeks at d 290 to 740, centre h 45; inner members on the sled rails. Closed means parked.",
+    "links": [
+      {
+        "store": "Ozon",
+        "query": "направляющие шариковые 450 мм полного выдвижения",
+        "url": "https://www.ozon.ru/search/?text=%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D1%8F%D1%8E%D1%89%D0%B8%D0%B5%20%D1%88%D0%B0%D1%80%D0%B8%D0%BA%D0%BE%D0%B2%D1%8B%D0%B5%20450%20%D0%BC%D0%BC%20%D0%BF%D0%BE%D0%BB%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B2%D1%8B%D0%B4%D0%B2%D0%B8%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F"
+      }
+    ]
+  },
+  "brace": {
+    "name": "Brace P11",
+    "qty": "1 piece",
+    "spec": "Plywood 18, 300 × 272, hinged to the back panel with a 300 mm piano hinge (knuckle at h 43). Two 25 mm rubber feet under the tip, a Ø20 bumper on the tip, and a flush cup washer that meets the panel magnet when folded up.",
+    "links": [
+      {
+        "store": "Ozon",
+        "query": "петля рояльная 300 мм",
+        "url": "https://www.ozon.ru/search/?text=%D0%BF%D0%B5%D1%82%D0%BB%D1%8F%20%D1%80%D0%BE%D1%8F%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20300%20%D0%BC%D0%BC"
+      },
+      {
+        "store": "Ozon",
+        "query": "ножка резиновая 25 мм",
+        "url": "https://www.ozon.ru/search/?text=%D0%BD%D0%BE%D0%B6%D0%BA%D0%B0%20%D1%80%D0%B5%D0%B7%D0%B8%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%2025%20%D0%BC%D0%BC"
+      },
+      {
+        "store": "Ozon",
+        "query": "магнит неодимовый с зенковкой 20 мм",
+        "url": "https://www.ozon.ru/search/?text=%D0%BC%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%20%D0%BD%D0%B5%D0%BE%D0%B4%D0%B8%D0%BC%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%81%20%D0%B7%D0%B5%D0%BD%D0%BA%D0%BE%D0%B2%D0%BA%D0%BE%D0%B9%2020%20%D0%BC%D0%BC"
+      }
+    ]
+  },
+  "catch": {
+    "name": "Stow catch and bumpers",
+    "qty": "2 catches, 4 bumpers",
+    "spec": "Surface-mounted magnetic catches (6 kg pull or more) at h 250 on the back panel with strike plates on the tray. Four Ø20 × 10 rubber bumpers at h 200 and 300 set the 10 mm parking gap.",
+    "links": [
+      {
+        "store": "Ozon",
+        "query": "магнитная защелка усиленная",
+        "url": "https://www.ozon.ru/search/?text=%D0%BC%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%D0%BD%D0%B0%D1%8F%20%D0%B7%D0%B0%D1%89%D0%B5%D0%BB%D0%BA%D0%B0%20%D1%83%D1%81%D0%B8%D0%BB%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F"
+      },
+      {
+        "store": "Ozon",
+        "query": "демпфер мебельный самоклеящийся",
+        "url": "https://www.ozon.ru/search/?text=%D0%B4%D0%B5%D0%BC%D0%BF%D1%84%D0%B5%D1%80%20%D0%BC%D0%B5%D0%B1%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B0%D0%BC%D0%BE%D0%BA%D0%BB%D0%B5%D1%8F%D1%89%D0%B8%D0%B9%D1%81%D1%8F"
+      }
+    ]
+  }
+}
