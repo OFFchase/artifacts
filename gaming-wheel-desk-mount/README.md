@@ -6,9 +6,9 @@ A desk with drawers that hides a PXN V10 racing wheel and its pedals. The wheel 
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Interactive 3D model (three.js r128 from cdnjs). Orbit, zoom, Work/Game animation, "See inside", tap a part for spec and marketplace links. Single file, open directly in a browser. |
+| `index.html` | Interactive 3D model (three.js r128 from cdnjs). Orbit, zoom, Work/Game animation, "See inside", tap a part for spec and marketplace links, untick a part to hide it. English or Russian (EN/RU switch; `?lang=ru` in the URL opens it in Russian). Single file, open directly in a browser. |
 | `BUILD.md` | Key dimensions, cut list, hardware schedule and coordinates, condensed from the build document. |
-| `parts.json` | The part catalogue used by the model: name, quantity, spec and resolved search URLs. |
+| `parts.json` | The part catalogue used by the model: name, quantity, spec and resolved search URLs, with the Russian text under `ru` (and `query_ru`/`url_ru` where the Russian search differs). |
 
 ## Live versions
 
