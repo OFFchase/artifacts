@@ -1,0 +1,14 @@
+{
+  "name": "artifacts",
+  "private": true,
+  "type": "module",
+  "description": "Static site that lists the artifacts in this repository and opens them in place.",
+  "scripts": {
+    "build": "node scripts/build-manifest.mjs",
+    "start": "node scripts/build-manifest.mjs && node scripts/serve.mjs",
+    "previews": "node scripts/capture-previews.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.1"
+  }
+}
