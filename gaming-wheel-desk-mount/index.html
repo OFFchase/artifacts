@@ -49,27 +49,44 @@ main{padding:12px 16px 24px;max-width:860px;}
 #links{display:flex;flex-wrap:wrap;gap:8px;}
 #links a{display:inline-block;padding:7px 12px;border-radius:999px;background:var(--accent-soft);color:var(--text);text-decoration:none;font-size:14px;border:1px solid transparent;}
 #links a:hover,#links a:focus-visible{border-color:var(--accent);}
+#lang{margin-left:auto;align-self:center;display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--panel);}
+#lang button{border:0;background:none;padding:4px 11px;font-size:13px;font-weight:500;color:var(--muted);}
+#lang button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-text);}
+@media (max-width:640px){ header h1{flex:1 1 0;} #lang{order:1;align-self:flex-start;} header p{order:2;flex-basis:100%;} }
 #chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;}
-#chips button{font-size:13px;padding:6px 11px;background:var(--chip);}
-#chips button.on{background:var(--chip-on);color:var(--chip-on-text);border-color:var(--chip-on);}
+/* a part pill: visibility checkbox + name button that selects the part */
+.chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--chip);color:var(--text);}
+.chip label{display:flex;align-items:center;padding:7px 2px 7px 10px;cursor:pointer;}
+.chip input{margin:0;width:15px;height:15px;accent-color:var(--accent);cursor:pointer;}
+.chip input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.chip button{font-size:13px;padding:6px 12px 6px 6px;border:0;background:none;color:inherit;}
+.chip.on{background:var(--chip-on);color:var(--chip-on-text);border-color:var(--chip-on);}
+.chip.on input{accent-color:var(--chip-on-text);}
+.chip.off button{color:var(--muted);text-decoration:line-through;}
+.chip.on.off button{color:var(--chip-on-text);opacity:.75;}
+#showAll{font-size:13px;padding:6px 12px;background:none;border-style:dashed;}
 #hint{color:var(--muted);font-size:13px;margin:10px 0 0;}
 @media (prefers-reduced-motion: reduce){ #slider{transition:none;} }
 </style>
 </head>
 <body>
 <header>
-  <h1>Hidden wheel desk, 3D model</h1>
-  <p>Drag to orbit, pinch or scroll to zoom, tap any part for its spec and where to buy it.</p>
+  <h1 data-i18n="title">Hidden wheel desk, 3D model</h1>
+  <p data-i18n="lead">Drag to orbit, pinch or scroll to zoom, tap any part for its spec and where to buy it.</p>
+  <div id="lang" role="group" aria-label="Language" data-i18n-aria="lang">
+    <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="ru" lang="ru" aria-pressed="false">RU</button>
+  </div>
 </header>
 
 <div id="stage">
-  <canvas id="c" tabindex="0" aria-label="3D model of the desk"></canvas>
+  <canvas id="c" tabindex="0" aria-label="3D model of the desk" data-i18n-aria="canvas"></canvas>
   <div id="phase">Work mode</div>
   <div id="bar">
-    <button id="btnWork" class="on" type="button">Work mode</button>
-    <button id="btnGame" type="button">Game mode</button>
-    <input id="slider" type="range" min="0" max="1000" value="0" step="1" aria-label="Work to game position">
-    <label class="tog"><input id="xray" type="checkbox"> See inside</label>
+    <button id="btnWork" class="on" type="button" data-i18n="work">Work mode</button>
+    <button id="btnGame" type="button" data-i18n="game">Game mode</button>
+    <input id="slider" type="range" min="0" max="1000" value="0" step="1" aria-label="Work to game position" data-i18n-aria="slider">
+    <label class="tog"><input id="xray" type="checkbox"> <span data-i18n="xray">See inside</span></label>
   </div>
 </div>
 
@@ -80,15 +97,107 @@ main{padding:12px 16px 24px;max-width:860px;}
     <p class="spec" id="pspec">Every panel, arm, bearing, spring and lock is drawn to size. Select a part in the model or from the list below to see what it is and the marketplace searches for it.</p>
     <div id="links"></div>
   </section>
-  <nav id="chips" aria-label="Parts"></nav>
-  <p id="hint">Game mode: the wheel tray swings forward and locks, then the pedal sled comes out and the brace drops. Materials are drawn as they look: birch plywood, oak worktop, white laminate, aluminium, zinc, black plastic and rubber.</p>
+  <nav id="chips" aria-label="Parts" data-i18n-aria="parts"></nav>
+  <p id="hint" data-i18n="hint">Untick a part to hide it from the model. Game mode: the wheel tray swings forward and locks, then the pedal sled comes out and the brace drops. Materials are drawn as they look: birch plywood, oak worktop, white laminate, aluminium, zinc, black plastic and rubber.</p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
 'use strict';
-if(!window.THREE){ document.getElementById('pspec').textContent='The 3D library did not load. Check the connection and reload.'; return; }
+
+/* ---------- language ---------- */
+const I18N = {
+  en: {
+    title: 'Hidden wheel desk, 3D model',
+    lead: 'Drag to orbit, pinch or scroll to zoom, tap any part for its spec and where to buy it.',
+    lang: 'Language',
+    canvas: '3D model of the desk',
+    work: 'Work mode',
+    game: 'Game mode',
+    slider: 'Work to game position',
+    xray: 'See inside',
+    parts: 'Parts',
+    pickTitle: 'Tap a part',
+    pickQty: 'The model is built from the dimensions in the build document.',
+    pickSpec: 'Every panel, arm, bearing, spring and lock is drawn to size. Select a part in the model or from the list below to see what it is and the marketplace searches for it.',
+    qty: 'Quantity: ',
+    show: n => 'Show ' + n,
+    showAll: 'Show all parts',
+    hint: 'Untick a part to hide it from the model. Game mode: the wheel tray swings forward and locks, then the pedal sled comes out and the brace drops. Materials are drawn as they look: birch plywood, oak worktop, white laminate, aluminium, zinc, black plastic and rubber.',
+    noLib: 'The 3D library did not load. Check the connection and reload.',
+    phase: {
+      work: 'Work mode: wheel and pedals parked',
+      game: 'Game mode: tray locked, brace down',
+      tray: 'Tray swinging on the parallelogram',
+      sled: 'Pedal sled sliding out',
+      brace: 'Brace dropping'
+    }
+  },
+  ru: {
+    title: 'Стол со скрытым рулём, 3D-\u2060модель', /* word joiner: no line break after the hyphen */
+    lead: 'Перетаскивайте, чтобы вращать, сводите пальцы или крутите колесо мыши для масштаба, нажмите на деталь, чтобы увидеть её характеристики и где её купить.',
+    lang: 'Язык',
+    canvas: '3D-модель стола',
+    work: 'Рабочий режим',
+    game: 'Игровой режим',
+    slider: 'Положение от рабочего до игрового',
+    xray: 'Вид изнутри',
+    parts: 'Детали',
+    pickTitle: 'Нажмите на деталь',
+    pickQty: 'Модель построена по размерам из сборочного документа.',
+    pickSpec: 'Каждая панель, рычаг, подшипник, пружина и фиксатор нарисованы в точных размерах. Выберите деталь на модели или в списке ниже, чтобы узнать, что это, и найти её на маркетплейсах.',
+    qty: 'Количество: ',
+    show: n => 'Показать: ' + n,
+    showAll: 'Показать все детали',
+    hint: 'Снимите отметку с детали, чтобы скрыть её на модели. Игровой режим: полка с рулём поворачивается вперёд и фиксируется, затем выдвигаются салазки педалей и опускается упор. Материалы показаны как в жизни: берёзовая фанера, дубовая столешница, белый ламинат, алюминий, цинк, чёрный пластик и резина.',
+    noLib: 'Не удалось загрузить 3D-\u2060библиотеку. Проверьте подключение и обновите страницу.',
+    phase: {
+      work: 'Рабочий режим: руль и педали убраны',
+      game: 'Игровой режим: полка зафиксирована, упор опущен',
+      tray: 'Полка поворачивается на параллелограмме',
+      sled: 'Салазки педалей выдвигаются',
+      brace: 'Упор опускается'
+    }
+  }
+};
+const LANG_KEY = 'wheel-desk-lang';
+/* ?lang= in the URL wins, then the last choice, then the browser's language */
+function initialLang(){
+  const q = new URLSearchParams(location.search).get('lang');
+  if(q === 'en' || q === 'ru') return q;
+  try{ const s = localStorage.getItem(LANG_KEY); if(s === 'en' || s === 'ru') return s; }catch(err){}
+  return /^ru\b/i.test(navigator.language || '') ? 'ru' : 'en';
+}
+let lang = initialLang();
+const L = () => I18N[lang];
+let refresh = () => {}; /* redraws the parts of the page built in script, set once the model exists */
+function translateStatic(){
+  const t = L();
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t[el.dataset.i18nAria]); });
+  document.querySelectorAll('#lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+}
+function setLang(next){
+  lang = next;
+  try{ localStorage.setItem(LANG_KEY, next); }catch(err){}
+  translateStatic();
+  refresh();
+}
+document.querySelectorAll('#lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+translateStatic();
+
+if(!window.THREE){
+  refresh = () => {
+    document.getElementById('pname').textContent = L().pickTitle;
+    document.getElementById('pqty').textContent = L().pickQty;
+    document.getElementById('pspec').textContent = L().noLib;
+  };
+  refresh();
+  return;
+}
 
 /* ---------- part catalogue ---------- */
 const STORE = {
@@ -117,6 +226,36 @@ const PARTS = {
   brace:{name:'Brace P11', qty:'1 piece', spec:'Plywood 18, 300 × 272, hinged to the back panel with a 300 mm piano hinge (knuckle at h 43). Two 25 mm rubber feet under the tip, a Ø20 bumper on the tip, and a flush cup washer that meets the panel magnet when folded up.', links:[['Ozon','петля рояльная 300 мм'],['Ozon','ножка резиновая 25 мм'],['Ozon','магнит неодимовый с зенковкой 20 мм']]},
   catch:{name:'Stow catch and bumpers', qty:'2 catches, 4 bumpers', spec:'Surface-mounted magnetic catches (6 kg pull or more) at h 250 on the back panel with strike plates on the tray. Four Ø20 × 10 rubber bumpers at h 200 and 300 set the 10 mm parking gap.', links:[['Ozon','магнитная защелка усиленная'],['Ozon','демпфер мебельный самоклеящийся']]}
 };
+/* Russian names and specs; the links above serve both languages */
+const PARTS_RU = {
+  desktop:{name:'Столешница', qty:'1 шт.', spec:'Мебельный щит 1600 × 800 × 30 мм под дуб. Нижняя плоскость на h 720. Тумбы прикручиваются к ней изнутри; центральный модуль подвешен к ней на шести мебельных уголках.'},
+  pedestal:{name:'Тумба с ящиками', qty:'2 шт.', spec:'Готовая, шириной до 480 и глубиной до 600, с отступом 20 мм от переднего края. Общая высота должна быть ровно 720 (подрегулируйте опоры или добавьте цоколь). В левой тумбе 4 ящика, в правой 3.'},
+  cheek:{name:'Боковина P1, фанера 18 мм', qty:'2 шт., зеркальная пара', spec:'780 × 720 × 18. На ней ось P1 в точке (d 420, h 650), ось P2 в (d 420, h 580), забивная гайка газовой пружины в (d 480, h 160), площадка фиксатора, направляющая педалей и два стяжных болта в тумбу. Сверлите обе боковины одним пакетом.'},
+  backpanel:{name:'Задняя панель P2, фанера 18 мм', qty:'1 шт.', spec:'604 × 720 × 18 между боковинами, d от 762 до 780, крепится десятью конфирматами 7×50. Защёлки парковки на h 250, ось петли упора на h 43, кабельная заглушка Ø60 в точке (x 100, h 600).'},
+  arm:{name:'Рычаг A1, алюминиевая полоса 40 × 8 × 520', qty:'4 шт.', spec:'Отверстия под оси Ø14 на 35 и 485 (450 между центрами). Отверстия под болты фланца Ø6,5 на 12,5, 57,5, 462,5 и 507,5. Только на верхних рычагах: отверстие Ø8,5 под шаровую опору на 155 и Ø12,5 под фиксатор на 335.'},
+  bearing:{name:'Фланцевый подшипник KFL000, отверстие 10 мм', qty:'8 шт.', spec:'Цинковый корпус, расстояние между болтами 45 мм. Крепится к каждому концу рычага двумя болтами M6×20 с самоконтрящимися гайками, корпусом к боковине. Установочные винты фиксируют его на болте оси; рычаг вращается на шариках.'},
+  stub:{name:'Ось шарнира, M10', qty:'8 осей', spec:'Со стороны боковины: болт M10×100 с потайной головкой сквозь боковину, увеличенная шайба, гайка с сильной затяжкой, соединительная гайка 30 мм как проставка, подшипник с рычагом, шайба, самоконтрящаяся гайка. Со стороны полки: M10×70 в том же порядке, от пластины наружу.'},
+  spring:{name:'Газовая пружина 150 Н', qty:'2 шт.', spec:'Длина в разжатом виде 550 мм, ход 200, шаровые наконечники M8. Нижняя опора в забивной гайке M8 в точке (d 480, h 160), верхняя на верхнем рычаге в 120 мм от P1. Длина 522 в игровом положении, 374 в мёртвой точке и 402 в парковке, поэтому пружина удерживает полку в обоих крайних положениях.'},
+  plunger:{name:'Индексный фиксатор M12', qty:'2 шт.', spec:'С ручкой и фиксацией в отведённом положении, штифт Ø8. Ставится сквозь верхний рычаг в 300 мм от P1, штифтом к боковине, ручкой к вам. В игровом положении входит в площадку фиксатора на 6–8 мм.'},
+  lockpad:{name:'Площадка фиксатора', qty:'2 шт.', spec:'Два квадрата 80 × 80 из фанеры 18 мм, склеенные в 36 мм, плюс стальная пластина 40 × 40 × 2. Центр в точке (d 120, h 650) на каждой боковине. Отверстие под штифт сверлится по месту при зафиксированной полке.'},
+  pinblock:{name:'Блок под штифт', qty:'2 шт.', spec:'Фанера 18, 80 × 60, привинчивается под столешницу на d от 0 до 60 над каждым штифтом. Два штифта M8 площадки входят на 12 мм в отверстия Ø9, размеченные по месту.'},
+  trayplate:{name:'Боковая пластина полки P3', qty:'2 шт.', spec:'Фанера 18, 320 × 150. Отверстия под оси Ø10,5 в 240 мм от переднего края, в 50 и 120 мм от верхнего, с зенковкой изнутри. Ответная пластина защёлки на заднем торце, в 77 мм от верха.'},
+  platform:{name:'Площадка P4', qty:'1 шт.', spec:'Два слоя по 18 мм, склеенные в 412 × 300 × 36, заподлицо с верхом пластин, крепится 8 конфирматами. Руль крепится к её переднему краю. Резьбовые вставки M8 со штифтами 12 мм стоят в 40 мм от боковых краёв и в 15 мм от заднего.'},
+  wheel:{name:'Руль PXN V10, база и обод', qty:'1 комплект', spec:'Около 270 × 280 × 249 мм и 2,9 кг, поворот на 270° или 900°, обратная связь (force feedback). Крепится к краю площадки двумя штатными струбцинами. В игровом режиме центр обода оказывается примерно на h 850.'},
+  pedals:{name:'Педали PXN V10', qty:'1 комплект', spec:'Блок из трёх педалей из комплекта V10. Пятка в 40 мм от переднего края салазок, блок держится двумя фанерными планками и ремнём на липучке. Усилие торможения идёт через салазки в упор и заднюю панель.'},
+  sled:{name:'Салазки педалей', qty:'1 шт.', spec:'Основание 542 × 480 и два борта 480 × 60 из фанеры 18, задняя планка, сверху резиновый коврик, спереди петля под носок. Идут на высоте h от 25 до 43 с ходом 260 мм: d от 260 до 740 в парковке, d от 0 до 480 в игре.'},
+  slides:{name:'Направляющие 450 мм', qty:'1 пара', spec:'Шариковые, полного выдвижения, высота 45 мм. Неподвижные части на боковинах, d от 290 до 740, центр на h 45; подвижные на бортах салазок. Закрыты — значит, салазки в парковке.'},
+  brace:{name:'Упор P11', qty:'1 шт.', spec:'Фанера 18, 300 × 272, навешен на заднюю панель рояльной петлёй 300 мм (ось на h 43). Под концом две резиновые ножки 25 мм, на торце демпфер Ø20, а потайная шайба-чашка в сложенном положении прилегает к магниту на панели.'},
+  catch:{name:'Защёлки парковки и демпферы', qty:'2 защёлки, 4 демпфера', spec:'Накладные магнитные защёлки (усилие от 6 кг) на h 250 на задней панели, ответные пластины на полке. Четыре резиновых демпфера Ø20 × 10 на h 200 и 300 задают зазор парковки 10 мм.'}
+};
+const partText = k => (lang === 'ru' ? PARTS_RU[k] : PARTS[k]);
+/* the English AliExpress searches, worded for aliexpress.ru in Russian */
+const QUERY_RU = {
+  'aluminum flat bar 40x8': 'алюминиевая полоса 40x8',
+  'gas spring 550mm 150N ball': 'газовая пружина 550 мм 150N',
+  'index plunger M12 knob': 'индексный плунжер M12'
+};
+const query = q => (lang === 'ru' && QUERY_RU[q]) || q;
 
 /* ---------- renderer, scene, camera ---------- */
 const canvas = document.getElementById('c');
@@ -498,8 +637,8 @@ function apply(t){
   const w = ease(clamp01((t-0.85)/0.15));
   brace.rotation.x = -Math.PI/2*(1-w);
   updateSprings();
-  const ph = document.getElementById('phase');
-  ph.textContent = t <= 0.001 ? 'Work mode: wheel and pedals parked' : (t >= 0.999 ? 'Game mode: tray locked, brace down' : (t < 0.6 ? 'Tray swinging on the parallelogram' : (t < 0.85 ? 'Pedal sled sliding out' : 'Brace dropping')));
+  const phase = t <= 0.001 ? 'work' : (t >= 0.999 ? 'game' : (t < 0.6 ? 'tray' : (t < 0.85 ? 'sled' : 'brace')));
+  document.getElementById('phase').textContent = L().phase[phase];
 }
 
 const slider = document.getElementById('slider');
@@ -510,9 +649,9 @@ btnWork.addEventListener('click', () => { goal = 0; });
 btnGame.addEventListener('click', () => { goal = 1; });
 slider.addEventListener('input', () => { pos = goal = slider.value/1000; apply(pos); setButtons(); });
 
-document.getElementById('xray').addEventListener('change', e => {
-  furniture.traverse(o => { if(o.isMesh){ o.visible = !e.target.checked; } });
-});
+/* "See inside" is a shortcut for hiding the desktop and the pedestals */
+const xray = document.getElementById('xray');
+xray.addEventListener('change', () => { const inside = xray.checked; setShown('desktop', !inside); setShown('pedestal', !inside); });
 
 /* ---------- selection ---------- */
 const nameEl = document.getElementById('pname'), qtyEl = document.getElementById('pqty'), specEl = document.getElementById('pspec'), linksEl = document.getElementById('links'), chips = document.getElementById('chips');
@@ -528,20 +667,61 @@ function setGlow(part, on){
     else if(m.userData.base){ m.material = m.userData.base; m.userData.base = null; }
   });
 }
+function renderCard(){
+  linksEl.innerHTML = '';
+  if(!selected){ nameEl.textContent = L().pickTitle; qtyEl.textContent = L().pickQty; specEl.textContent = L().pickSpec; return; }
+  const p = partText(selected);
+  nameEl.textContent = p.name;
+  qtyEl.textContent = L().qty + p.qty;
+  specEl.textContent = p.spec;
+  PARTS[selected].links.forEach(l => { const q = query(l[1]); const a = document.createElement('a'); a.href = STORE[l[0]](q); a.target = '_blank'; a.rel = 'noopener'; a.textContent = l[0] + ': ' + q; linksEl.appendChild(a); });
+}
 function select(part){
   if(selected) setGlow(selected, false);
   selected = part;
-  if(!part){ return; }
-  setGlow(part, true);
-  const p = PARTS[part];
-  nameEl.textContent = p.name;
-  qtyEl.textContent = 'Quantity: ' + p.qty;
-  specEl.textContent = p.spec;
-  linksEl.innerHTML = '';
-  p.links.forEach(l => { const a = document.createElement('a'); a.href = STORE[l[0]](l[1]); a.target = '_blank'; a.rel = 'noopener'; a.textContent = l[0] + ': ' + l[1]; linksEl.appendChild(a); });
-  chips.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.part === part));
+  if(part) setGlow(part, true);
+  renderCard();
+  Object.keys(chipEls).forEach(k => chipEls[k].chip.classList.toggle('on', k === part));
 }
-Object.keys(PARTS).forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.dataset.part = k; b.textContent = PARTS[k].name.split(',')[0]; b.addEventListener('click', () => { select(k); document.getElementById('card').scrollIntoView({behavior:'smooth', block:'nearest'}); }); chips.appendChild(b); });
+
+/* part pills: the checkbox shows or hides the part, the name selects it */
+const chipEls = {};
+Object.keys(PARTS).forEach(k => {
+  const chip = document.createElement('span'); chip.className = 'chip';
+  const label = document.createElement('label');
+  const box = document.createElement('input'); box.type = 'checkbox'; box.checked = true;
+  box.addEventListener('change', () => setShown(k, box.checked));
+  label.appendChild(box);
+  const b = document.createElement('button'); b.type = 'button';
+  b.addEventListener('click', () => { select(k); document.getElementById('card').scrollIntoView({behavior:'smooth', block:'nearest'}); });
+  chip.append(label, b);
+  chips.appendChild(chip);
+  chipEls[k] = {chip, label, box, b};
+});
+const showAll = document.createElement('button');
+showAll.type = 'button'; showAll.id = 'showAll'; showAll.hidden = true;
+showAll.addEventListener('click', () => Object.keys(PARTS).forEach(k => setShown(k, true)));
+chips.appendChild(showAll);
+function labelChips(){
+  Object.keys(chipEls).forEach(k => {
+    const c = chipEls[k], n = partText(k).name.split(',')[0];
+    c.b.textContent = n;
+    c.box.setAttribute('aria-label', L().show(n));
+    c.label.title = L().show(n);
+  });
+  showAll.textContent = L().showAll;
+}
+
+const shown = {};
+Object.keys(PARTS).forEach(k => { shown[k] = true; });
+function setShown(part, on){
+  shown[part] = on;
+  (partMeshes[part] || []).forEach(m => { m.visible = on; });
+  chipEls[part].box.checked = on;
+  chipEls[part].chip.classList.toggle('off', !on);
+  xray.checked = !shown.desktop && !shown.pedestal;
+  showAll.hidden = Object.keys(shown).every(k => shown[k]);
+}
 
 const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
 function pick(px, py){
@@ -611,7 +791,8 @@ function frame(now){
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-resize(); applyTheme(); apply(0); setButtons();
+refresh = () => { labelChips(); renderCard(); apply(pos); };
+resize(); applyTheme(); refresh(); setButtons();
 requestAnimationFrame(frame);
 })();
 </script>
