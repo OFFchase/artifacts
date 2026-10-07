@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Artifacts</title>
+<meta name="description" content="Every artifact in this repository in one place: interactive pages, build documents and data, opened right here.">
+<link rel="icon" href="site/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site/style.css">
+<script>try{var t=localStorage.getItem('artifacts-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script src="site/app.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#/" aria-label="Artifacts, all items">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="10" y="3" width="19" height="19" rx="4.5" fill="currentColor" opacity=".32"/><rect x="3" y="10" width="19" height="19" rx="4.5" fill="currentColor"/><path d="M9.5 22.5l6-6m-4.5 0h4.5v4.5" fill="none" stroke="var(--surface)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Artifacts</span>
+    </a>
+    <div class="header-actions">
+      <a class="btn ghost" id="repoLink" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span class="label" id="repoName">Repository</span>
+      </a>
+      <button class="btn icon theme-toggle" type="button"></button>
+    </div>
+  </div>
+</header>
+
+<main id="gallery" class="wrap">
+  <section class="intro">
+    <h1>Artifacts</h1>
+    <p>Interactive pages, build documents and data from this repository. Pick one to open it here, or jump straight to any of its files.</p>
+  </section>
+
+  <div class="toolbar" id="toolbar">
+    <label class="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="sr-only">Search artifacts</span>
+      <input id="search" type="search" placeholder="Search names, descriptions, files" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <label class="sort">
+      <span class="sr-only">Sort by</span>
+      <select id="sort">
+        <option value="recent">Recently updated</option>
+        <option value="name">Name</option>
+      </select>
+    </label>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+
+  <ul class="grid" id="grid"></ul>
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="wrap">
+    <p>Each top-level folder in the repository is one artifact. Its README gives the title and description, a <code>preview</code> image fills the card, and <code>index.html</code> is what opens.</p>
+  </div>
+</footer>
+
+<section class="viewer" id="viewer" aria-labelledby="vtitle" hidden>
+  <div class="vbar">
+    <div class="vbar-row">
+      <a class="btn ghost" href="#/" id="vback">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="label">All artifacts</span>
+      </a>
+      <h1 class="vtitle" id="vtitle" tabindex="-1"></h1>
+      <div class="vactions">
+        <a class="btn ghost" id="vsource" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6l-4 4 4 4m6-8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="label">Source</span>
+        </a>
+        <a class="btn" id="vopen" target="_blank" rel="noopener">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 4h5v5m0-5l-7 7M14 12v3.5a.5.5 0 01-.5.5h-9a.5.5 0 01-.5-.5v-9a.5.5 0 01.5-.5H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="label">New tab</span>
+        </a>
+        <button class="btn icon theme-toggle" type="button"></button>
+      </div>
+    </div>
+    <div class="vbar-row tabs-row">
+      <nav class="vtabs" id="vtabs" aria-label="Files in this artifact"></nav>
+      <p class="vmeta" id="vmeta"></p>
+    </div>
+  </div>
+  <div class="vbody" id="vbody"></div>
+</section>
+
+<noscript><p class="wrap">This site needs JavaScript to list the artifacts. Browse the folders in the repository instead.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/OFFchase/artifacts",
+  "artifacts": [
+    {
+      "slug": "gaming-wheel-desk-mount",
+      "title": "Gaming desk wheel plugin",
+      "summary": "A desk with drawers that hides a PXN V10 racing wheel and its pedals. The wheel stays clamped to a tray that swings on parallelogram arms between a parked position behind your knees and a locked position in front of the desk edge. The pedals ride a floor sled with a hinged brace. All parts are sourced from Ozon, Wildberries or AliExpress.",
+      "entry": "index.html",
+      "preview": "preview.jpg",
+      "updated": "2026-10-07T03:26:26+03:00",
+      "files": [
+        {
+          "name": "index.html",
+          "kind": "html",
+          "size": 37482
+        },
+        {
+          "name": "README.md",
+          "kind": "markdown",
+          "size": 2105
+        },
+        {
+          "name": "BUILD.md",
+          "kind": "markdown",
+          "size": 3902
+        },
+        {
+          "name": "parts.json",
+          "kind": "json",
+          "size": 16448
+        }
+      ]
+    }
+  ]
+}
