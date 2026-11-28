@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sliding wheel desk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a build sheet for one person's desk
+   IDEA a workshop assembly sheet, with the 3D model as its drawing
+   PICTURE the desk in 3D, the wheel sled sliding between its parking spot and the centre
+   COLOUR sage-grey ground, near-black ink, workshop green; birch, oak, aluminium in the model
+   TYPE IBM Plex Sans throughout, matching the under-desk model
+   LAYOUT title row, model full width, then card, parts, steps and shopping list in one column; phone stacks the same */
+:root{
+  --bg:#e8eae6; --panel:#f7f8f6; --text:#1f2421; --muted:#5f6a64; --line:#cfd5cf;
+  --accent:#16725a; --accent-soft:#d7ebe4; --chip:#ffffff; --chip-on:#16725a; --chip-on-text:#ffffff;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#191c1b; --panel:#232726; --text:#eceeea; --muted:#a4aca7; --line:#3a403d;
+    --accent:#5fcfa9; --accent-soft:#1f3a33; --chip:#2b302e; --chip-on:#5fcfa9; --chip-on-text:#10211b;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191c1b; --panel:#232726; --text:#eceeea; --muted:#a4aca7; --line:#3a403d;
+  --accent:#5fcfa9; --accent-soft:#1f3a33; --chip:#2b302e; --chip-on:#5fcfa9; --chip-on-text:#10211b;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;overflow-x:clip;}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));}
+header{padding-top:14px;padding-bottom:8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;}
+header h1{font-size:18px;font-weight:600;margin:0;letter-spacing:-0.01em;}
+header p{margin:0;color:var(--muted);font-size:13px;}
+#lang{margin-left:auto;align-self:center;display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--panel);}
+#lang button{border:0;background:none;padding:4px 11px;font-size:13px;font-weight:500;color:var(--muted);}
+#lang button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-text);}
+@media (max-width:640px){ header h1{flex:1 1 0;} #lang{order:1;align-self:flex-start;} header p{order:2;flex-basis:100%;} }
+#stage{position:relative;height:58vh;min-height:340px;max-height:620px;background:var(--bg);}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none;}
+#stage canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--accent);}
+#bar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none;}
+#bar > *{pointer-events:auto;}
+button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+button.on{background:var(--chip-on);color:var(--chip-on-text);border-color:var(--chip-on);}
+#slider{flex:1;min-width:120px;accent-color:var(--accent);}
+label.tog{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;}
+label.tog input{accent-color:var(--accent);margin:0;}
+#phase{position:absolute;top:10px;left:12px;right:12px;width:max-content;max-width:calc(100% - 24px);font-size:13px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;}
+main{padding-top:12px;padding-bottom:28px;max-width:calc(900px + 10vw);}
+#card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;}
+#card .sup{color:var(--accent);font-size:13px;font-weight:600;margin:0 0 2px;}
+#card h2{margin:0 0 4px;font-size:17px;font-weight:600;}
+#card .qty{color:var(--muted);font-size:13px;margin:0 0 8px;}
+#card p.spec{margin:0 0 10px;max-width:68ch;}
+#card h3{font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 6px;}
+.buy{display:grid;gap:8px;margin:0;padding:0;list-style:none;}
+.buy li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.buy .what{flex:1 1 16em;font-size:14px;}
+.buy .what span{color:var(--muted);white-space:nowrap;}
+.pills{display:flex;flex-wrap:wrap;gap:6px;}
+.pills a,.pills button{display:inline-block;padding:6px 11px;border-radius:999px;background:var(--accent-soft);color:var(--text);text-decoration:none;font-size:13px;border:1px solid transparent;}
+.pills a:hover,.pills button:hover{border-color:var(--accent);}
+/* a part pill: visibility checkbox + name button that selects the part */
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--chip);color:var(--text);}
+.chip label{display:flex;align-items:center;padding:7px 2px 7px 10px;cursor:pointer;}
+.chip input{margin:0;width:15px;height:15px;accent-color:var(--accent);cursor:pointer;}
+.chip button{font-size:13px;padding:6px 12px 6px 6px;border:0;background:none;color:inherit;}
+.chip.on{background:var(--chip-on);color:var(--chip-on-text);border-color:var(--chip-on);}
+.chip.on input{accent-color:var(--chip-on-text);}
+.chip.off button{color:var(--muted);text-decoration:line-through;}
+.chip.on.off button{color:var(--chip-on-text);opacity:.75;}
+#showAll{font-size:13px;padding:6px 12px;background:none;border-style:dashed;}
+#hint{color:var(--muted);font-size:13px;margin:10px 0 0;}
+section{margin-top:34px;}
+section > h2{font-size:24px;line-height:1.15;letter-spacing:-0.015em;font-weight:600;margin:0 0 6px;}
+section > p{color:var(--muted);margin:0 0 14px;max-width:68ch;}
+#steps{list-style:none;margin:0;padding:0;display:grid;gap:2px;}
+#steps li{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:4px 12px;padding:12px 12px 12px 6px;border-radius:12px;}
+#steps li.cur{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);}
+#steps .n{font-size:24px;font-weight:600;line-height:1.1;color:var(--accent);text-align:right;font-variant-numeric:tabular-nums;}
+#steps h3{margin:0 0 3px;font-size:16px;font-weight:600;line-height:1.35;}
+#steps p{margin:0 0 8px;max-width:68ch;}
+#steps button{font-size:13px;padding:5px 12px;}
+.scroll{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;font-size:14px;}
+th,td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);}
+thead th{font-size:13px;font-weight:600;color:var(--muted);}
+tr.grp th{padding-top:18px;font-size:15px;font-weight:600;color:var(--accent);border-bottom:2px solid var(--accent);}
+td.q{white-space:nowrap;font-variant-numeric:tabular-nums;}
+td .term{display:block;color:var(--muted);font-size:13px;margin-bottom:5px;}
+.lnk{border:0;background:none;padding:0;font-size:inherit;text-align:left;color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;border-radius:4px;}
+.lnk:hover{text-decoration-color:var(--accent);}
+#owned,#note{color:var(--muted);font-size:13px;margin:12px 0 0;}
+@media (max-width:600px){
+  table{font-size:14px;}
+  .stack thead{display:none;}
+  .stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line);}
+  .stack td,.stack th{border:0;padding:3px 0;}
+  .stack tr.grp{border-bottom:2px solid var(--accent);}
+  .stack td.q::before{content:attr(data-l) ": ";color:var(--muted);}
+  #steps li{grid-template-columns:2em minmax(0,1fr);}
+}
+</style>
+</head>
+<body>
+
+<header class="gut">
+  <h1 data-i18n="title">Sliding wheel desk</h1>
+  <p data-i18n="lead">Drag to orbit, pinch or scroll to zoom, tap any part for its spec and where to buy it.</p>
+  <div id="lang" role="group" aria-label="Language" data-i18n-aria="lang">
+    <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="ru" lang="ru" aria-pressed="false">RU</button>
+  </div>
+</header>
+
+<div id="stage">
+  <canvas id="c" tabindex="0" aria-label="3D model of the desk" data-i18n-aria="canvas"></canvas>
+  <div id="phase"></div>
+  <div id="bar">
+    <button id="btnWork" class="on" type="button" data-i18n="work">Work mode</button>
+    <button id="btnGame" type="button" data-i18n="game">Game mode</button>
+    <input id="slider" type="range" min="0" max="1000" value="0" step="1" aria-label="Work to game position" data-i18n-aria="slider">
+    <label class="tog"><input id="xray" type="checkbox"> <span data-i18n="xray">See inside</span></label>
+  </div>
+</div>
+
+<main class="gut">
+  <div id="card" aria-live="polite">
+    <p class="sup" id="psup" hidden></p>
+    <h2 id="pname">Tap a part</h2>
+    <p class="qty" id="pqty"></p>
+    <p class="spec" id="pspec"></p>
+    <div id="pmore"></div>
+  </div>
+  <nav id="chips" aria-label="Parts" data-i18n-aria="parts"></nav>
+  <p id="hint" data-i18n="hint"></p>
+
+  <section id="guide" aria-labelledby="guideH">
+    <h2 id="guideH" data-i18n="guideTitle">Assembly guide</h2>
+    <p data-i18n="guideLead"></p>
+    <ol id="steps"></ol>
+  </section>
+
+  <section id="shop" aria-labelledby="shopH">
+    <h2 id="shopH" data-i18n="shopTitle">Shopping list</h2>
+    <p data-i18n="shopLead"></p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th data-i18n="colItem">Item</th><th data-i18n="colQty">Qty</th><th data-i18n="colSearch">Search</th></tr></thead>
+        <tbody id="shopBody"></tbody>
+      </table>
+    </div>
+    <p id="owned" data-i18n="shopOwned"></p>
+    <p id="note" data-i18n="note"></p>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ---------- text ---------- */
+const I18N = {
+  en: {
+    title: 'Sliding wheel desk',
+    lead: 'Drag to orbit, pinch or scroll to zoom, tap any part for its spec and where to buy it.',
+    lang: 'Language', canvas: '3D model of the desk', work: 'Work mode', game: 'Game mode',
+    slider: 'Work to game position', xray: 'See inside', parts: 'Parts',
+    pickTitle: 'Tap a part',
+    pickQty: 'Drawn to size from the build plan.',
+    pickSpec: 'Select a part in the model or from the list below to see what it is, how many you need and where to buy it. The assembly guide further down turns the model to each step.',
+    qty: 'Quantity: ', show: n => 'Show ' + n, showAll: 'Show all parts',
+    hint: 'Untick a part to hide it. Game mode: the keyboard moves back, the wheel slides to the centre and pins itself to the desk, then the pedal sled comes out and the brace drops.',
+    noLib: 'The 3D library did not load. The assembly guide and the shopping list below still work.',
+    buy: 'Where to buy', owned: 'You already have this.', stepOf: (n, t) => 'Step ' + n + ' of ' + t,
+    stepParts: 'Parts in this step', showStep: 'Show in model',
+    guideTitle: 'Assembly guide', guideLead: 'Fourteen steps, in order. Each one turns the model to the parts it uses and lights them up.',
+    shopTitle: 'Shopping list', shopLead: 'Everything to buy, grouped by job. Each link opens a marketplace search, so check the size in the listing before you order.',
+    shopOwned: 'Not listed: the PXN V10 wheel and pedals you already own.',
+    colItem: 'Item', colQty: 'Qty', colSearch: 'Search',
+    note: 'Sizes assume the desk drawn here (1600 × 800 × 750, pedestals 480 wide) and a V10 base of about 270 × 230 × 180 mm. Measure yours before drilling.',
+    phase: { work: 'Work mode: wheel parked at the right end, pedals pushed back', kb: 'Keyboard moving back', up: 'Pins up', slide: 'Wheel sliding to the centre', down: 'Pins dropping into the desk', sled: 'Pedal sled sliding out', brace: 'Brace dropping', game: 'Game mode: wheel pinned at the centre, brace down' }
+  },
+  ru: {
+    title: 'Стол со сдвижным рулём',
+    lead: 'Перетаскивайте, чтобы вращать, сводите пальцы или крутите колесо мыши для масштаба, нажмите на деталь, чтобы увидеть её характеристики и где её купить.',
+    lang: 'Язык', canvas: '3D-модель стола', work: 'Рабочий режим', game: 'Игровой режим',
+    slider: 'Положение от рабочего до игрового', xray: 'Вид изнутри', parts: 'Детали',
+    pickTitle: 'Нажмите на деталь',
+    pickQty: 'Модель построена в размерах по плану сборки.',
+    pickSpec: 'Выберите деталь на модели или в списке ниже, чтобы узнать, что это, сколько нужно и где купить. Инструкция по сборке ниже поворачивает модель к каждому шагу.',
+    qty: 'Количество: ', show: n => 'Показать: ' + n, showAll: 'Показать все детали',
+    hint: 'Снимите отметку с детали, чтобы скрыть её. Игровой режим: клавиатура отодвигается, руль едет к центру и фиксируется штифтами в столе, затем выдвигаются салазки педалей и опускается упор.',
+    noLib: 'Не удалось загрузить 3D-⁠библиотеку. Инструкция по сборке и список покупок ниже работают.',
+    buy: 'Где купить', owned: 'Это у вас уже есть.', stepOf: (n, t) => 'Шаг ' + n + ' из ' + t,
+    stepParts: 'Детали этого шага', showStep: 'Показать на модели',
+    guideTitle: 'Инструкция по сборке', guideLead: 'Четырнадцать шагов по порядку. Каждый поворачивает модель к нужным деталям и подсвечивает их.',
+    shopTitle: 'Список покупок', shopLead: 'Всё, что нужно купить, по группам. Ссылки открывают поиск на маркетплейсе, поэтому проверяйте размеры в карточке товара перед заказом.',
+    shopOwned: 'Не указаны руль и педали PXN V10, которые у вас уже есть.',
+    colItem: 'Позиция', colQty: 'Кол-во', colSearch: 'Поиск',
+    note: 'Размеры даны для стола на модели (1600 × 800 × 750, тумбы шириной 480) и базы V10 около 270 × 230 × 180 мм. Перед сверлением сверьте со своими.',
+    phase: { work: 'Рабочий режим: руль стоит справа, педали задвинуты', kb: 'Клавиатура отодвигается', up: 'Штифты подняты', slide: 'Руль едет к центру', down: 'Штифты входят в стол', sled: 'Салазки педалей выдвигаются', brace: 'Упор опускается', game: 'Игровой режим: руль зафиксирован по центру, упор опущен' }
+  }
+};
+
+/* parts in the model: [name, quantity, spec] in English and Russian */
+const PARTS = {
+  desktop: { en: ['Desktop', '1', 'Worktop 1600 × 800 × 30 mm, underside at h 720. The pedestals screw into it from inside, the rail profile hangs under its front edge and the wheel sled slides on its top.'],
+             ru: ['Столешница', '1 шт.', 'Столешница 1600 × 800 × 30 мм, нижняя плоскость на h 720. Тумбы крепятся к ней изнутри, профиль с рельсом висит под передней кромкой, а платформа руля скользит по её верху.'] },
+  pedestal: { en: ['Drawer pedestal', '2', 'Ready-made, up to 480 wide and 600 deep, exactly 720 tall, set 40 mm back from the front edge. Its top drawer front must stop at least 60 mm below the top, as drawn, so the drawers open under the rail and carriages.'],
+              ru: ['Тумба с ящиками', '2 шт.', 'Готовая, шириной до 480 и глубиной до 600, высотой ровно 720, с отступом 40 мм от переднего края. Верхний фасад должен заканчиваться минимум на 60 мм ниже крышки, как на модели, чтобы ящики открывались под рельсом и каретками.'] },
+  backpanel: { en: ['Back panel', '1 + 4 spacers', 'Plywood 18, 680 × 720, at the back edge (d 762 to 780), overlapping each pedestal by 20 mm. Four corner brackets into the desktop and four 18 mm spacer blocks to the pedestal backs. It stiffens the desk and carries the pedal brace.'],
+               ru: ['Задняя панель', '1 шт. и 4 проставки', 'Фанера 18, 680 × 720, у заднего края (d от 762 до 780), заходит на каждую тумбу на 20 мм. Четыре уголка к столешнице и четыре проставки 18 мм к задним стенкам тумб. Придаёт столу жёсткость и держит упор педалей.'] },
+  profile: { en: ['Aluminium profile 2020', '1 × 1000 mm', 'Under the desktop’s front edge from x 570 to 1570 (from the desk’s left end), front face flush with the edge. Fixed with 4 × 40 wood screws through Ø4.5 holes drilled through its centre every 150 mm.'],
+             ru: ['Алюминиевый профиль 2020', '1 шт., 1000 мм', 'Под передней кромкой столешницы от x 570 до 1570 (от левого края стола), передняя грань заподлицо с кромкой. Крепится саморезами 4 × 40 через отверстия Ø4,5, просверленные по центру каждые 150 мм.'] },
+  rail: { en: ['Linear rail HGR20', '1 × 1000 mm', 'On the profile’s front face, M5 × 16 screws into T-nuts at every hole (60 mm pitch). It only guides the wheel; the desk carries the weight.'],
+          ru: ['Рельсовая направляющая HGR20', '1 шт., 1000 мм', 'На передней грани профиля, винты М5 × 16 в Т-гайки в каждое отверстие (шаг 60 мм). Рельс только направляет руль, вес несёт стол.'] },
+  carriage: { en: ['Carriage HGW20CC', '2', 'Flanged carriages, centres 300 mm apart under the plate. They ship on a plastic dummy rail: slide them straight across onto the steel rail, never off the end, or the balls fall out.'],
+              ru: ['Каретка HGW20CC', '2 шт.', 'Каретки с фланцем, центры в 300 мм друг от друга под пластиной. Поставляются на пластиковой оправке: переводите их прямо на стальной рельс, не снимая, иначе высыплются шарики.'] },
+  plate: { en: ['Carriage plate', '1', 'Aluminium 8 mm, 410 × 63, bolted across both carriages with eight M6 × 16. The two clips at its ends hold the sled.'],
+           ru: ['Пластина кареток', '1 шт.', 'Алюминий 8 мм, 410 × 63, крепится к обеим кареткам восемью винтами М6 × 16. Две скобы по краям держат платформу.'] },
+  tab: { en: ['Sled clips', '2', 'Bent from 30 × 4 steel strip. Each bolts to an end of the plate, bridges the desk edge and fixes to the sled’s front edge with M6 screws through vertical slots into threaded inserts, so the sled rests on its glides and the rail carries no weight.'],
+         ru: ['Скобы платформы', '2 шт.', 'Согнуты из стальной полосы 30 × 4. Каждая крепится к краю пластины, перекрывает кромку стола и крепится к переднему краю платформы винтами М6 через вертикальные пазы в резьбовые вставки, поэтому платформа лежит на подпятниках, а рельс не несёт вес.'] },
+  stops: { en: ['End stops', '2', 'Short pieces of 40 × 40 × 4 aluminium angle in the profile’s bottom slot, each with an M6 rubber bumper facing the carriage. The left one stops the sled exactly at the centre of the desk (game), the right one at the parking spot.'],
+           ru: ['Упоры', '2 шт.', 'Короткие отрезки алюминиевого уголка 40 × 40 × 4 в нижнем пазу профиля, на каждом резиновый демпфер М6 в сторону каретки. Левый останавливает платформу точно по центру стола (игра), правый на месте парковки.'] },
+  sled: { en: ['Wheel sled', '1', 'Two layers of 12 mm birch plywood, 420 × 340, glued (top at h 777). Pockets in the bottom layer take the V10’s clamp jaws, so nothing sticks out underneath. Front edge flush with the desk edge.'],
+          ru: ['Платформа руля', '1 шт.', 'Два слоя берёзовой фанеры 12 мм, 420 × 340, склеены (верх на h 777). В нижнем слое карманы под губки струбцин V10, снизу ничего не выступает. Передний край заподлицо с кромкой стола.'] },
+  glides: { en: ['PTFE glides', '6', 'Self-adhesive, Ø20, under the sled. It slides with one hand, passes the wheel’s weight to the desk and doesn’t scratch it.'],
+            ru: ['Тефлоновые подпятники', '6 шт.', 'Самоклеящиеся, Ø20, под платформой. Она двигается одной рукой, вес руля передаётся на стол, и стол не царапается.'] },
+  plunger: { en: ['Index plunger M12', '2', 'With rest lock and Ø8 pin, screwed into M12 inserts at the sled’s front corners (180 mm each side of centre, 25 mm from the front). Pull and twist to hold the pins up while sliding; twist back and they drop into the desk sockets.'],
+             ru: ['Индексный фиксатор М12', '2 шт.', 'С фиксацией в поднятом положении и штифтом Ø8, вкручен во вставки М12 у передних углов платформы (180 мм от центра, 25 мм от края). Потяните и поверните, чтобы штифты держались поднятыми при перемещении; поверните обратно, и они войдут в гнёзда стола.'] },
+  insert: { en: ['Desk sockets', '4', 'M10 threaded inserts screwed flush into the desktop, 25 mm from the front edge: x 620 and 980 for game, x 1160 and 1520 for parking. The Ø8 pins drop into them; drill through the plunger holes so they line up.'],
+            ru: ['Гнёзда в столешнице', '4 шт.', 'Резьбовые вставки М10 заподлицо в столешнице, в 25 мм от переднего края: x 620 и 980 для игры, x 1160 и 1520 для парковки. В них входят штифты Ø8; сверлите через отверстия фиксаторов, чтобы всё совпало.'] },
+  wheel: { en: ['PXN V10 wheel', 'yours', 'Base and rim, about 270 × 280 × 249 mm and 2.9 kg, clamped to the sled with its own two clamps, base flush with the sled front. The rim centre sits about h 927, roughly 3 cm higher than clamped straight to a desk.'],
+           ru: ['Руль PXN V10', 'ваш', 'База и обод, около 270 × 280 × 249 мм и 2,9 кг, закреплены на платформе своими двумя струбцинами, база заподлицо с передним краем. Центр обода около h 927, примерно на 3 см выше, чем при креплении прямо к столу.'] },
+  cables: { en: ['Cables', '1 set', 'USB and power run from the back of the base along the sled to a Ø60 grommet at the back right of the desktop, with about 70 cm of slack for the 54 cm slide. Spiral wrap keeps the loop tidy.'],
+            ru: ['Кабели', '1 комплект', 'USB и питание идут от задней стороны базы по платформе к кабельной заглушке Ø60 сзади справа, с запасом около 70 см на ход 54 см. Спиральная оплётка держит петлю аккуратной.'] },
+  pedalsled: { en: ['Pedal sled', '1', 'Base 579 × 480 and two rails 480 × 60 in plywood 18, rear cleat, rubber mat and toe loop. Travels 264 mm: d 264 to 744 parked, d 0 to 480 in game.'],
+               ru: ['Салазки педалей', '1 шт.', 'Основание 579 × 480 и два борта 480 × 60 из фанеры 18, задняя планка, резиновый коврик, петля под носок. Ход 264 мм: d от 264 до 744 в покое, d от 0 до 480 в игре.'] },
+  slides: { en: ['Drawer slides 450 mm', '1 pair', 'Ball-bearing, full extension, on the pedestals’ inner walls at d 190 to 640, centre h 45. Use screws no longer than 13 mm so they stay clear of the drawers.'],
+            ru: ['Направляющие 450 мм', '1 пара', 'Шариковые, полного выдвижения, на внутренних стенках тумб, d от 190 до 640, центр на h 45. Саморезы не длиннее 13 мм, чтобы не задеть ящики.'] },
+  brace: { en: ['Brace', '1', 'Plywood 18, 300 × 272, on a 300 mm piano hinge at the back panel (knuckle at h 43). Dropped, it holds the pedal sled forward under braking; folded up, a cup magnet keeps it there.'],
+           ru: ['Упор', '1 шт.', 'Фанера 18, 300 × 272, на рояльной петле 300 мм к задней панели (ось на h 43). Опущенный, держит салазки педалей при торможении; поднятый, держится на магните.'] },
+  pedals: { en: ['PXN V10 pedals', 'yours', 'Three-pedal unit, held on the sled by two plywood cleats and a velcro strap. Brake force goes through the sled into the brace and the back panel.'],
+            ru: ['Педали PXN V10', 'ваши', 'Блок из трёх педалей, на салазках его держат две фанерные планки и ремень-липучка. Усилие торможения идёт через салазки в упор и заднюю панель.'] }
+};
+const OWNED = { wheel: ['Ozon', 'PXN V10'], pedals: ['Ozon', 'PXN V10 педали'] };
+
+/* shopping list: group, part, English, Russian, quantity [en, ru], searches [store, query(, Russian query for AliExpress)] */
+const GROUPS = { desk: ['Desk', 'Стол'], slide: ['Wheel slide', 'Скольжение руля'], sled: ['Sled and locks', 'Платформа и фиксаторы'], pedals: ['Pedals', 'Педали'], cables: ['Cables', 'Кабели'] };
+const SHOP = [
+  ['desk', 'desktop', 'Desktop 1600 × 800 × 30', 'Столешница 1600 × 800 × 30', ['1', '1 шт.'], [['Ozon', 'столешница 1600x800'], ['WB', 'столешница 1600x800']]],
+  ['desk', 'pedestal', 'Drawer pedestal, 720 tall, top drawer front 60 mm below the top', 'Тумба с ящиками высотой 720, верхний фасад на 60 мм ниже крышки', ['2', '2 шт.'], [['Ozon', 'тумба с ящиками 72 см'], ['WB', 'тумба с ящиками 72 см']]],
+  ['desk', 'backpanel', 'Plywood 18 mm: back panel, spacers, brace, pedal sled', 'Фанера 18 мм: задняя панель, проставки, упор, салазки педалей', ['about 1 m²', 'около 1 м²'], [['Ozon', 'фанера ФК 18 мм']]],
+  ['desk', 'backpanel', 'Reinforced corner brackets 40 × 40', 'Уголки крепёжные усиленные 40 × 40', ['4', '4 шт.'], [['Ozon', 'уголок крепежный усиленный 40']]],
+  ['desk', 'desktop', 'Wood screws 4 × 16, 4 × 35 and 4 × 40', 'Саморезы по дереву 4 × 16, 4 × 35 и 4 × 40', ['1 box each', 'по 1 упаковке'], [['Ozon', 'саморезы по дереву 4x35'], ['Ozon', 'саморезы по дереву 4x40']]],
+  ['slide', 'profile', 'Aluminium profile 2020, 1000 mm', 'Алюминиевый профиль 2020, 1000 мм', ['1', '1 шт.'], [['Ozon', 'профиль алюминиевый 2020 1000 мм'], ['AliExpress', '2020 aluminum profile 1000mm', 'профиль 2020 1000 мм']]],
+  ['slide', 'rail', 'Linear rail HGR20, 1000 mm', 'Рельсовая направляющая HGR20, 1000 мм', ['1', '1 шт.'], [['Ozon', 'рельс HGR20 1000'], ['AliExpress', 'HGR20 1000mm', 'рельс HGR20 1000 мм']]],
+  ['slide', 'carriage', 'Flanged carriage HGW20CC', 'Каретка с фланцем HGW20CC', ['2', '2 шт.'], [['Ozon', 'каретка HGW20CC'], ['AliExpress', 'HGW20CC', 'каретка HGW20CC']]],
+  ['slide', 'rail', 'T-nuts M5 for 2020 profile', 'Т-гайки М5 для профиля 2020', ['20', '20 шт.'], [['Ozon', 'т-гайка М5 2020'], ['AliExpress', 'T-nut M5 2020', 'Т-гайка М5 2020']]],
+  ['slide', 'rail', 'Socket screws M5 × 16', 'Винты М5 × 16 с внутренним шестигранником', ['17', '17 шт.'], [['Ozon', 'винт М5х16 DIN 912']]],
+  ['slide', 'plate', 'Aluminium plate 8 mm, cut to 410 × 63', 'Алюминиевая пластина 8 мм, в размер 410 × 63', ['1', '1 шт.'], [['Ozon', 'пластина алюминиевая 8 мм'], ['AliExpress', 'aluminum plate 8mm', 'алюминиевая пластина 8 мм']]],
+  ['slide', 'plate', 'Socket screws M6 × 16 (plate and clips)', 'Винты М6 × 16 (пластина и скобы)', ['12', '12 шт.'], [['Ozon', 'винт М6х16 DIN 912']]],
+  ['slide', 'tab', 'Steel strip 30 × 4 for the two clips', 'Стальная полоса 30 × 4 на две скобы', ['0.5 m', '0,5 м'], [['Ozon', 'полоса стальная 30х4']]],
+  ['slide', 'tab', 'Threaded inserts M6 for wood + M6 × 30 screws with washers', 'Резьбовые вставки М6 для дерева и винты М6 × 30 с шайбами', ['4 + 4', '4 + 4 шт.'], [['Ozon', 'вставка резьбовая М6 для дерева'], ['Ozon', 'винт М6х30']]],
+  ['slide', 'stops', 'Aluminium angle 40 × 40 × 4 for the end stops', 'Алюминиевый уголок 40 × 40 × 4 на упоры', ['2 × 25 mm', '2 отрезка по 25 мм'], [['Ozon', 'уголок алюминиевый 40х40х4']]],
+  ['slide', 'stops', 'Threaded rubber bumpers M6', 'Резиновые демпферы с резьбой М6', ['2', '2 шт.'], [['Ozon', 'демпфер резиновый с резьбой М6'], ['AliExpress', 'rubber bumper M6', 'резиновый демпфер М6']]],
+  ['sled', 'sled', 'Birch plywood 12 mm, two pieces 420 × 340', 'Берёзовая фанера 12 мм, две детали 420 × 340', ['1 small sheet', '1 небольшой лист'], [['Ozon', 'фанера березовая 12 мм']]],
+  ['sled', 'sled', 'Wood glue PVA D3', 'Клей ПВА столярный D3', ['1', '1 шт.'], [['Ozon', 'клей ПВА столярный D3']]],
+  ['sled', 'glides', 'Self-adhesive PTFE glides Ø20', 'Самоклеящиеся тефлоновые подпятники Ø20', ['6', '6 шт.'], [['Ozon', 'подпятник тефлоновый самоклеящийся 20 мм'], ['WB', 'тефлоновые подпятники для мебели']]],
+  ['sled', 'plunger', 'Index plunger M12 with rest lock, Ø8 pin', 'Индексный фиксатор М12 с фиксацией, штифт Ø8', ['2', '2 шт.'], [['Ozon', 'фиксатор пружинный индексный М12'], ['AliExpress', 'index plunger M12 locking', 'индексный плунжер М12']]],
+  ['sled', 'plunger', 'Threaded inserts M12 for wood (plunger mounts)', 'Резьбовые вставки М12 для дерева (под фиксаторы)', ['2', '2 шт.'], [['Ozon', 'вставка резьбовая М12 для дерева']]],
+  ['sled', 'insert', 'Threaded inserts M10 for wood (desk sockets)', 'Резьбовые вставки М10 для дерева (гнёзда в столешнице)', ['4', '4 шт.'], [['Ozon', 'вставка резьбовая М10 для дерева']]],
+  ['pedals', 'slides', 'Ball-bearing drawer slides 450 mm, full extension', 'Шариковые направляющие 450 мм полного выдвижения', ['1 pair', '1 пара'], [['Ozon', 'направляющие шариковые 450 мм полного выдвижения']]],
+  ['pedals', 'brace', 'Piano hinge 300 mm', 'Рояльная петля 300 мм', ['1', '1 шт.'], [['Ozon', 'петля рояльная 300 мм']]],
+  ['pedals', 'brace', 'Rubber feet 25 mm + rubber bumper Ø20', 'Резиновые ножки 25 мм и демпфер Ø20', ['2 + 1', '2 + 1 шт.'], [['Ozon', 'ножка резиновая 25 мм']]],
+  ['pedals', 'brace', 'Countersunk cup magnet Ø20 + steel cup washer', 'Неодимовый магнит Ø20 с зенковкой и ответная шайба', ['1', '1 шт.'], [['Ozon', 'магнит неодимовый с зенковкой 20 мм']]],
+  ['pedals', 'pedalsled', 'Anti-slip rubber mat', 'Резиновый противоскользящий коврик', ['1', '1 шт.'], [['WB', 'коврик резиновый противоскользящий']]],
+  ['pedals', 'pedalsled', 'Velcro strap 25 mm + webbing for the toe loop', 'Ремень-липучка 25 мм и стропа для петли', ['1 + 1', '1 + 1 шт.'], [['Ozon', 'ремень липучка 25 мм'], ['Ozon', 'стропа 25 мм']]],
+  ['cables', 'cables', 'Cable grommet Ø60', 'Кабельная заглушка Ø60', ['1', '1 шт.'], [['Ozon', 'заглушка кабельная 60 мм']]],
+  ['cables', 'cables', 'Spiral wrap 10 mm, 2 m + velcro cable ties', 'Спиральная оплётка 10 мм, 2 м, и липучки для кабеля', ['1 + 10', '1 + 10 шт.'], [['Ozon', 'спиральная оплетка 10 мм'], ['Ozon', 'стяжки липучки для кабеля']]]
+];
+
+/* assembly steps: parts lit, camera view, mode (0 work, 1 game, 'cycle' runs it), English, Russian */
+const STEPS = [
+  [['desktop', 'pedestal'], 'overview', 0, ['Set up the desk', 'Stand the pedestals 640 mm apart with their fronts 40 mm behind the desktop’s front edge, and screw the desktop down into each from inside with six 4 × 35 screws. The underside should sit at 720 mm.'], ['Соберите стол', 'Поставьте тумбы на расстоянии 640 мм друг от друга, фасадами на 40 мм позади передней кромки, и прикрутите столешницу изнутри шестью саморезами 4 × 35 к каждой. Нижняя плоскость должна быть на 720 мм.']],
+  [['backpanel'], 'back', 0, ['Fit the back panel', 'Screw the 680 × 720 panel to the desktop’s underside at the back edge with four corner brackets, then tie it to each pedestal’s back with two 18 mm spacer blocks.'], ['Установите заднюю панель', 'Прикрутите панель 680 × 720 к нижней стороне столешницы у заднего края четырьмя уголками, затем соедините её с задними стенками тумб двумя проставками 18 мм с каждой стороны.']],
+  [['profile'], 'railWide', 0, ['Hang the profile', 'Drill Ø4.5 holes through the 2020 profile’s centre every 150 mm. Hold it under the front edge from x 570 to 1570, front face flush with the edge and tight to the desktop, and screw it up with 4 × 40 screws. Check it’s straight with a string line.'], ['Закрепите профиль', 'Просверлите по центру профиля 2020 отверстия Ø4,5 каждые 150 мм. Прижмите его под передней кромкой от x 570 до 1570, передней гранью заподлицо с кромкой, и прикрутите саморезами 4 × 40. Проверьте прямизну натянутой нитью.']],
+  [['rail', 'carriage'], 'rail', 0, ['Mount the rail and carriages', 'Drop an M5 T-nut into the profile’s front slot for every rail hole and bolt the HGR20 on, tightening from the middle out. Slide both carriages straight from their plastic dummy rail onto the steel one.'], ['Установите рельс и каретки', 'Вставьте Т-гайку М5 в передний паз профиля под каждое отверстие рельса и прикрутите HGR20, затягивая от середины к краям. Переведите обе каретки с пластиковой оправки прямо на стальной рельс.']],
+  [['plate'], 'rail', 0, ['Bolt on the plate', 'Bolt the 410 × 63 aluminium plate across both carriages with eight M6 × 16, carriage centres 300 mm apart. Check they still run freely end to end.'], ['Прикрутите пластину', 'Прикрутите алюминиевую пластину 410 × 63 к обеим кареткам восемью винтами М6 × 16, центры кареток в 300 мм. Проверьте, что они свободно идут по всей длине.']],
+  [['stops'], 'railWide', 1, ['Set the end stops', 'Fix the left stop in the profile’s bottom slot so the plate’s centre stops exactly at the desk’s centre, x 800: that is the game position. Fix the right stop for parking, plate centre at x 1340.'], ['Поставьте упоры', 'Закрепите левый упор в нижнем пазу профиля так, чтобы центр пластины останавливался точно по центру стола, x 800: это игровое положение. Правый упор ставится для парковки, центр пластины на x 1340.']],
+  [['sled', 'glides'], 'sledPark', 0, ['Build the sled', 'Cut the clamp pockets into one 12 mm layer, glue it under the other (420 × 340) and clamp overnight. Stick on six PTFE glides, then fit two M12 inserts for the plungers and two M6 inserts in the front edge, 190 mm each side of centre.'], ['Сделайте платформу', 'Вырежьте карманы под струбцины в одном слое 12 мм, приклейте его под второй (420 × 340) и оставьте под прессом на ночь. Наклейте шесть тефлоновых подпятников, затем вкрутите две вставки М12 под фиксаторы и две вставки М6 в передний край, в 190 мм от центра.']],
+  [['tab'], 'sledPark', 0, ['Hang the sled on the clips', 'Bend the two clips from 30 × 4 steel strip and bolt them to the plate’s ends. Sit the sled on the desk against them and screw through their slots into the M6 inserts. Tighten only once the sled rests on its glides, so the desk carries it.'], ['Повесьте платформу на скобы', 'Согните две скобы из стальной полосы 30 × 4 и прикрутите их к концам пластины. Поставьте платформу на стол вплотную к ним и вкрутите винты через пазы во вставки М6. Затягивайте, только когда платформа лежит на подпятниках, чтобы её нёс стол.']],
+  [['insert', 'plunger'], 'sledGame', 1, ['Drill the desk sockets', 'Screw the plungers in. Push the sled against the left stop, drop the pins to mark the desktop, then drill and screw in two M10 inserts flush. Repeat against the right stop for the parking spot.'], ['Сделайте гнёзда в столешнице', 'Вкрутите фиксаторы. Сдвиньте платформу к левому упору, опустите штифты, чтобы наметить точки, затем просверлите и вкрутите две вставки М10 заподлицо. То же у правого упора для парковки.']],
+  [['wheel'], 'sledGame', 1, ['Clamp the wheel', 'Set the V10 base flush with the sled’s front edge, centred, and tighten its own two clamps with their jaws in the pockets.'], ['Закрепите руль', 'Поставьте базу V10 заподлицо с передним краем платформы по центру и затяните её родные струбцины, губки в карманах.']],
+  [['slides', 'pedalsled', 'pedals'], 'pedals', 1, ['Fit the pedal slides and sled', 'Screw the slides’ fixed members to the pedestals’ inner walls at d 190 to 640, centre h 45, with screws no longer than 13 mm. Clip the pedal sled onto them and strap the pedal unit between its cleats.'], ['Установите направляющие и салазки педалей', 'Прикрутите неподвижные части направляющих к внутренним стенкам тумб, d от 190 до 640, центр на h 45, саморезами не длиннее 13 мм. Установите салазки и закрепите блок педалей между планками ремнём.']],
+  [['brace'], 'back', 1, ['Hinge the brace', 'Screw the piano hinge to the back panel with its knuckle at h 43, centred, and the brace onto it. Recess the cup magnet flush at h 300 so the folded brace stays up.'], ['Навесьте упор', 'Прикрутите рояльную петлю к задней панели осью на h 43 по центру, на неё упор. Утопите магнит заподлицо на h 300, чтобы поднятый упор держался.']],
+  [['cables'], 'overview', 1, ['Route the cables', 'Run USB and power from the back of the base along the sled to the Ø60 grommet at the back right, leaving about 70 cm of slack. Wrap the loop and check it at both ends of the travel.'], ['Проложите кабели', 'Проведите USB и питание от задней стороны базы по платформе к заглушке Ø60 сзади справа, с запасом около 70 см. Уберите петлю в оплётку и проверьте её в обоих крайних положениях.']],
+  [[], 'overview', 'cycle', ['Test it', 'Run five work-to-game cycles. The sled should glide with one hand, stop on each end stop with the pins dropping straight in, and not rock when you turn the wheel hard.'], ['Проверьте', 'Сделайте пять циклов из рабочего режима в игровой и обратно. Платформа должна скользить одной рукой, останавливаться на упорах так, чтобы штифты сразу входили в гнёзда, и не качаться при резком повороте руля.']]
+];
+
+const STORE = {
+  Ozon: q => 'https://www.ozon.ru/search/?text=' + encodeURIComponent(q),
+  WB: q => 'https://www.wildberries.ru/catalog/0/search.aspx?search=' + encodeURIComponent(q),
+  AliExpress: q => 'https://aliexpress.ru/wholesale?SearchText=' + encodeURIComponent(q)
+};
+
+/* ---------- language ---------- */
+const LANG_KEY = 'wheel-slide-lang';
+function initialLang(){
+  const q = new URLSearchParams(location.search).get('lang');
+  if(q === 'en' || q === 'ru') return q;
+  try{ const s = localStorage.getItem(LANG_KEY); if(s === 'en' || s === 'ru') return s; }catch(err){}
+  return /^ru\b/i.test(navigator.language || '') ? 'ru' : 'en';
+}
+let lang = initialLang();
+const L = () => I18N[lang];
+const RU = () => lang === 'ru';
+const partText = k => PARTS[k][lang];
+const linkQuery = l => (RU() && l[2]) || l[1];
+let refresh = () => {};
+function translateStatic(){
+  const t = L();
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t[el.dataset.i18nAria]); });
+  document.querySelectorAll('#lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+}
+function setLang(next){
+  lang = next;
+  try{ localStorage.setItem(LANG_KEY, next); }catch(err){}
+  translateStatic();
+  renderShop(); renderSteps(); refresh();
+}
+document.querySelectorAll('#lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+const nb = s => String(s).replace(/(\d) (?=(?:mm|мм|kg|кг|шт|m²|м²|m|м)(?![A-Za-zА-Яа-яЁё]))/g, '$1\u00a0').replace(/ × /g, '\u00a0×\u00a0');
+function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = nb(text); return e; }
+function storeLink(l){ const q = linkQuery(l); const a = el('a', null, l[0]); a.href = STORE[l[0]](q); a.target = '_blank'; a.rel = 'noopener'; a.title = q; return a; }
+
+/* ---------- shopping list and steps (work without the 3D library) ---------- */
+let has3D = false, onPart = () => {}, onStep = () => {}, activeStep = -1;
+function renderShop(){
+  const body = document.getElementById('shopBody');
+  body.textContent = '';
+  let g = '';
+  SHOP.forEach(r => {
+    if(r[0] !== g){
+      g = r[0];
+      const tr = el('tr', 'grp'); const th = el('th', null, GROUPS[g][RU() ? 1 : 0]); th.colSpan = 3; tr.appendChild(th); body.appendChild(tr);
+    }
+    const tr = el('tr');
+    const td1 = el('td'); td1.dataset.l = L().colItem;
+    const name = RU() ? r[3] : r[2];
+    if(has3D){ const b = el('button', 'lnk', name); b.type = 'button'; b.addEventListener('click', () => onPart(r[1], true)); td1.appendChild(b); }
+    else td1.textContent = nb(name);
+    const td2 = el('td', 'q', r[4][RU() ? 1 : 0]); td2.dataset.l = L().colQty;
+    const td3 = el('td'); td3.dataset.l = L().colSearch;
+    td3.appendChild(el('span', 'term', '«' + linkQuery(r[5][0]) + '»'));
+    const p = el('div', 'pills'); r[5].forEach(l => p.appendChild(storeLink(l))); td3.appendChild(p);
+    tr.append(td1, td2, td3); body.appendChild(tr);
+  });
+}
+function renderSteps(){
+  const ol = document.getElementById('steps');
+  ol.textContent = '';
+  STEPS.forEach((s, i) => {
+    const txt = RU() ? s[4] : s[3];
+    const li = el('li'); if(i === activeStep){ li.className = 'cur'; li.setAttribute('aria-current', 'step'); }
+    const body = el('div');
+    body.append(el('h3', null, txt[0]), el('p', null, txt[1]));
+    if(has3D){ const b = el('button', null, L().showStep); b.type = 'button'; b.addEventListener('click', () => onStep(i)); body.appendChild(b); }
+    li.append(el('div', 'n', String(i + 1)), body);
+    ol.appendChild(li);
+  });
+}
+
+translateStatic();
+has3D = !!window.THREE;
+renderShop(); renderSteps();
+if(!has3D){
+  document.getElementById('pname').textContent = L().pickTitle;
+  document.getElementById('pspec').textContent = L().noLib;
+  document.getElementById('bar').hidden = true;
+  return;
+}
+
+/* ---------- renderer, scene, camera ---------- */
+const canvas = document.getElementById('c');
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 40);
+const VIEWS = {
+  overview: { t:[0.90, 0.55, -0.28], th:0.60, ph:1.12, r:2.55 },
+  back:     { t:[0.80, 0.32, -0.62], th:0.95, ph:1.12, r:2.1 },
+  railWide: { t:[1.07, 0.70,  0.00], th:0.05, ph:1.60, r:1.95 },
+  rail:     { t:[1.07, 0.71,  0.02], th:0.32, ph:1.64, r:1.2 },
+  sledPark: { t:[1.34, 0.80, -0.14], th:0.42, ph:1.08, r:1.3 },
+  sledGame: { t:[0.80, 0.80, -0.14], th:0.42, ph:1.08, r:1.3 },
+  pedals:   { t:[0.80, 0.16, -0.30], th:0.12, ph:1.02, r:1.75 }
+};
+const cam = { t:new THREE.Vector3(...VIEWS.overview.t), th:VIEWS.overview.th, ph:VIEWS.overview.ph, r:VIEWS.overview.r };
+let camGoal = null;
+const PHMAX = 1.95;
+function placeCamera(){
+  camera.position.set(cam.t.x + cam.r*Math.sin(cam.ph)*Math.sin(cam.th), cam.t.y + cam.r*Math.cos(cam.ph), cam.t.z + cam.r*Math.sin(cam.ph)*Math.cos(cam.th));
+  if(camera.position.y < 0.05) camera.position.y = 0.05;
+  camera.lookAt(cam.t);
+}
+function isDark(){
+  const t = document.documentElement.dataset.theme;
+  if(t) return t === 'dark';
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+let floor, wall;
+function applyTheme(){
+  const d = isDark();
+  scene.background = new THREE.Color(d ? 0x1b1e1d : 0xe6e8e4);
+  if(floor) floor.material.color.set(d ? 0x2a2e2c : 0xd9dcd6);
+  if(wall) wall.material.color.set(d ? 0x24282a : 0xeef0ec);
+}
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f72, 0.55));
+const sun = new THREE.DirectionalLight(0xfff3e4, 1.25);
+sun.position.set(2.4, 3.6, 2.6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left:-2.2, right:2.2, top:2.2, bottom:-2.2, near:0.5, far:12});
+sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.01;
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0xdfe8ff, 0.35);
+fill.position.set(-2.5, 2.0, -1.5);
+scene.add(fill);
+
+(function makeEnv(){
+  const env = new THREE.Scene();
+  env.add(new THREE.Mesh(new THREE.SphereGeometry(8, 24, 16), new THREE.MeshBasicMaterial({color:0x8e9092, side:THREE.BackSide})));
+  const lamp = (x,y,z,w,h,c) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:c, side:THREE.DoubleSide})); m.position.set(x,y,z); m.lookAt(0,0,0); env.add(m); };
+  lamp(0, 6, 0, 4, 4, 0xffffff); lamp(5, 2, 3, 3, 2, 0xf4f0e6); lamp(-5, 2, -2, 3, 2, 0xd8e2f2); lamp(0, -5, 0, 6, 6, 0x4a4a48);
+  const pm = new THREE.PMREMGenerator(renderer);
+  pm.compileCubemapShader();
+  scene.environment = pm.fromScene(env, 0.04).texture;
+  pm.dispose();
+})();
+
+/* ---------- materials ---------- */
+function woodCanvas(base, grain, dark, density, seed0){
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = base; g.fillRect(0,0,512,512);
+  let seed = seed0;
+  const rnd = () => { seed = (seed*9301 + 49297) % 233280; return seed/233280; };
+  for(let i=0;i<density;i++){
+    const y = rnd()*512, amp = 1.5 + rnd()*7, f = 0.008 + rnd()*0.03, ph = rnd()*6.28;
+    g.strokeStyle = rnd() < 0.3 ? dark : grain;
+    g.globalAlpha = 0.07 + rnd()*0.2;
+    g.lineWidth = 0.5 + rnd()*2.4;
+    g.beginPath();
+    for(let x=0;x<=512;x+=12){ const yy = y + Math.sin(x*f+ph)*amp; if(x===0) g.moveTo(x,yy); else g.lineTo(x,yy); }
+    g.stroke();
+  }
+  g.globalAlpha = 1;
+  for(let i=0;i<2600;i++){ g.fillStyle = rnd()<0.5 ? grain : dark; g.globalAlpha = 0.03 + rnd()*0.05; g.fillRect(rnd()*512, rnd()*512, 1+rnd()*2, 1); }
+  g.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+  return t;
+}
+function plyEdgeCanvas(vertical){
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  const g = c.getContext('2d');
+  const cols = ['#e3cfa6','#b98f5e','#e8d7b4','#c39a68','#ebdbb9','#b78a58','#e5d2aa','#bc9262','#ead9b6','#c09766','#e4d0a7','#b98e5c','#e7d5b1'];
+  const w = 256/cols.length;
+  cols.forEach((col, i) => { g.fillStyle = col; if(vertical) g.fillRect(i*w, 0, w+1, 256); else g.fillRect(0, i*w, 256, w+1); });
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
+}
+const texOak = woodCanvas('#b8905c', '#8f6a3c', '#6d4d2a', 170, 7); texOak.repeat.set(2, 1);
+const texPly = woodCanvas('#e6d3ab', '#c8aa78', '#a98652', 110, 11);
+const M = {
+  ply: new THREE.MeshStandardMaterial({map:texPly, roughness:0.72}),
+  plyEdgeU: new THREE.MeshStandardMaterial({map:plyEdgeCanvas(true), roughness:0.8}),
+  plyEdgeV: new THREE.MeshStandardMaterial({map:plyEdgeCanvas(false), roughness:0.8}),
+  oak: new THREE.MeshStandardMaterial({map:texOak, roughness:0.45}),
+  lam: new THREE.MeshStandardMaterial({color:0xd8d5ce, roughness:0.55, metalness:0.02}),
+  lamFront: new THREE.MeshStandardMaterial({color:0xf3f2ee, roughness:0.4, metalness:0.02}),
+  alu: new THREE.MeshStandardMaterial({color:0xd4d8db, roughness:0.32, metalness:0.85}),
+  zinc: new THREE.MeshStandardMaterial({color:0xb9bdc1, roughness:0.4, metalness:0.9}),
+  steel: new THREE.MeshStandardMaterial({color:0x9ea3a8, roughness:0.35, metalness:0.95}),
+  dark: new THREE.MeshStandardMaterial({color:0x2c2f33, roughness:0.45, metalness:0.6}),
+  chrome: new THREE.MeshStandardMaterial({color:0xe4e7ea, roughness:0.12, metalness:1.0}),
+  black: new THREE.MeshStandardMaterial({color:0x202224, roughness:0.5, metalness:0.15}),
+  plastic: new THREE.MeshStandardMaterial({color:0x16181a, roughness:0.55, metalness:0.1}),
+  rubber: new THREE.MeshStandardMaterial({color:0x111213, roughness:0.95}),
+  grip: new THREE.MeshStandardMaterial({color:0x1a1b1d, roughness:0.9}),
+  red: new THREE.MeshStandardMaterial({color:0xb8262b, roughness:0.5, metalness:0.1}),
+  brass: new THREE.MeshStandardMaterial({color:0xc9a85a, roughness:0.4, metalness:0.9}),
+  ptfe: new THREE.MeshStandardMaterial({color:0xf4f4f2, roughness:0.35}),
+  felt: new THREE.MeshStandardMaterial({color:0x4b4f55, roughness:1.0}),
+  keys: new THREE.MeshStandardMaterial({color:0x3a3d42, roughness:0.6}),
+  screen: new THREE.MeshStandardMaterial({color:0x10161c, roughness:0.2, metalness:0.3, emissive:0x0b1a26, emissiveIntensity:0.6})
+};
+function plyMats(axis){
+  const F = M.ply, U = M.plyEdgeU, V = M.plyEdgeV;
+  const px = axis==='x' ? F : (axis==='y' ? V : U);
+  const py = axis==='y' ? F : (axis==='x' ? U : V);
+  const pz = axis==='z' ? F : (axis==='x' ? U : V);
+  return [px, px, py, py, pz, pz];
+}
+const PLYX = plyMats('x'), PLYY = plyMats('y'), PLYZ = plyMats('z');
+
+/* ---------- geometry helpers: mm in, metres out; x sideways, h up, d toward the wall ---------- */
+const mm = v => v/1000;
+const partMeshes = {};
+function tag(mesh, part){
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  if(part){ mesh.userData.part = part; (partMeshes[part] = partMeshes[part] || []).push(mesh); }
+  return mesh;
+}
+function box(part, mat, xr, hr, dr){
+  const m = new THREE.Mesh(new THREE.BoxGeometry(mm(xr[1]-xr[0]), mm(hr[1]-hr[0]), mm(dr[1]-dr[0])), mat);
+  m.position.set(mm((xr[0]+xr[1])/2), mm((hr[0]+hr[1])/2), -mm((dr[0]+dr[1])/2));
+  return tag(m, part);
+}
+function cyl(part, mat, axis, x, h, d, r, len, seg){
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(mm(r), mm(r), mm(len), seg || 24), mat);
+  if(axis==='x') m.rotation.z = Math.PI/2; else if(axis==='z') m.rotation.x = Math.PI/2;
+  m.position.set(mm(x), mm(h), -mm(d));
+  return tag(m, part);
+}
+const P = (x, h, d) => new THREE.Vector3(mm(x), mm(h), -mm(d));
+const UP = new THREE.Vector3(0,1,0), tmpA = new THREE.Vector3(), tmpD = new THREE.Vector3(), tmpQ = new THREE.Quaternion();
+/* a unit-length cylinder stretched between two points, for cables */
+function rod(part, mat, r){ const m = new THREE.Mesh(new THREE.CylinderGeometry(mm(r), mm(r), 1, 10), mat); return tag(m, part); }
+function stretch(m, a, b){
+  tmpD.copy(b).sub(a); const len = Math.max(tmpD.length(), 0.001); tmpD.normalize();
+  m.position.copy(a).add(b).multiplyScalar(0.5);
+  tmpQ.setFromUnitVectors(UP, tmpD); m.quaternion.copy(tmpQ); m.scale.set(1, len, 1);
+}
+
+/* ---------- room ---------- */
+floor = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), new THREE.MeshStandardMaterial({color:0xd9dcd6, roughness:0.9}));
+floor.rotation.x = -Math.PI/2; floor.position.set(0.8, 0, -0.2); floor.receiveShadow = true; scene.add(floor);
+wall = new THREE.Mesh(new THREE.PlaneGeometry(7, 3), new THREE.MeshStandardMaterial({color:0xeef0ec, roughness:0.95}));
+wall.position.set(0.8, 1.5, -0.83); wall.receiveShadow = true; scene.add(wall);
+
+/* ---------- desk ---------- */
+scene.add(box('desktop', M.oak, [0,1600], [720,750], [0,800]));
+function pedestal(x0, drawers){
+  scene.add(box('pedestal', M.lam, [x0, x0+480], [0,720], [40,640]));
+  scene.add(box('pedestal', M.lamFront, [x0+6, x0+474], [663,715], [22,40]));
+  const pitch = 658/drawers;
+  for(let i=0;i<drawers;i++){
+    const h0 = i*pitch + 5, h1 = (i+1)*pitch - 3, hc = (h0+h1)/2;
+    scene.add(box('pedestal', M.lamFront, [x0+6, x0+474], [h0,h1], [22,40]));
+    scene.add(cyl('pedestal', M.steel, 'x', x0+240, hc, 8, 4, 120));
+    scene.add(cyl('pedestal', M.steel, 'z', x0+185, hc, 15, 4, 14));
+    scene.add(cyl('pedestal', M.steel, 'z', x0+295, hc, 15, 4, 14));
+  }
+}
+pedestal(0, 4);
+pedestal(1120, 3);
+scene.add(box('backpanel', PLYZ, [460,1140], [0,720], [762,780]));
+[[462,480],[1120,1138]].forEach(xr => { scene.add(box('backpanel', PLYX, xr, [100,180], [640,762])); scene.add(box('backpanel', PLYX, xr, [560,640], [640,762])); });
+[560, 1040].forEach(x => { scene.add(box('backpanel', M.steel, [x-20,x+20], [716,720], [722,762])); scene.add(box('backpanel', M.steel, [x-20,x+20], [680,720], [758,762])); });
+
+/* context objects: not parts, hidden with the desktop */
+const context = [];
+function ctx(m){ m.castShadow = true; m.receiveShadow = true; scene.add(m); context.push(m); return m; }
+ctx(box(null, M.plastic, [720,880], [750,758], [610,720]));
+ctx(box(null, M.plastic, [790,810], [758,960], [690,710]));
+ctx(box(null, M.plastic, [530,1070], [900,1220], [665,690]));
+ctx(box(null, M.screen, [540,1060], [910,1210], [664,665]));
+const keyboard = new THREE.Group(); scene.add(keyboard); context.push(keyboard);
+keyboard.add(box(null, M.plastic, [0,450], [750,770], [0,140]));
+keyboard.add(box(null, M.keys, [12,438], [770,773], [10,130]));
+
+/* ---------- side slide: profile, rail, stops (fixed) ---------- */
+scene.add(box('profile', M.alu, [570,1570], [700,720], [0,20]));
+scene.add(box('rail', M.steel, [570,1570], [700,720], [-17.5,0]));
+for(let x=600; x<=1560; x+=60) scene.add(cyl('rail', M.dark, 'z', x, 710, -17.6, 4.75, 0.6, 12));
+function endStop(xBump, dir){
+  /* dir: +1 bumper faces right (left stop), -1 faces left (right stop) */
+  const legX = dir > 0 ? [xBump-10-4, xBump-10] : [xBump+10, xBump+10+4];
+  const topX = dir > 0 ? [xBump-10-25, xBump-10] : [xBump+10, xBump+10+25];
+  scene.add(box('stops', M.alu, topX, [696,700], [-26,20]));
+  scene.add(box('stops', M.alu, legX, [664,696], [-26,-2]));
+  scene.add(cyl('stops', M.rubber, 'x', xBump - dir*5, 690, -17, 8, 10));
+}
+endStop(611, 1);
+endStop(1529, -1);
+
+/* desk sockets and cable grommet */
+[620, 980, 1160, 1520].forEach(x => { scene.add(cyl('insert', M.brass, 'y', x, 750.1, 25, 7, 1.2)); scene.add(cyl('insert', M.dark, 'y', x, 750.3, 25, 4.2, 1.2)); });
+scene.add(cyl('cables', M.plastic, 'y', 1480, 751, 720, 32, 2.5));
+scene.add(cyl('cables', M.dark, 'y', 1480, 751.6, 720, 24, 2.5));
+
+/* ---------- moving wheel assembly, built around its centre line (x 0) ---------- */
+const slider = new THREE.Group(); scene.add(slider);
+[-150, 150].forEach(cx => {
+  slider.add(box('carriage', M.steel, [cx-34.75, cx+34.75], [678.5,741.5], [-30,-4]));
+  slider.add(box('carriage', M.black, [cx-38.75, cx-34.75], [683,737], [-29,-6]));
+  slider.add(box('carriage', M.black, [cx+34.75, cx+38.75], [683,737], [-29,-6]));
+  [-20, 20].forEach(dx => [-26.5, 26.5].forEach(dh => slider.add(cyl('plate', M.dark, 'z', cx+dx, 710+dh, -39, 5, 3, 12))));
+});
+slider.add(cyl('carriage', M.brass, 'x', 191, 725, -17, 2.5, 8, 8));
+slider.add(box('plate', M.alu, [-205,205], [678.5,741.5], [-38,-30]));
+[-1, 1].forEach(s => {
+  const x0 = s*190 - 15, x1 = s*190 + 15;
+  slider.add(box('tab', M.zinc, [x0,x1], [700,781], [-42,-38]));
+  slider.add(box('tab', M.zinc, [x0,x1], [777,781], [-42,0]));
+  slider.add(box('tab', M.zinc, [x0,x1], [755,781], [-4,0]));
+  slider.add(cyl('tab', M.dark, 'z', s*190, 766, -6, 5, 4, 12));
+  slider.add(cyl('tab', M.dark, 'z', s*190, 715, -44, 5, 4, 12));
+});
+slider.add(box('sled', PLYY, [-210,210], [765,777], [0,340]));
+slider.add(box('sled', PLYY, [-210,210], [753,765], [0,340]));
+[-170, 0, 170].forEach(x => [60, 310].forEach(d => slider.add(cyl('glides', M.ptfe, 'y', x, 751.5, d, 10, 3))));
+/* plungers: hex body on the sled, pin and knob lift together */
+const pins = new THREE.Group(); slider.add(pins);
+[-180, 180].forEach(x => {
+  slider.add(cyl('plunger', M.zinc, 'y', x, 783, 25, 9.5, 12, 6));
+  pins.add(cyl('plunger', M.steel, 'y', x, 769, 25, 4, 62));
+  pins.add(cyl('plunger', M.black, 'y', x, 808, 25, 12, 16));
+  pins.add(cyl('plunger', M.black, 'y', x, 817, 25, 8, 4));
+});
+/* PXN V10: base on the sled, rim in front of the desk edge */
+slider.add(box('wheel', M.plastic, [-135,135], [777,947], [0,230]));
+slider.add(box('wheel', M.black, [-110,110], [947,961], [15,200]));
+slider.add(box('wheel', M.red, [-120,120], [870,878], [-1,0]));
+slider.add(cyl('wheel', M.black, 'z', 0, 927, -14, 24, 30));
+slider.add(cyl('wheel', M.zinc, 'z', 0, 927, -28, 32, 6));
+const rim = new THREE.Mesh(new THREE.TorusGeometry(mm(140), mm(17), 20, 72), M.grip);
+rim.position.set(0, mm(927), mm(40)); slider.add(tag(rim, 'wheel'));
+slider.add(cyl('wheel', M.black, 'z', 0, 927, -42, 46, 22));
+[0, 2*Math.PI/3, 4*Math.PI/3].forEach(a => {
+  const g = new THREE.Group(); g.position.set(0, mm(927), 0); g.rotation.z = a + Math.PI;
+  g.add(box('wheel', M.black, [-14,14], [40,130], [-46,-34])); slider.add(g);
+});
+slider.add(box('wheel', M.black, [-112,-88], [905,955], [-34,-30]));
+slider.add(box('wheel', M.black, [88,112], [905,955], [-34,-30]));
+const cable1 = rod('cables', M.black, 4); slider.add(cable1);
+stretch(cable1, P(60, 800, 230), P(60, 784, 340));
+const cable2 = rod('cables', M.black, 4); scene.add(cable2);
+const GROMMET = P(1480, 756, 720);
+
+/* ---------- pedals: slides on the pedestal walls, sled, brace ---------- */
+scene.add(box('slides', M.zinc, [480,492.7], [22.5,67.5], [190,640]));
+scene.add(box('slides', M.zinc, [1107.3,1120], [22.5,67.5], [190,640]));
+const psled = new THREE.Group(); scene.add(psled);
+psled.add(box('pedalsled', PLYY, [510.7,1089.3], [25,43], [0,480]));
+psled.add(box('pedalsled', PLYX, [492.7,510.7], [15,75], [0,480]));
+psled.add(box('pedalsled', PLYX, [1089.3,1107.3], [15,75], [0,480]));
+psled.add(box('pedalsled', PLYZ, [510.7,1089.3], [43,103], [462,480]));
+psled.add(box('pedalsled', M.rubber, [520,1080], [43,46], [10,450]));
+psled.add(box('slides', M.zinc, [492.7,495.5], [24,66], [30,480]));
+psled.add(box('slides', M.zinc, [1104.5,1107.3], [24,66], [30,480]));
+psled.add(box('pedalsled', PLYZ, [650,950], [46,64], [22,40]));
+psled.add(box('pedalsled', PLYZ, [650,950], [46,64], [340,358]));
+psled.add(box('pedals', M.plastic, [610,990], [46,70], [40,340]));
+[690, 800, 910].forEach(x => {
+  const lg = new THREE.Group(); lg.position.set(mm(x), mm(150), -mm(250)); lg.rotation.x = -0.42;
+  lg.add(box('pedals', M.steel, [-11,11], [-90,90], [-7,7]));
+  lg.add(box('pedals', M.rubber, [-30,30], [60,120], [-14,-7]));
+  lg.add(box('pedals', M.plastic, [-30,30], [60,120], [-7,-4]));
+  psled.add(lg);
+});
+const loop = new THREE.Mesh(new THREE.TorusGeometry(mm(28), mm(5), 10, 32), M.felt);
+loop.position.set(mm(800), mm(44), mm(2)); psled.add(tag(loop, 'pedalsled'));
+const brace = new THREE.Group(); brace.position.set(0, mm(43), -mm(762)); scene.add(brace);
+brace.add(box('brace', PLYY, [650,950], [-18,0], [-272,0]));
+brace.add(cyl('brace', M.rubber, 'y', 710, -30.5, -242, 10, 25));
+brace.add(cyl('brace', M.rubber, 'y', 890, -30.5, -242, 10, 25));
+brace.add(cyl('brace', M.rubber, 'z', 800, -9, -277, 10, 10));
+brace.add(cyl('brace', M.steel, 'y', 800, 0.5, -257, 10, 1));
+scene.add(cyl('brace', M.zinc, 'x', 800, 43, 762, 5, 300));
+scene.add(cyl('brace', M.steel, 'z', 800, 300, 761, 10, 2));
+
+/* ---------- motion ---------- */
+const ease = u => u < 0.5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2;
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const seg = (t, a, b) => ease(clamp01((t - a)/(b - a)));
+const PARK = 1340, CENTRE = 800;
+let pos = 0, goal = 0;
+function phaseOf(t){
+  if(t <= 0.001) return 'work';
+  if(t >= 0.999) return 'game';
+  return t < 0.15 ? 'kb' : t < 0.20 ? 'up' : t < 0.65 ? 'slide' : t < 0.70 ? 'down' : t < 0.88 ? 'sled' : 'brace';
+}
+function apply(t){
+  const k = seg(t, 0, 0.15);
+  keyboard.position.set(mm(575 - 195*k), 0, -mm(60 + 320*k));
+  const lift = seg(t, 0.15, 0.20) * (1 - seg(t, 0.65, 0.70));
+  pins.position.y = mm(18*lift);
+  const c = PARK + (CENTRE - PARK)*seg(t, 0.20, 0.65);
+  slider.position.x = mm(c);
+  slider.updateMatrixWorld(true);
+  tmpA.copy(P(60, 784, 340)); tmpA.x += mm(c);
+  stretch(cable2, tmpA, GROMMET);
+  psled.position.z = -mm(264*(1 - seg(t, 0.70, 0.88)));
+  brace.rotation.x = -Math.PI/2*(1 - seg(t, 0.88, 1));
+  document.getElementById('phase').textContent = L().phase[phaseOf(t)];
+}
+
+const slider01 = document.getElementById('slider');
+const btnWork = document.getElementById('btnWork');
+const btnGame = document.getElementById('btnGame');
+function setButtons(){ btnWork.classList.toggle('on', pos < 0.5); btnGame.classList.toggle('on', pos >= 0.5); }
+btnWork.addEventListener('click', () => { goal = 0; });
+btnGame.addEventListener('click', () => { goal = 1; });
+slider01.addEventListener('input', () => { pos = goal = slider01.value/1000; apply(pos); setButtons(); });
+
+/* ---------- selection, visibility, steps ---------- */
+const nameEl = document.getElementById('pname'), supEl = document.getElementById('psup'), qtyEl = document.getElementById('pqty'), specEl = document.getElementById('pspec'), moreEl = document.getElementById('pmore'), chips = document.getElementById('chips');
+let sel = null; /* {part} or {step} */
+let lit = [];
+const glowCache = new Map();
+function glowFor(mat){
+  if(!glowCache.has(mat)){ const m = mat.clone(); m.emissive = new THREE.Color(0x22a07a); m.emissiveIntensity = 0.55; glowCache.set(mat, m); }
+  return glowCache.get(mat);
+}
+function light(parts){
+  lit.forEach(p => (partMeshes[p] || []).forEach(m => { if(m.userData.base){ m.material = m.userData.base; m.userData.base = null; } }));
+  lit = parts.slice();
+  lit.forEach(p => (partMeshes[p] || []).forEach(m => { m.userData.base = m.material; m.material = Array.isArray(m.material) ? m.material.map(glowFor) : glowFor(m.material); }));
+}
+function buyList(part){
+  const wrap = el('div');
+  wrap.appendChild(el('h3', null, L().buy));
+  if(OWNED[part]){
+    const li = el('p', 'spec', L().owned); wrap.appendChild(li);
+    const p = el('div', 'pills'); p.appendChild(storeLink(OWNED[part])); wrap.appendChild(p);
+    return wrap;
+  }
+  const ul = el('ul', 'buy');
+  SHOP.filter(r => r[1] === part).forEach(r => {
+    const li = el('li'); const w = el('div', 'what', RU() ? r[3] : r[2]);
+    w.append(' ', el('span', null, '× ' + r[4][RU() ? 1 : 0]));
+    const p = el('div', 'pills'); r[5].forEach(l => p.appendChild(storeLink(l)));
+    li.append(w, p); ul.appendChild(li);
+  });
+  wrap.appendChild(ul);
+  return wrap;
+}
+function renderCard(){
+  moreEl.textContent = ''; supEl.hidden = true;
+  if(!sel){ nameEl.textContent = L().pickTitle; qtyEl.textContent = L().pickQty; specEl.textContent = L().pickSpec; return; }
+  if(sel.part){
+    const p = partText(sel.part);
+    nameEl.textContent = nb(p[0]); qtyEl.textContent = nb(L().qty + p[1]); specEl.textContent = nb(p[2]);
+    moreEl.appendChild(buyList(sel.part));
+    return;
+  }
+  const s = STEPS[sel.step], txt = RU() ? s[4] : s[3];
+  supEl.hidden = false; supEl.textContent = L().stepOf(sel.step + 1, STEPS.length);
+  nameEl.textContent = nb(txt[0]); qtyEl.textContent = ''; specEl.textContent = nb(txt[1]);
+  if(s[0].length){
+    moreEl.appendChild(el('h3', null, L().stepParts));
+    const p = el('div', 'pills');
+    s[0].forEach(k => { const b = el('button', null, partText(k)[0]); b.type = 'button'; b.addEventListener('click', () => selectPart(k)); p.appendChild(b); });
+    moreEl.appendChild(p);
+  }
+}
+function markChips(){ Object.keys(chipEls).forEach(k => chipEls[k].chip.classList.toggle('on', lit.includes(k))); }
+function selectPart(k){
+  sel = k ? {part:k} : null; activeStep = -1;
+  light(k ? [k] : []);
+  renderCard(); markChips(); renderSteps();
+}
+function flyTo(name){ const v = VIEWS[name]; camGoal = { t:new THREE.Vector3(...v.t), th:v.th, ph:v.ph, r:v.r }; }
+onPart = (k, scroll) => { selectPart(k); if(!shown[k]) setShown(k, true); if(scroll) stage.scrollIntoView({behavior:'smooth', block:'start'}); };
+onStep = i => {
+  const s = STEPS[i];
+  sel = {step:i}; activeStep = i;
+  s[0].forEach(k => { if(!shown[k]) setShown(k, true); });
+  light(s[0]);
+  if(s[2] === 'cycle') goal = pos < 0.5 ? 1 : 0; else goal = s[2];
+  flyTo(s[1]);
+  renderCard(); markChips(); renderSteps();
+  stage.scrollIntoView({behavior:'smooth', block:'start'});
+};
+
+const chipEls = {};
+Object.keys(PARTS).forEach(k => {
+  const chip = el('span', 'chip');
+  const label = el('label');
+  const boxIn = el('input'); boxIn.type = 'checkbox'; boxIn.checked = true;
+  boxIn.addEventListener('change', () => setShown(k, boxIn.checked));
+  label.appendChild(boxIn);
+  const b = el('button'); b.type = 'button';
+  b.addEventListener('click', () => { selectPart(k); document.getElementById('card').scrollIntoView({behavior:'smooth', block:'nearest'}); });
+  chip.append(label, b);
+  chips.appendChild(chip);
+  chipEls[k] = {chip, label, box:boxIn, b};
+});
+const showAll = el('button'); showAll.type = 'button'; showAll.id = 'showAll'; showAll.hidden = true;
+showAll.addEventListener('click', () => Object.keys(PARTS).forEach(k => setShown(k, true)));
+chips.appendChild(showAll);
+function labelChips(){
+  Object.keys(chipEls).forEach(k => {
+    const c = chipEls[k], n = partText(k)[0];
+    c.b.textContent = n; c.box.setAttribute('aria-label', L().show(n)); c.label.title = L().show(n);
+  });
+  showAll.textContent = L().showAll;
+}
+const xray = document.getElementById('xray');
+const shown = {};
+Object.keys(PARTS).forEach(k => { shown[k] = true; });
+function setShown(part, on){
+  shown[part] = on;
+  (partMeshes[part] || []).forEach(m => { m.visible = on; });
+  chipEls[part].box.checked = on;
+  chipEls[part].chip.classList.toggle('off', !on);
+  if(part === 'desktop') context.forEach(o => { o.visible = on; });
+  xray.checked = !shown.desktop && !shown.pedestal;
+  showAll.hidden = Object.keys(shown).every(k => shown[k]);
+}
+xray.addEventListener('change', () => { const inside = xray.checked; setShown('desktop', !inside); setShown('pedestal', !inside); });
+
+const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
+function pick(px, py){
+  const r = canvas.getBoundingClientRect();
+  ndc.x = ((px - r.left)/r.width)*2 - 1; ndc.y = -((py - r.top)/r.height)*2 + 1;
+  ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects(scene.children, true);
+  for(const h of hits){ if(!h.object.visible) continue; if(h.object.userData.part){ selectPart(h.object.userData.part); return; } if(context.includes(h.object) || context.includes(h.object.parent)) continue; }
+}
+
+/* ---------- orbit controls ---------- */
+const pointers = new Map(); let moved = 0, downAt = 0, pinchDist = 0;
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, {x:e.clientX, y:e.clientY}); moved = 0; downAt = performance.now(); camGoal = null; if(pointers.size===2){ const p = [...pointers.values()]; pinchDist = Math.hypot(p[0].x-p[1].x, p[0].y-p[1].y); } });
+canvas.addEventListener('pointermove', e => {
+  if(!pointers.has(e.pointerId)) return;
+  const prev = pointers.get(e.pointerId);
+  const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+  pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  moved += Math.abs(dx) + Math.abs(dy);
+  if(pointers.size === 1){ cam.th -= dx*0.006; cam.ph = Math.min(PHMAX, Math.max(0.15, cam.ph - dy*0.006)); }
+  else if(pointers.size === 2){
+    const p = [...pointers.values()]; const d = Math.hypot(p[0].x-p[1].x, p[0].y-p[1].y);
+    if(pinchDist > 0) cam.r = Math.min(7, Math.max(0.6, cam.r * pinchDist/d));
+    pinchDist = d;
+  }
+});
+canvas.addEventListener('pointerup', e => { if(pointers.size === 1 && moved < 8 && performance.now() - downAt < 600) pick(e.clientX, e.clientY); pointers.delete(e.pointerId); pinchDist = 0; });
+canvas.addEventListener('pointercancel', e => { pointers.delete(e.pointerId); pinchDist = 0; });
+canvas.addEventListener('wheel', e => { e.preventDefault(); camGoal = null; cam.r = Math.min(7, Math.max(0.6, cam.r * (1 + e.deltaY*0.0012))); }, {passive:false});
+canvas.addEventListener('keydown', e => {
+  const step = 0.08;
+  if(e.key==='ArrowLeft') cam.th += step; else if(e.key==='ArrowRight') cam.th -= step;
+  else if(e.key==='ArrowUp') cam.ph = Math.max(0.15, cam.ph - step); else if(e.key==='ArrowDown') cam.ph = Math.min(PHMAX, cam.ph + step);
+  else if(e.key==='+' || e.key==='=') cam.r = Math.max(0.6, cam.r*0.9); else if(e.key==='-') cam.r = Math.min(7, cam.r*1.1);
+  else return;
+  camGoal = null; e.preventDefault();
+});
+
+/* ---------- sizing and loop ---------- */
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w/h; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+if(window.ResizeObserver){ const ro = new ResizeObserver(resize); ro.observe(stage); }
+if(window.matchMedia){ try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); }catch(err){} }
+const mo = new MutationObserver(applyTheme); mo.observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+
+const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last = performance.now();
+function frame(now){
+  const dt = Math.min(0.05, (now - last)/1000); last = now;
+  if(Math.abs(goal - pos) > 0.0005){
+    const speed = reduced ? 10 : 0.42;
+    pos += Math.sign(goal - pos) * Math.min(Math.abs(goal - pos), speed*dt);
+    slider01.value = Math.round(pos*1000);
+    apply(pos); setButtons();
+  }
+  if(camGoal){
+    const k = reduced ? 1 : 1 - Math.pow(0.002, dt);
+    cam.t.lerp(camGoal.t, k); cam.th += (camGoal.th - cam.th)*k; cam.ph += (camGoal.ph - cam.ph)*k; cam.r += (camGoal.r - cam.r)*k;
+    if(Math.abs(camGoal.r - cam.r) < 0.002 && cam.t.distanceTo(camGoal.t) < 0.002) camGoal = null;
+  }
+  placeCamera();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+refresh = () => { labelChips(); renderCard(); apply(pos); };
+/*TEST-HOOK*/
+resize(); applyTheme(); refresh(); setButtons(); renderShop(); renderSteps();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
