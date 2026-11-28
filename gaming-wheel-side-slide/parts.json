@@ -1,0 +1,1276 @@
+{
+  "parts": {
+    "desktop": {
+      "name": "Desktop",
+      "qty": "1",
+      "spec": "Worktop 1600 × 800 × 30 mm, underside at h 720. The pedestals screw into it from inside, the rail profile hangs under its front edge and the wheel sled slides on its top.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "столешница 1600x800",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D1%82%D0%BE%D0%BB%D0%B5%D1%88%D0%BD%D0%B8%D1%86%D0%B0%201600x800"
+        },
+        {
+          "store": "WB",
+          "query": "столешница 1600x800",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=%D1%81%D1%82%D0%BE%D0%BB%D0%B5%D1%88%D0%BD%D0%B8%D1%86%D0%B0%201600x800"
+        },
+        {
+          "store": "Ozon",
+          "query": "саморезы по дереву 4x35",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D0%B0%D0%BC%D0%BE%D1%80%D0%B5%D0%B7%D1%8B%20%D0%BF%D0%BE%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D1%83%204x35"
+        },
+        {
+          "store": "Ozon",
+          "query": "саморезы по дереву 4x40",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D0%B0%D0%BC%D0%BE%D1%80%D0%B5%D0%B7%D1%8B%20%D0%BF%D0%BE%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D1%83%204x40"
+        }
+      ],
+      "ru": {
+        "name": "Столешница",
+        "qty": "1 шт.",
+        "spec": "Столешница 1600 × 800 × 30 мм, нижняя плоскость на h 720. Тумбы крепятся к ней изнутри, профиль с рельсом висит под передней кромкой, а платформа руля скользит по её верху."
+      }
+    },
+    "pedestal": {
+      "name": "Drawer pedestal",
+      "qty": "2",
+      "spec": "Ready-made, up to 480 wide and 600 deep, exactly 720 tall, set 40 mm back from the front edge. Its top drawer front must stop at least 60 mm below the top, as drawn, so the drawers open under the rail and carriages.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "тумба с ящиками 72 см",
+          "url": "https://www.ozon.ru/search/?text=%D1%82%D1%83%D0%BC%D0%B1%D0%B0%20%D1%81%20%D1%8F%D1%89%D0%B8%D0%BA%D0%B0%D0%BC%D0%B8%2072%20%D1%81%D0%BC"
+        },
+        {
+          "store": "WB",
+          "query": "тумба с ящиками 72 см",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=%D1%82%D1%83%D0%BC%D0%B1%D0%B0%20%D1%81%20%D1%8F%D1%89%D0%B8%D0%BA%D0%B0%D0%BC%D0%B8%2072%20%D1%81%D0%BC"
+        }
+      ],
+      "ru": {
+        "name": "Тумба с ящиками",
+        "qty": "2 шт.",
+        "spec": "Готовая, шириной до 480 и глубиной до 600, высотой ровно 720, с отступом 40 мм от переднего края. Верхний фасад должен заканчиваться минимум на 60 мм ниже крышки, как на модели, чтобы ящики открывались под рельсом и каретками."
+      }
+    },
+    "backpanel": {
+      "name": "Back panel",
+      "qty": "1 + 4 spacers",
+      "spec": "Plywood 18, 680 × 720, at the back edge (d 762 to 780), overlapping each pedestal by 20 mm. Four corner brackets into the desktop and four 18 mm spacer blocks to the pedestal backs. It stiffens the desk and carries the pedal brace.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "фанера ФК 18 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B0%D0%BD%D0%B5%D1%80%D0%B0%20%D0%A4%D0%9A%2018%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "уголок крепежный усиленный 40",
+          "url": "https://www.ozon.ru/search/?text=%D1%83%D0%B3%D0%BE%D0%BB%D0%BE%D0%BA%20%D0%BA%D1%80%D0%B5%D0%BF%D0%B5%D0%B6%D0%BD%D1%8B%D0%B9%20%D1%83%D1%81%D0%B8%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%2040"
+        }
+      ],
+      "ru": {
+        "name": "Задняя панель",
+        "qty": "1 шт. и 4 проставки",
+        "spec": "Фанера 18, 680 × 720, у заднего края (d от 762 до 780), заходит на каждую тумбу на 20 мм. Четыре уголка к столешнице и четыре проставки 18 мм к задним стенкам тумб. Придаёт столу жёсткость и держит упор педалей."
+      }
+    },
+    "profile": {
+      "name": "Aluminium profile 2020",
+      "qty": "1 × 1000 mm",
+      "spec": "Under the desktop’s front edge from x 570 to 1570 (from the desk’s left end), front face flush with the edge. Fixed with 4 × 40 wood screws through Ø4.5 holes drilled through its centre every 150 mm.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "профиль алюминиевый 2020 1000 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D1%8C%20%D0%B0%D0%BB%D1%8E%D0%BC%D0%B8%D0%BD%D0%B8%D0%B5%D0%B2%D1%8B%D0%B9%202020%201000%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "AliExpress",
+          "query": "2020 aluminum profile 1000mm",
+          "url": "https://aliexpress.ru/wholesale?SearchText=2020%20aluminum%20profile%201000mm",
+          "query_ru": "профиль 2020 1000 мм",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D1%8C%202020%201000%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "name": "Алюминиевый профиль 2020",
+        "qty": "1 шт., 1000 мм",
+        "spec": "Под передней кромкой столешницы от x 570 до 1570 (от левого края стола), передняя грань заподлицо с кромкой. Крепится саморезами 4 × 40 через отверстия Ø4,5, просверленные по центру каждые 150 мм."
+      }
+    },
+    "rail": {
+      "name": "Linear rail HGR20",
+      "qty": "1 × 1000 mm",
+      "spec": "On the profile’s front face, M5 × 16 screws into T-nuts at every hole (60 mm pitch). It only guides the wheel; the desk carries the weight.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "рельс HGR20 1000",
+          "url": "https://www.ozon.ru/search/?text=%D1%80%D0%B5%D0%BB%D1%8C%D1%81%20HGR20%201000"
+        },
+        {
+          "store": "AliExpress",
+          "query": "HGR20 1000mm",
+          "url": "https://aliexpress.ru/wholesale?SearchText=HGR20%201000mm",
+          "query_ru": "рельс HGR20 1000 мм",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D1%80%D0%B5%D0%BB%D1%8C%D1%81%20HGR20%201000%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "т-гайка М5 2020",
+          "url": "https://www.ozon.ru/search/?text=%D1%82-%D0%B3%D0%B0%D0%B9%D0%BA%D0%B0%20%D0%9C5%202020"
+        },
+        {
+          "store": "AliExpress",
+          "query": "T-nut M5 2020",
+          "url": "https://aliexpress.ru/wholesale?SearchText=T-nut%20M5%202020",
+          "query_ru": "Т-гайка М5 2020",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D0%A2-%D0%B3%D0%B0%D0%B9%D0%BA%D0%B0%20%D0%9C5%202020"
+        },
+        {
+          "store": "Ozon",
+          "query": "винт М5х16 DIN 912",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D0%B8%D0%BD%D1%82%20%D0%9C5%D1%8516%20DIN%20912"
+        }
+      ],
+      "ru": {
+        "name": "Рельсовая направляющая HGR20",
+        "qty": "1 шт., 1000 мм",
+        "spec": "На передней грани профиля, винты М5 × 16 в Т-гайки в каждое отверстие (шаг 60 мм). Рельс только направляет руль, вес несёт стол."
+      }
+    },
+    "carriage": {
+      "name": "Carriage HGW20CC",
+      "qty": "2",
+      "spec": "Flanged carriages, centres 300 mm apart under the plate. They ship on a plastic dummy rail: slide them straight across onto the steel rail, never off the end, or the balls fall out.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "каретка HGW20CC",
+          "url": "https://www.ozon.ru/search/?text=%D0%BA%D0%B0%D1%80%D0%B5%D1%82%D0%BA%D0%B0%20HGW20CC"
+        },
+        {
+          "store": "AliExpress",
+          "query": "HGW20CC",
+          "url": "https://aliexpress.ru/wholesale?SearchText=HGW20CC",
+          "query_ru": "каретка HGW20CC",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D0%BA%D0%B0%D1%80%D0%B5%D1%82%D0%BA%D0%B0%20HGW20CC"
+        }
+      ],
+      "ru": {
+        "name": "Каретка HGW20CC",
+        "qty": "2 шт.",
+        "spec": "Каретки с фланцем, центры в 300 мм друг от друга под пластиной. Поставляются на пластиковой оправке: переводите их прямо на стальной рельс, не снимая, иначе высыплются шарики."
+      }
+    },
+    "plate": {
+      "name": "Carriage plate",
+      "qty": "1",
+      "spec": "Aluminium 8 mm, 410 × 63, bolted across both carriages with eight M6 × 16. The two clips at its ends hold the sled.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "пластина алюминиевая 8 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BF%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D0%BD%D0%B0%20%D0%B0%D0%BB%D1%8E%D0%BC%D0%B8%D0%BD%D0%B8%D0%B5%D0%B2%D0%B0%D1%8F%208%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "AliExpress",
+          "query": "aluminum plate 8mm",
+          "url": "https://aliexpress.ru/wholesale?SearchText=aluminum%20plate%208mm",
+          "query_ru": "алюминиевая пластина 8 мм",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D0%B0%D0%BB%D1%8E%D0%BC%D0%B8%D0%BD%D0%B8%D0%B5%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D0%BD%D0%B0%208%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "винт М6х16 DIN 912",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D0%B8%D0%BD%D1%82%20%D0%9C6%D1%8516%20DIN%20912"
+        }
+      ],
+      "ru": {
+        "name": "Пластина кареток",
+        "qty": "1 шт.",
+        "spec": "Алюминий 8 мм, 410 × 63, крепится к обеим кареткам восемью винтами М6 × 16. Две скобы по краям держат платформу."
+      }
+    },
+    "tab": {
+      "name": "Sled clips",
+      "qty": "2",
+      "spec": "Bent from 30 × 4 steel strip. Each bolts to an end of the plate, bridges the desk edge and fixes to the sled’s front edge with M6 screws through vertical slots into threaded inserts, so the sled rests on its glides and the rail carries no weight.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "полоса стальная 30х4",
+          "url": "https://www.ozon.ru/search/?text=%D0%BF%D0%BE%D0%BB%D0%BE%D1%81%D0%B0%20%D1%81%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%2030%D1%854"
+        },
+        {
+          "store": "Ozon",
+          "query": "вставка резьбовая М6 для дерева",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%80%D0%B5%D0%B7%D1%8C%D0%B1%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%9C6%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B0"
+        },
+        {
+          "store": "Ozon",
+          "query": "винт М6х30",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D0%B8%D0%BD%D1%82%20%D0%9C6%D1%8530"
+        }
+      ],
+      "ru": {
+        "name": "Скобы платформы",
+        "qty": "2 шт.",
+        "spec": "Согнуты из стальной полосы 30 × 4. Каждая крепится к краю пластины, перекрывает кромку стола и крепится к переднему краю платформы винтами М6 через вертикальные пазы в резьбовые вставки, поэтому платформа лежит на подпятниках, а рельс не несёт вес."
+      }
+    },
+    "stops": {
+      "name": "End stops",
+      "qty": "2",
+      "spec": "Short pieces of 40 × 40 × 4 aluminium angle in the profile’s bottom slot, each with an M6 rubber bumper facing the carriage. The left one stops the sled exactly at the centre of the desk (game), the right one at the parking spot.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "уголок алюминиевый 40х40х4",
+          "url": "https://www.ozon.ru/search/?text=%D1%83%D0%B3%D0%BE%D0%BB%D0%BE%D0%BA%20%D0%B0%D0%BB%D1%8E%D0%BC%D0%B8%D0%BD%D0%B8%D0%B5%D0%B2%D1%8B%D0%B9%2040%D1%8540%D1%854"
+        },
+        {
+          "store": "Ozon",
+          "query": "демпфер резиновый с резьбой М6",
+          "url": "https://www.ozon.ru/search/?text=%D0%B4%D0%B5%D0%BC%D0%BF%D1%84%D0%B5%D1%80%20%D1%80%D0%B5%D0%B7%D0%B8%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%81%20%D1%80%D0%B5%D0%B7%D1%8C%D0%B1%D0%BE%D0%B9%20%D0%9C6"
+        },
+        {
+          "store": "AliExpress",
+          "query": "rubber bumper M6",
+          "url": "https://aliexpress.ru/wholesale?SearchText=rubber%20bumper%20M6",
+          "query_ru": "резиновый демпфер М6",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D1%80%D0%B5%D0%B7%D0%B8%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BC%D0%BF%D1%84%D0%B5%D1%80%20%D0%9C6"
+        }
+      ],
+      "ru": {
+        "name": "Упоры",
+        "qty": "2 шт.",
+        "spec": "Короткие отрезки алюминиевого уголка 40 × 40 × 4 в нижнем пазу профиля, на каждом резиновый демпфер М6 в сторону каретки. Левый останавливает платформу точно по центру стола (игра), правый на месте парковки."
+      }
+    },
+    "sled": {
+      "name": "Wheel sled",
+      "qty": "1",
+      "spec": "Two layers of 12 mm birch plywood, 420 × 340, glued (top at h 777). Pockets in the bottom layer take the V10’s clamp jaws, so nothing sticks out underneath. Front edge flush with the desk edge.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "фанера березовая 12 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B0%D0%BD%D0%B5%D1%80%D0%B0%20%D0%B1%D0%B5%D1%80%D0%B5%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F%2012%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "клей ПВА столярный D3",
+          "url": "https://www.ozon.ru/search/?text=%D0%BA%D0%BB%D0%B5%D0%B9%20%D0%9F%D0%92%D0%90%20%D1%81%D1%82%D0%BE%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B9%20D3"
+        }
+      ],
+      "ru": {
+        "name": "Платформа руля",
+        "qty": "1 шт.",
+        "spec": "Два слоя берёзовой фанеры 12 мм, 420 × 340, склеены (верх на h 777). В нижнем слое карманы под губки струбцин V10, снизу ничего не выступает. Передний край заподлицо с кромкой стола."
+      }
+    },
+    "glides": {
+      "name": "PTFE glides",
+      "qty": "6",
+      "spec": "Self-adhesive, Ø20, under the sled. It slides with one hand, passes the wheel’s weight to the desk and doesn’t scratch it.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "подпятник тефлоновый самоклеящийся 20 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BF%D0%BE%D0%B4%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D0%BA%20%D1%82%D0%B5%D1%84%D0%BB%D0%BE%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%81%D0%B0%D0%BC%D0%BE%D0%BA%D0%BB%D0%B5%D1%8F%D1%89%D0%B8%D0%B9%D1%81%D1%8F%2020%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "WB",
+          "query": "тефлоновые подпятники для мебели",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=%D1%82%D0%B5%D1%84%D0%BB%D0%BE%D0%BD%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BF%D0%BE%D0%B4%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D0%BA%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%B5%D0%B1%D0%B5%D0%BB%D0%B8"
+        }
+      ],
+      "ru": {
+        "name": "Тефлоновые подпятники",
+        "qty": "6 шт.",
+        "spec": "Самоклеящиеся, Ø20, под платформой. Она двигается одной рукой, вес руля передаётся на стол, и стол не царапается."
+      }
+    },
+    "plunger": {
+      "name": "Index plunger M12",
+      "qty": "2",
+      "spec": "With rest lock and Ø8 pin, screwed into M12 inserts at the sled’s front corners (180 mm each side of centre, 25 mm from the front). Pull and twist to hold the pins up while sliding; twist back and they drop into the desk sockets.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "фиксатор пружинный индексный М12",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B8%D0%BA%D1%81%D0%B0%D1%82%D0%BE%D1%80%20%D0%BF%D1%80%D1%83%D0%B6%D0%B8%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B8%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%D0%BD%D1%8B%D0%B9%20%D0%9C12"
+        },
+        {
+          "store": "AliExpress",
+          "query": "index plunger M12 locking",
+          "url": "https://aliexpress.ru/wholesale?SearchText=index%20plunger%20M12%20locking",
+          "query_ru": "индексный плунжер М12",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D0%B8%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BB%D1%83%D0%BD%D0%B6%D0%B5%D1%80%20%D0%9C12"
+        },
+        {
+          "store": "Ozon",
+          "query": "вставка резьбовая М12 для дерева",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%80%D0%B5%D0%B7%D1%8C%D0%B1%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%9C12%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B0"
+        }
+      ],
+      "ru": {
+        "name": "Индексный фиксатор М12",
+        "qty": "2 шт.",
+        "spec": "С фиксацией в поднятом положении и штифтом Ø8, вкручен во вставки М12 у передних углов платформы (180 мм от центра, 25 мм от края). Потяните и поверните, чтобы штифты держались поднятыми при перемещении; поверните обратно, и они войдут в гнёзда стола."
+      }
+    },
+    "insert": {
+      "name": "Desk sockets",
+      "qty": "4",
+      "spec": "M10 threaded inserts screwed flush into the desktop, 25 mm from the front edge: x 620 and 980 for game, x 1160 and 1520 for parking. The Ø8 pins drop into them; drill through the plunger holes so they line up.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "вставка резьбовая М10 для дерева",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%80%D0%B5%D0%B7%D1%8C%D0%B1%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%9C10%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B0"
+        }
+      ],
+      "ru": {
+        "name": "Гнёзда в столешнице",
+        "qty": "4 шт.",
+        "spec": "Резьбовые вставки М10 заподлицо в столешнице, в 25 мм от переднего края: x 620 и 980 для игры, x 1160 и 1520 для парковки. В них входят штифты Ø8; сверлите через отверстия фиксаторов, чтобы всё совпало."
+      }
+    },
+    "wheel": {
+      "name": "PXN V10 wheel",
+      "qty": "yours",
+      "spec": "Base and rim, about 270 × 280 × 249 mm and 2.9 kg, clamped to the sled with its own two clamps, base flush with the sled front. The rim centre sits about h 927, roughly 3 cm higher than clamped straight to a desk.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "PXN V10",
+          "url": "https://www.ozon.ru/search/?text=PXN%20V10"
+        }
+      ],
+      "ru": {
+        "name": "Руль PXN V10",
+        "qty": "ваш",
+        "spec": "База и обод, около 270 × 280 × 249 мм и 2,9 кг, закреплены на платформе своими двумя струбцинами, база заподлицо с передним краем. Центр обода около h 927, примерно на 3 см выше, чем при креплении прямо к столу."
+      }
+    },
+    "cables": {
+      "name": "Cables",
+      "qty": "1 set",
+      "spec": "USB and power run from the back of the base along the sled to a Ø60 grommet at the back right of the desktop, with about 70 cm of slack for the 54 cm slide. Spiral wrap keeps the loop tidy.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "заглушка кабельная 60 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%B7%D0%B0%D0%B3%D0%BB%D1%83%D1%88%D0%BA%D0%B0%20%D0%BA%D0%B0%D0%B1%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%2060%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "спиральная оплетка 10 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D0%BF%D0%B8%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%BE%D0%BF%D0%BB%D0%B5%D1%82%D0%BA%D0%B0%2010%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "стяжки липучки для кабеля",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D1%82%D1%8F%D0%B6%D0%BA%D0%B8%20%D0%BB%D0%B8%D0%BF%D1%83%D1%87%D0%BA%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%B0%D0%B1%D0%B5%D0%BB%D1%8F"
+        }
+      ],
+      "ru": {
+        "name": "Кабели",
+        "qty": "1 комплект",
+        "spec": "USB и питание идут от задней стороны базы по платформе к кабельной заглушке Ø60 сзади справа, с запасом около 70 см на ход 54 см. Спиральная оплётка держит петлю аккуратной."
+      }
+    },
+    "pedalsled": {
+      "name": "Pedal sled",
+      "qty": "1",
+      "spec": "Base 579 × 480 and two rails 480 × 60 in plywood 18, rear cleat, rubber mat and toe loop. Travels 264 mm: d 264 to 744 parked, d 0 to 480 in game.",
+      "links": [
+        {
+          "store": "WB",
+          "query": "коврик резиновый противоскользящий",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=%D0%BA%D0%BE%D0%B2%D1%80%D0%B8%D0%BA%20%D1%80%D0%B5%D0%B7%D0%B8%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D1%82%D0%B8%D0%B2%D0%BE%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%B7%D1%8F%D1%89%D0%B8%D0%B9"
+        },
+        {
+          "store": "Ozon",
+          "query": "ремень липучка 25 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D1%8C%20%D0%BB%D0%B8%D0%BF%D1%83%D1%87%D0%BA%D0%B0%2025%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "стропа 25 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D1%82%D1%80%D0%BE%D0%BF%D0%B0%2025%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "name": "Салазки педалей",
+        "qty": "1 шт.",
+        "spec": "Основание 579 × 480 и два борта 480 × 60 из фанеры 18, задняя планка, резиновый коврик, петля под носок. Ход 264 мм: d от 264 до 744 в покое, d от 0 до 480 в игре."
+      }
+    },
+    "slides": {
+      "name": "Drawer slides 450 mm",
+      "qty": "1 pair",
+      "spec": "Ball-bearing, full extension, on the pedestals’ inner walls at d 190 to 640, centre h 45. Use screws no longer than 13 mm so they stay clear of the drawers.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "направляющие шариковые 450 мм полного выдвижения",
+          "url": "https://www.ozon.ru/search/?text=%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D1%8F%D1%8E%D1%89%D0%B8%D0%B5%20%D1%88%D0%B0%D1%80%D0%B8%D0%BA%D0%BE%D0%B2%D1%8B%D0%B5%20450%20%D0%BC%D0%BC%20%D0%BF%D0%BE%D0%BB%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B2%D1%8B%D0%B4%D0%B2%D0%B8%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F"
+        }
+      ],
+      "ru": {
+        "name": "Направляющие 450 мм",
+        "qty": "1 пара",
+        "spec": "Шариковые, полного выдвижения, на внутренних стенках тумб, d от 190 до 640, центр на h 45. Саморезы не длиннее 13 мм, чтобы не задеть ящики."
+      }
+    },
+    "brace": {
+      "name": "Brace",
+      "qty": "1",
+      "spec": "Plywood 18, 300 × 272, on a 300 mm piano hinge at the back panel (knuckle at h 43). Dropped, it holds the pedal sled forward under braking; folded up, a cup magnet keeps it there.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "петля рояльная 300 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BF%D0%B5%D1%82%D0%BB%D1%8F%20%D1%80%D0%BE%D1%8F%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20300%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "ножка резиновая 25 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BD%D0%BE%D0%B6%D0%BA%D0%B0%20%D1%80%D0%B5%D0%B7%D0%B8%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%2025%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "магнит неодимовый с зенковкой 20 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BC%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%20%D0%BD%D0%B5%D0%BE%D0%B4%D0%B8%D0%BC%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%81%20%D0%B7%D0%B5%D0%BD%D0%BA%D0%BE%D0%B2%D0%BA%D0%BE%D0%B9%2020%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "name": "Упор",
+        "qty": "1 шт.",
+        "spec": "Фанера 18, 300 × 272, на рояльной петле 300 мм к задней панели (ось на h 43). Опущенный, держит салазки педалей при торможении; поднятый, держится на магните."
+      }
+    },
+    "pedals": {
+      "name": "PXN V10 pedals",
+      "qty": "yours",
+      "spec": "Three-pedal unit, held on the sled by two plywood cleats and a velcro strap. Brake force goes through the sled into the brace and the back panel.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "PXN V10 педали",
+          "url": "https://www.ozon.ru/search/?text=PXN%20V10%20%D0%BF%D0%B5%D0%B4%D0%B0%D0%BB%D0%B8"
+        }
+      ],
+      "ru": {
+        "name": "Педали PXN V10",
+        "qty": "ваши",
+        "spec": "Блок из трёх педалей, на салазках его держат две фанерные планки и ремень-липучка. Усилие торможения идёт через салазки в упор и заднюю панель."
+      }
+    }
+  },
+  "shopping": [
+    {
+      "group": "Desk",
+      "part": "desktop",
+      "item": "Desktop 1600 × 800 × 30",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "столешница 1600x800",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D1%82%D0%BE%D0%BB%D0%B5%D1%88%D0%BD%D0%B8%D1%86%D0%B0%201600x800"
+        },
+        {
+          "store": "WB",
+          "query": "столешница 1600x800",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=%D1%81%D1%82%D0%BE%D0%BB%D0%B5%D1%88%D0%BD%D0%B8%D1%86%D0%B0%201600x800"
+        }
+      ],
+      "ru": {
+        "group": "Стол",
+        "item": "Столешница 1600 × 800 × 30",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Desk",
+      "part": "pedestal",
+      "item": "Drawer pedestal, 720 tall, top drawer front 60 mm below the top",
+      "qty": "2",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "тумба с ящиками 72 см",
+          "url": "https://www.ozon.ru/search/?text=%D1%82%D1%83%D0%BC%D0%B1%D0%B0%20%D1%81%20%D1%8F%D1%89%D0%B8%D0%BA%D0%B0%D0%BC%D0%B8%2072%20%D1%81%D0%BC"
+        },
+        {
+          "store": "WB",
+          "query": "тумба с ящиками 72 см",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=%D1%82%D1%83%D0%BC%D0%B1%D0%B0%20%D1%81%20%D1%8F%D1%89%D0%B8%D0%BA%D0%B0%D0%BC%D0%B8%2072%20%D1%81%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Стол",
+        "item": "Тумба с ящиками высотой 720, верхний фасад на 60 мм ниже крышки",
+        "qty": "2 шт."
+      }
+    },
+    {
+      "group": "Desk",
+      "part": "backpanel",
+      "item": "Plywood 18 mm: back panel, spacers, brace, pedal sled",
+      "qty": "about 1 m²",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "фанера ФК 18 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B0%D0%BD%D0%B5%D1%80%D0%B0%20%D0%A4%D0%9A%2018%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Стол",
+        "item": "Фанера 18 мм: задняя панель, проставки, упор, салазки педалей",
+        "qty": "около 1 м²"
+      }
+    },
+    {
+      "group": "Desk",
+      "part": "backpanel",
+      "item": "Reinforced corner brackets 40 × 40",
+      "qty": "4",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "уголок крепежный усиленный 40",
+          "url": "https://www.ozon.ru/search/?text=%D1%83%D0%B3%D0%BE%D0%BB%D0%BE%D0%BA%20%D0%BA%D1%80%D0%B5%D0%BF%D0%B5%D0%B6%D0%BD%D1%8B%D0%B9%20%D1%83%D1%81%D0%B8%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%2040"
+        }
+      ],
+      "ru": {
+        "group": "Стол",
+        "item": "Уголки крепёжные усиленные 40 × 40",
+        "qty": "4 шт."
+      }
+    },
+    {
+      "group": "Desk",
+      "part": "desktop",
+      "item": "Wood screws 4 × 16, 4 × 35 and 4 × 40",
+      "qty": "1 box each",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "саморезы по дереву 4x35",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D0%B0%D0%BC%D0%BE%D1%80%D0%B5%D0%B7%D1%8B%20%D0%BF%D0%BE%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D1%83%204x35"
+        },
+        {
+          "store": "Ozon",
+          "query": "саморезы по дереву 4x40",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D0%B0%D0%BC%D0%BE%D1%80%D0%B5%D0%B7%D1%8B%20%D0%BF%D0%BE%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D1%83%204x40"
+        }
+      ],
+      "ru": {
+        "group": "Стол",
+        "item": "Саморезы по дереву 4 × 16, 4 × 35 и 4 × 40",
+        "qty": "по 1 упаковке"
+      }
+    },
+    {
+      "group": "Wheel slide",
+      "part": "profile",
+      "item": "Aluminium profile 2020, 1000 mm",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "профиль алюминиевый 2020 1000 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D1%8C%20%D0%B0%D0%BB%D1%8E%D0%BC%D0%B8%D0%BD%D0%B8%D0%B5%D0%B2%D1%8B%D0%B9%202020%201000%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "AliExpress",
+          "query": "2020 aluminum profile 1000mm",
+          "url": "https://aliexpress.ru/wholesale?SearchText=2020%20aluminum%20profile%201000mm",
+          "query_ru": "профиль 2020 1000 мм",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D1%8C%202020%201000%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Скольжение руля",
+        "item": "Алюминиевый профиль 2020, 1000 мм",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Wheel slide",
+      "part": "rail",
+      "item": "Linear rail HGR20, 1000 mm",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "рельс HGR20 1000",
+          "url": "https://www.ozon.ru/search/?text=%D1%80%D0%B5%D0%BB%D1%8C%D1%81%20HGR20%201000"
+        },
+        {
+          "store": "AliExpress",
+          "query": "HGR20 1000mm",
+          "url": "https://aliexpress.ru/wholesale?SearchText=HGR20%201000mm",
+          "query_ru": "рельс HGR20 1000 мм",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D1%80%D0%B5%D0%BB%D1%8C%D1%81%20HGR20%201000%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Скольжение руля",
+        "item": "Рельсовая направляющая HGR20, 1000 мм",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Wheel slide",
+      "part": "carriage",
+      "item": "Flanged carriage HGW20CC",
+      "qty": "2",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "каретка HGW20CC",
+          "url": "https://www.ozon.ru/search/?text=%D0%BA%D0%B0%D1%80%D0%B5%D1%82%D0%BA%D0%B0%20HGW20CC"
+        },
+        {
+          "store": "AliExpress",
+          "query": "HGW20CC",
+          "url": "https://aliexpress.ru/wholesale?SearchText=HGW20CC",
+          "query_ru": "каретка HGW20CC",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D0%BA%D0%B0%D1%80%D0%B5%D1%82%D0%BA%D0%B0%20HGW20CC"
+        }
+      ],
+      "ru": {
+        "group": "Скольжение руля",
+        "item": "Каретка с фланцем HGW20CC",
+        "qty": "2 шт."
+      }
+    },
+    {
+      "group": "Wheel slide",
+      "part": "rail",
+      "item": "T-nuts M5 for 2020 profile",
+      "qty": "20",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "т-гайка М5 2020",
+          "url": "https://www.ozon.ru/search/?text=%D1%82-%D0%B3%D0%B0%D0%B9%D0%BA%D0%B0%20%D0%9C5%202020"
+        },
+        {
+          "store": "AliExpress",
+          "query": "T-nut M5 2020",
+          "url": "https://aliexpress.ru/wholesale?SearchText=T-nut%20M5%202020",
+          "query_ru": "Т-гайка М5 2020",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D0%A2-%D0%B3%D0%B0%D0%B9%D0%BA%D0%B0%20%D0%9C5%202020"
+        }
+      ],
+      "ru": {
+        "group": "Скольжение руля",
+        "item": "Т-гайки М5 для профиля 2020",
+        "qty": "20 шт."
+      }
+    },
+    {
+      "group": "Wheel slide",
+      "part": "rail",
+      "item": "Socket screws M5 × 16",
+      "qty": "17",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "винт М5х16 DIN 912",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D0%B8%D0%BD%D1%82%20%D0%9C5%D1%8516%20DIN%20912"
+        }
+      ],
+      "ru": {
+        "group": "Скольжение руля",
+        "item": "Винты М5 × 16 с внутренним шестигранником",
+        "qty": "17 шт."
+      }
+    },
+    {
+      "group": "Wheel slide",
+      "part": "plate",
+      "item": "Aluminium plate 8 mm, cut to 410 × 63",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "пластина алюминиевая 8 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BF%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D0%BD%D0%B0%20%D0%B0%D0%BB%D1%8E%D0%BC%D0%B8%D0%BD%D0%B8%D0%B5%D0%B2%D0%B0%D1%8F%208%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "AliExpress",
+          "query": "aluminum plate 8mm",
+          "url": "https://aliexpress.ru/wholesale?SearchText=aluminum%20plate%208mm",
+          "query_ru": "алюминиевая пластина 8 мм",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D0%B0%D0%BB%D1%8E%D0%BC%D0%B8%D0%BD%D0%B8%D0%B5%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D0%BD%D0%B0%208%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Скольжение руля",
+        "item": "Алюминиевая пластина 8 мм, в размер 410 × 63",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Wheel slide",
+      "part": "plate",
+      "item": "Socket screws M6 × 16 (plate and clips)",
+      "qty": "12",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "винт М6х16 DIN 912",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D0%B8%D0%BD%D1%82%20%D0%9C6%D1%8516%20DIN%20912"
+        }
+      ],
+      "ru": {
+        "group": "Скольжение руля",
+        "item": "Винты М6 × 16 (пластина и скобы)",
+        "qty": "12 шт."
+      }
+    },
+    {
+      "group": "Wheel slide",
+      "part": "tab",
+      "item": "Steel strip 30 × 4 for the two clips",
+      "qty": "0.5 m",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "полоса стальная 30х4",
+          "url": "https://www.ozon.ru/search/?text=%D0%BF%D0%BE%D0%BB%D0%BE%D1%81%D0%B0%20%D1%81%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%2030%D1%854"
+        }
+      ],
+      "ru": {
+        "group": "Скольжение руля",
+        "item": "Стальная полоса 30 × 4 на две скобы",
+        "qty": "0,5 м"
+      }
+    },
+    {
+      "group": "Wheel slide",
+      "part": "tab",
+      "item": "Threaded inserts M6 for wood + M6 × 30 screws with washers",
+      "qty": "4 + 4",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "вставка резьбовая М6 для дерева",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%80%D0%B5%D0%B7%D1%8C%D0%B1%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%9C6%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B0"
+        },
+        {
+          "store": "Ozon",
+          "query": "винт М6х30",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D0%B8%D0%BD%D1%82%20%D0%9C6%D1%8530"
+        }
+      ],
+      "ru": {
+        "group": "Скольжение руля",
+        "item": "Резьбовые вставки М6 для дерева и винты М6 × 30 с шайбами",
+        "qty": "4 + 4 шт."
+      }
+    },
+    {
+      "group": "Wheel slide",
+      "part": "stops",
+      "item": "Aluminium angle 40 × 40 × 4 for the end stops",
+      "qty": "2 × 25 mm",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "уголок алюминиевый 40х40х4",
+          "url": "https://www.ozon.ru/search/?text=%D1%83%D0%B3%D0%BE%D0%BB%D0%BE%D0%BA%20%D0%B0%D0%BB%D1%8E%D0%BC%D0%B8%D0%BD%D0%B8%D0%B5%D0%B2%D1%8B%D0%B9%2040%D1%8540%D1%854"
+        }
+      ],
+      "ru": {
+        "group": "Скольжение руля",
+        "item": "Алюминиевый уголок 40 × 40 × 4 на упоры",
+        "qty": "2 отрезка по 25 мм"
+      }
+    },
+    {
+      "group": "Wheel slide",
+      "part": "stops",
+      "item": "Threaded rubber bumpers M6",
+      "qty": "2",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "демпфер резиновый с резьбой М6",
+          "url": "https://www.ozon.ru/search/?text=%D0%B4%D0%B5%D0%BC%D0%BF%D1%84%D0%B5%D1%80%20%D1%80%D0%B5%D0%B7%D0%B8%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%81%20%D1%80%D0%B5%D0%B7%D1%8C%D0%B1%D0%BE%D0%B9%20%D0%9C6"
+        },
+        {
+          "store": "AliExpress",
+          "query": "rubber bumper M6",
+          "url": "https://aliexpress.ru/wholesale?SearchText=rubber%20bumper%20M6",
+          "query_ru": "резиновый демпфер М6",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D1%80%D0%B5%D0%B7%D0%B8%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BC%D0%BF%D1%84%D0%B5%D1%80%20%D0%9C6"
+        }
+      ],
+      "ru": {
+        "group": "Скольжение руля",
+        "item": "Резиновые демпферы с резьбой М6",
+        "qty": "2 шт."
+      }
+    },
+    {
+      "group": "Sled and locks",
+      "part": "sled",
+      "item": "Birch plywood 12 mm, two pieces 420 × 340",
+      "qty": "1 small sheet",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "фанера березовая 12 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B0%D0%BD%D0%B5%D1%80%D0%B0%20%D0%B1%D0%B5%D1%80%D0%B5%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F%2012%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Платформа и фиксаторы",
+        "item": "Берёзовая фанера 12 мм, две детали 420 × 340",
+        "qty": "1 небольшой лист"
+      }
+    },
+    {
+      "group": "Sled and locks",
+      "part": "sled",
+      "item": "Wood glue PVA D3",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "клей ПВА столярный D3",
+          "url": "https://www.ozon.ru/search/?text=%D0%BA%D0%BB%D0%B5%D0%B9%20%D0%9F%D0%92%D0%90%20%D1%81%D1%82%D0%BE%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B9%20D3"
+        }
+      ],
+      "ru": {
+        "group": "Платформа и фиксаторы",
+        "item": "Клей ПВА столярный D3",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Sled and locks",
+      "part": "glides",
+      "item": "Self-adhesive PTFE glides Ø20",
+      "qty": "6",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "подпятник тефлоновый самоклеящийся 20 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BF%D0%BE%D0%B4%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D0%BA%20%D1%82%D0%B5%D1%84%D0%BB%D0%BE%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%81%D0%B0%D0%BC%D0%BE%D0%BA%D0%BB%D0%B5%D1%8F%D1%89%D0%B8%D0%B9%D1%81%D1%8F%2020%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "WB",
+          "query": "тефлоновые подпятники для мебели",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=%D1%82%D0%B5%D1%84%D0%BB%D0%BE%D0%BD%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BF%D0%BE%D0%B4%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D0%BA%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%B5%D0%B1%D0%B5%D0%BB%D0%B8"
+        }
+      ],
+      "ru": {
+        "group": "Платформа и фиксаторы",
+        "item": "Самоклеящиеся тефлоновые подпятники Ø20",
+        "qty": "6 шт."
+      }
+    },
+    {
+      "group": "Sled and locks",
+      "part": "plunger",
+      "item": "Index plunger M12 with rest lock, Ø8 pin",
+      "qty": "2",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "фиксатор пружинный индексный М12",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B8%D0%BA%D1%81%D0%B0%D1%82%D0%BE%D1%80%20%D0%BF%D1%80%D1%83%D0%B6%D0%B8%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B8%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%D0%BD%D1%8B%D0%B9%20%D0%9C12"
+        },
+        {
+          "store": "AliExpress",
+          "query": "index plunger M12 locking",
+          "url": "https://aliexpress.ru/wholesale?SearchText=index%20plunger%20M12%20locking",
+          "query_ru": "индексный плунжер М12",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D0%B8%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BB%D1%83%D0%BD%D0%B6%D0%B5%D1%80%20%D0%9C12"
+        }
+      ],
+      "ru": {
+        "group": "Платформа и фиксаторы",
+        "item": "Индексный фиксатор М12 с фиксацией, штифт Ø8",
+        "qty": "2 шт."
+      }
+    },
+    {
+      "group": "Sled and locks",
+      "part": "plunger",
+      "item": "Threaded inserts M12 for wood (plunger mounts)",
+      "qty": "2",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "вставка резьбовая М12 для дерева",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%80%D0%B5%D0%B7%D1%8C%D0%B1%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%9C12%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B0"
+        }
+      ],
+      "ru": {
+        "group": "Платформа и фиксаторы",
+        "item": "Резьбовые вставки М12 для дерева (под фиксаторы)",
+        "qty": "2 шт."
+      }
+    },
+    {
+      "group": "Sled and locks",
+      "part": "insert",
+      "item": "Threaded inserts M10 for wood (desk sockets)",
+      "qty": "4",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "вставка резьбовая М10 для дерева",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%80%D0%B5%D0%B7%D1%8C%D0%B1%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%9C10%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B0"
+        }
+      ],
+      "ru": {
+        "group": "Платформа и фиксаторы",
+        "item": "Резьбовые вставки М10 для дерева (гнёзда в столешнице)",
+        "qty": "4 шт."
+      }
+    },
+    {
+      "group": "Pedals",
+      "part": "slides",
+      "item": "Ball-bearing drawer slides 450 mm, full extension",
+      "qty": "1 pair",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "направляющие шариковые 450 мм полного выдвижения",
+          "url": "https://www.ozon.ru/search/?text=%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D1%8F%D1%8E%D1%89%D0%B8%D0%B5%20%D1%88%D0%B0%D1%80%D0%B8%D0%BA%D0%BE%D0%B2%D1%8B%D0%B5%20450%20%D0%BC%D0%BC%20%D0%BF%D0%BE%D0%BB%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B2%D1%8B%D0%B4%D0%B2%D0%B8%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F"
+        }
+      ],
+      "ru": {
+        "group": "Педали",
+        "item": "Шариковые направляющие 450 мм полного выдвижения",
+        "qty": "1 пара"
+      }
+    },
+    {
+      "group": "Pedals",
+      "part": "brace",
+      "item": "Piano hinge 300 mm",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "петля рояльная 300 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BF%D0%B5%D1%82%D0%BB%D1%8F%20%D1%80%D0%BE%D1%8F%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20300%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Педали",
+        "item": "Рояльная петля 300 мм",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Pedals",
+      "part": "brace",
+      "item": "Rubber feet 25 mm + rubber bumper Ø20",
+      "qty": "2 + 1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "ножка резиновая 25 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BD%D0%BE%D0%B6%D0%BA%D0%B0%20%D1%80%D0%B5%D0%B7%D0%B8%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%2025%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Педали",
+        "item": "Резиновые ножки 25 мм и демпфер Ø20",
+        "qty": "2 + 1 шт."
+      }
+    },
+    {
+      "group": "Pedals",
+      "part": "brace",
+      "item": "Countersunk cup magnet Ø20 + steel cup washer",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "магнит неодимовый с зенковкой 20 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BC%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%20%D0%BD%D0%B5%D0%BE%D0%B4%D0%B8%D0%BC%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%81%20%D0%B7%D0%B5%D0%BD%D0%BA%D0%BE%D0%B2%D0%BA%D0%BE%D0%B9%2020%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Педали",
+        "item": "Неодимовый магнит Ø20 с зенковкой и ответная шайба",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Pedals",
+      "part": "pedalsled",
+      "item": "Anti-slip rubber mat",
+      "qty": "1",
+      "links": [
+        {
+          "store": "WB",
+          "query": "коврик резиновый противоскользящий",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=%D0%BA%D0%BE%D0%B2%D1%80%D0%B8%D0%BA%20%D1%80%D0%B5%D0%B7%D0%B8%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D1%82%D0%B8%D0%B2%D0%BE%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%B7%D1%8F%D1%89%D0%B8%D0%B9"
+        }
+      ],
+      "ru": {
+        "group": "Педали",
+        "item": "Резиновый противоскользящий коврик",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Pedals",
+      "part": "pedalsled",
+      "item": "Velcro strap 25 mm + webbing for the toe loop",
+      "qty": "1 + 1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "ремень липучка 25 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D1%8C%20%D0%BB%D0%B8%D0%BF%D1%83%D1%87%D0%BA%D0%B0%2025%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "стропа 25 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D1%82%D1%80%D0%BE%D0%BF%D0%B0%2025%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Педали",
+        "item": "Ремень-липучка 25 мм и стропа для петли",
+        "qty": "1 + 1 шт."
+      }
+    },
+    {
+      "group": "Cables",
+      "part": "cables",
+      "item": "Cable grommet Ø60",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "заглушка кабельная 60 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%B7%D0%B0%D0%B3%D0%BB%D1%83%D1%88%D0%BA%D0%B0%20%D0%BA%D0%B0%D0%B1%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%2060%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Кабели",
+        "item": "Кабельная заглушка Ø60",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Cables",
+      "part": "cables",
+      "item": "Spiral wrap 10 mm, 2 m + velcro cable ties",
+      "qty": "1 + 10",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "спиральная оплетка 10 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D0%BF%D0%B8%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%BE%D0%BF%D0%BB%D0%B5%D1%82%D0%BA%D0%B0%2010%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "стяжки липучки для кабеля",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D1%82%D1%8F%D0%B6%D0%BA%D0%B8%20%D0%BB%D0%B8%D0%BF%D1%83%D1%87%D0%BA%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%B0%D0%B1%D0%B5%D0%BB%D1%8F"
+        }
+      ],
+      "ru": {
+        "group": "Кабели",
+        "item": "Спиральная оплётка 10 мм, 2 м, и липучки для кабеля",
+        "qty": "1 + 10 шт."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "title": "Set up the desk",
+      "text": "Stand the pedestals 640 mm apart with their fronts 40 mm behind the desktop’s front edge, and screw the desktop down into each from inside with six 4 × 35 screws. The underside should sit at 720 mm.",
+      "parts": [
+        "desktop",
+        "pedestal"
+      ],
+      "ru": {
+        "title": "Соберите стол",
+        "text": "Поставьте тумбы на расстоянии 640 мм друг от друга, фасадами на 40 мм позади передней кромки, и прикрутите столешницу изнутри шестью саморезами 4 × 35 к каждой. Нижняя плоскость должна быть на 720 мм."
+      }
+    },
+    {
+      "step": 2,
+      "title": "Fit the back panel",
+      "text": "Screw the 680 × 720 panel to the desktop’s underside at the back edge with four corner brackets, then tie it to each pedestal’s back with two 18 mm spacer blocks.",
+      "parts": [
+        "backpanel"
+      ],
+      "ru": {
+        "title": "Установите заднюю панель",
+        "text": "Прикрутите панель 680 × 720 к нижней стороне столешницы у заднего края четырьмя уголками, затем соедините её с задними стенками тумб двумя проставками 18 мм с каждой стороны."
+      }
+    },
+    {
+      "step": 3,
+      "title": "Hang the profile",
+      "text": "Drill Ø4.5 holes through the 2020 profile’s centre every 150 mm. Hold it under the front edge from x 570 to 1570, front face flush with the edge and tight to the desktop, and screw it up with 4 × 40 screws. Check it’s straight with a string line.",
+      "parts": [
+        "profile"
+      ],
+      "ru": {
+        "title": "Закрепите профиль",
+        "text": "Просверлите по центру профиля 2020 отверстия Ø4,5 каждые 150 мм. Прижмите его под передней кромкой от x 570 до 1570, передней гранью заподлицо с кромкой, и прикрутите саморезами 4 × 40. Проверьте прямизну натянутой нитью."
+      }
+    },
+    {
+      "step": 4,
+      "title": "Mount the rail and carriages",
+      "text": "Drop an M5 T-nut into the profile’s front slot for every rail hole and bolt the HGR20 on, tightening from the middle out. Slide both carriages straight from their plastic dummy rail onto the steel one.",
+      "parts": [
+        "rail",
+        "carriage"
+      ],
+      "ru": {
+        "title": "Установите рельс и каретки",
+        "text": "Вставьте Т-гайку М5 в передний паз профиля под каждое отверстие рельса и прикрутите HGR20, затягивая от середины к краям. Переведите обе каретки с пластиковой оправки прямо на стальной рельс."
+      }
+    },
+    {
+      "step": 5,
+      "title": "Bolt on the plate",
+      "text": "Bolt the 410 × 63 aluminium plate across both carriages with eight M6 × 16, carriage centres 300 mm apart. Check they still run freely end to end.",
+      "parts": [
+        "plate"
+      ],
+      "ru": {
+        "title": "Прикрутите пластину",
+        "text": "Прикрутите алюминиевую пластину 410 × 63 к обеим кареткам восемью винтами М6 × 16, центры кареток в 300 мм. Проверьте, что они свободно идут по всей длине."
+      }
+    },
+    {
+      "step": 6,
+      "title": "Set the end stops",
+      "text": "Fix the left stop in the profile’s bottom slot so the plate’s centre stops exactly at the desk’s centre, x 800: that is the game position. Fix the right stop for parking, plate centre at x 1340.",
+      "parts": [
+        "stops"
+      ],
+      "ru": {
+        "title": "Поставьте упоры",
+        "text": "Закрепите левый упор в нижнем пазу профиля так, чтобы центр пластины останавливался точно по центру стола, x 800: это игровое положение. Правый упор ставится для парковки, центр пластины на x 1340."
+      }
+    },
+    {
+      "step": 7,
+      "title": "Build the sled",
+      "text": "Cut the clamp pockets into one 12 mm layer, glue it under the other (420 × 340) and clamp overnight. Stick on six PTFE glides, then fit two M12 inserts for the plungers and two M6 inserts in the front edge, 190 mm each side of centre.",
+      "parts": [
+        "sled",
+        "glides"
+      ],
+      "ru": {
+        "title": "Сделайте платформу",
+        "text": "Вырежьте карманы под струбцины в одном слое 12 мм, приклейте его под второй (420 × 340) и оставьте под прессом на ночь. Наклейте шесть тефлоновых подпятников, затем вкрутите две вставки М12 под фиксаторы и две вставки М6 в передний край, в 190 мм от центра."
+      }
+    },
+    {
+      "step": 8,
+      "title": "Hang the sled on the clips",
+      "text": "Bend the two clips from 30 × 4 steel strip and bolt them to the plate’s ends. Sit the sled on the desk against them and screw through their slots into the M6 inserts. Tighten only once the sled rests on its glides, so the desk carries it.",
+      "parts": [
+        "tab"
+      ],
+      "ru": {
+        "title": "Повесьте платформу на скобы",
+        "text": "Согните две скобы из стальной полосы 30 × 4 и прикрутите их к концам пластины. Поставьте платформу на стол вплотную к ним и вкрутите винты через пазы во вставки М6. Затягивайте, только когда платформа лежит на подпятниках, чтобы её нёс стол."
+      }
+    },
+    {
+      "step": 9,
+      "title": "Drill the desk sockets",
+      "text": "Screw the plungers in. Push the sled against the left stop, drop the pins to mark the desktop, then drill and screw in two M10 inserts flush. Repeat against the right stop for the parking spot.",
+      "parts": [
+        "insert",
+        "plunger"
+      ],
+      "ru": {
+        "title": "Сделайте гнёзда в столешнице",
+        "text": "Вкрутите фиксаторы. Сдвиньте платформу к левому упору, опустите штифты, чтобы наметить точки, затем просверлите и вкрутите две вставки М10 заподлицо. То же у правого упора для парковки."
+      }
+    },
+    {
+      "step": 10,
+      "title": "Clamp the wheel",
+      "text": "Set the V10 base flush with the sled’s front edge, centred, and tighten its own two clamps with their jaws in the pockets.",
+      "parts": [
+        "wheel"
+      ],
+      "ru": {
+        "title": "Закрепите руль",
+        "text": "Поставьте базу V10 заподлицо с передним краем платформы по центру и затяните её родные струбцины, губки в карманах."
+      }
+    },
+    {
+      "step": 11,
+      "title": "Fit the pedal slides and sled",
+      "text": "Screw the slides’ fixed members to the pedestals’ inner walls at d 190 to 640, centre h 45, with screws no longer than 13 mm. Clip the pedal sled onto them and strap the pedal unit between its cleats.",
+      "parts": [
+        "slides",
+        "pedalsled",
+        "pedals"
+      ],
+      "ru": {
+        "title": "Установите направляющие и салазки педалей",
+        "text": "Прикрутите неподвижные части направляющих к внутренним стенкам тумб, d от 190 до 640, центр на h 45, саморезами не длиннее 13 мм. Установите салазки и закрепите блок педалей между планками ремнём."
+      }
+    },
+    {
+      "step": 12,
+      "title": "Hinge the brace",
+      "text": "Screw the piano hinge to the back panel with its knuckle at h 43, centred, and the brace onto it. Recess the cup magnet flush at h 300 so the folded brace stays up.",
+      "parts": [
+        "brace"
+      ],
+      "ru": {
+        "title": "Навесьте упор",
+        "text": "Прикрутите рояльную петлю к задней панели осью на h 43 по центру, на неё упор. Утопите магнит заподлицо на h 300, чтобы поднятый упор держался."
+      }
+    },
+    {
+      "step": 13,
+      "title": "Route the cables",
+      "text": "Run USB and power from the back of the base along the sled to the Ø60 grommet at the back right, leaving about 70 cm of slack. Wrap the loop and check it at both ends of the travel.",
+      "parts": [
+        "cables"
+      ],
+      "ru": {
+        "title": "Проложите кабели",
+        "text": "Проведите USB и питание от задней стороны базы по платформе к заглушке Ø60 сзади справа, с запасом около 70 см. Уберите петлю в оплётку и проверьте её в обоих крайних положениях."
+      }
+    },
+    {
+      "step": 14,
+      "title": "Test it",
+      "text": "Run five work-to-game cycles. The sled should glide with one hand, stop on each end stop with the pins dropping straight in, and not rock when you turn the wheel hard.",
+      "parts": [],
+      "ru": {
+        "title": "Проверьте",
+        "text": "Сделайте пять циклов из рабочего режима в игровой и обратно. Платформа должна скользить одной рукой, останавливаться на упорах так, чтобы штифты сразу входили в гнёзда, и не качаться при резком повороте руля."
+      }
+    }
+  ]
+}

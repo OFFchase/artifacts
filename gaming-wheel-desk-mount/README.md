@@ -14,6 +14,7 @@ A desk with drawers that hides a PXN V10 racing wheel and its pedals. The wheel 
 
 - 3D model: https://claude.ai/artifact/3NrL7Dw8cm86qpfWZS3Ag8
 - Full build document with dimensioned drawings (export to PDF from the doc menu): https://claude.ai/code/artifact/08c2640f-c8a7-4618-8a8b-1c82b86fb919
+- The other version of this desk, with the wheel sliding sideways along the front edge: [`gaming-wheel-side-slide/`](../gaming-wheel-side-slide/)
 
 ## Coordinates used everywhere
 
