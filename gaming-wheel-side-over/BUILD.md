@@ -26,14 +26,14 @@ Metal: aluminium plate 410 × 63 × 8; two clips bent from 30 × 4 steel strip, 
 | --- | --- |
 | Pedestals | x 0–480 and 1120–1600, fronts at d 40, 720 tall |
 | Back panel | x 460–1140, d 762–780, on four corner brackets + four spacer blocks |
-| Profile and rail | x 570–1570, under the front edge, profile d 0–20, rail on its front face |
+| Profile and rail | x 30–1030, under the front edge, profile d 0–20, rail on its front face |
 | Carriages | centres 150 mm each side of the sled centre |
-| End stops | left: bumper face at x 611 (sled centre 800); right: bumper face at x 1529 (sled centre 1340) |
+| End stops | left: bumper face at x 71 (sled centre 260, parking); right: bumper face at x 989 (sled centre 800, game) |
 | Sled | 420 × 340 on the desktop, front flush with the edge, top at h 777 |
 | Clips | 190 mm each side of the sled centre, bridging the desk edge |
 | Plungers | 180 mm each side of the sled centre, 25 mm from the front |
-| Desk sockets (M10 inserts) | x 620, 980 (game) and 1160, 1520 (parking), d 25 |
-| Cable grommet Ø60 | x 1480, d 720 |
+| Desk sockets (M10 inserts) | x 620, 980 (game) and 80, 440 (parking), d 25 |
+| Cable grommet Ø60 | x 120, d 720 |
 | Pedal slides | pedestal inner walls, d 190–640, centre h 45 |
 | Brace hinge | back panel, knuckle at h 43, x 650–950; magnet at h 300 |
 
@@ -100,15 +100,15 @@ Search terms as typed on each marketplace; the model and `parts.json` have the l
 
 1. **Set up the desk.** Stand the pedestals 640 mm apart with their fronts 40 mm behind the desktop's front edge, and screw the desktop down into each from inside with six 4 × 35 screws. The underside should sit at 720 mm.
 2. **Fit the back panel.** Screw the 680 × 720 panel to the desktop's underside at the back edge with four corner brackets, then tie it to each pedestal's back with two 18 mm spacer blocks.
-3. **Hang the profile.** Drill Ø4.5 holes through the 2020 profile's centre every 150 mm. Hold it under the front edge from x 570 to 1570, front face flush with the edge and tight to the desktop, and screw it up with 4 × 40 screws. Check it's straight with a string line.
+3. **Hang the profile.** Drill Ø4.5 holes through the 2020 profile's centre every 150 mm. Hold it under the front edge from x 30 to 1030, front face flush with the edge and tight to the desktop, and screw it up with 4 × 40 screws. Check it's straight with a string line.
 4. **Mount the rail and carriages.** Drop an M5 T-nut into the profile's front slot for every rail hole and bolt the HGR20 on, tightening from the middle out. Slide both carriages straight from their plastic dummy rail onto the steel one.
 5. **Bolt on the plate.** Bolt the 410 × 63 aluminium plate across both carriages with eight M6 × 16, carriage centres 300 mm apart. Check they still run freely end to end.
-6. **Set the end stops.** Fix the left stop in the profile's bottom slot so the plate's centre stops exactly at the desk's centre, x 800: that is the game position. Fix the right stop for parking, plate centre at x 1340.
+6. **Set the end stops.** Fix the right stop in the profile's bottom slot so the plate's centre stops exactly at the desk's centre, x 800: that is the game position. Fix the left stop for parking, plate centre at x 260.
 7. **Build the sled.** Cut the clamp pockets into one 12 mm layer, glue it under the other (420 × 340) and clamp overnight. Stick on six PTFE glides, then fit two M12 inserts for the plungers and two M6 inserts in the front edge, 190 mm each side of centre.
 8. **Hang the sled on the clips.** Bend the two clips from 30 × 4 steel strip and bolt them to the plate's ends. Sit the sled on the desk against them and screw through their slots into the M6 inserts. Tighten only once the sled rests on its glides, so the desk carries it.
-9. **Drill the desk sockets.** Screw the plungers in. Push the sled against the left stop, drop the pins to mark the desktop, then drill and screw in two M10 inserts flush. Repeat against the right stop for the parking spot.
+9. **Drill the desk sockets.** Screw the plungers in. Push the sled against the right stop, drop the pins to mark the desktop, then drill and screw in two M10 inserts flush. Repeat against the left stop for the parking spot.
 10. **Clamp the wheel.** Set the V10 base flush with the sled's front edge, centred, and tighten its own two clamps with their jaws in the pockets.
 11. **Fit the pedal slides and sled.** Screw the slides' fixed members to the pedestals' inner walls at d 190 to 640, centre h 45, with screws no longer than 13 mm. Clip the pedal sled onto them and strap the pedal unit between its cleats.
 12. **Hinge the brace.** Screw the piano hinge to the back panel with its knuckle at h 43, centred, and the brace onto it. Recess the cup magnet flush at h 300 so the folded brace stays up.
-13. **Route the cables.** Run USB and power from the back of the base along the sled to the Ø60 grommet at the back right, leaving about 70 cm of slack. Wrap the loop and check it at both ends of the travel.
+13. **Route the cables.** Run USB and power from the back of the base along the sled to the Ø60 grommet at the back left, leaving about 70 cm of slack. Wrap the loop and check it at both ends of the travel.
 14. **Test it.** Run five work-to-game cycles. The sled should glide with one hand, stop on each end stop with the pins dropping straight in, and not rock when you turn the wheel hard.
