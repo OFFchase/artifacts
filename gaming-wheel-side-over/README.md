@@ -1,6 +1,6 @@
 # Sliding wheel desk
 
-A desk with drawers where the PXN V10 wheel slides sideways along the front edge: parked at the right end for work, pinned at the centre for gaming. The wheel sits on a plywood sled that always rests on the desktop, so the desk carries its weight and the force feedback; an HGR20 linear rail under the front edge only keeps it running straight. The pedals ride a floor sled with a hinged brace. All parts are sourced from Ozon, Wildberries or AliExpress.
+A desk with drawers where the PXN V10 wheel slides sideways along the front edge: parked at the left end for work, pinned at the centre for gaming. The wheel sits on a plywood sled that always rests on the desktop, so the desk carries its weight and the force feedback; an HGR20 linear rail under the front edge only keeps it running straight. The pedals ride a floor sled with a hinged brace. All parts are sourced from Ozon, Wildberries or AliExpress.
 
 ## Contents
 
@@ -13,7 +13,7 @@ A desk with drawers where the PXN V10 wheel slides sideways along the front edge
 ## Live version
 
 - 3D model: https://claude.ai/artifact/PTrauUVJzeU96M68Zhy3ox
-- The other version of this desk, with the wheel swinging out from under it: [`gaming-wheel-desk-mount/`](../gaming-wheel-desk-mount/)
+- The other version of this desk, with the wheel swinging out from under it: [`gaming-wheel-under-desk/`](../gaming-wheel-under-desk/)
 
 ## Coordinates used everywhere
 
@@ -24,8 +24,8 @@ A desk with drawers where the PXN V10 wheel slides sideways along the front edge
 ## Key geometry
 
 - Desk 1600 × 800 × 750 mm; desktop 30 mm; pedestals 480 wide, 720 tall, set 40 mm back, 640 mm apart.
-- Profile 2020 and HGR20 rail under the front edge from x 570 to 1570; two HGW20CC carriages 300 mm apart under an 8 mm plate.
-- Wheel sled 420 × 340, top at h 777, front flush with the desk edge; game centre x 800, parking centre x 1340 (54 cm of travel), each set by an end stop.
+- Profile 2020 and HGR20 rail under the front edge from x 30 to 1030; two HGW20CC carriages 300 mm apart under an 8 mm plate.
+- Wheel sled 420 × 340, top at h 777, front flush with the desk edge; game centre x 800, parking centre x 260 (54 cm of travel), each set by an end stop.
 - Two M12 index plungers lock the sled into M10 inserts in the desktop at both spots.
 - Rim centre about h 927, roughly 3 cm higher than a V10 clamped straight to a desk.
 - Pedal sled travels 264 mm on 450 mm slides on the pedestals' inner walls; the brace (300 × 272) drops behind it.

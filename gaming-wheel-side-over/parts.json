@@ -79,7 +79,7 @@
     "profile": {
       "name": "Aluminium profile 2020",
       "qty": "1 × 1000 mm",
-      "spec": "Under the desktop’s front edge from x 570 to 1570 (from the desk’s left end), front face flush with the edge. Fixed with 4 × 40 wood screws through Ø4.5 holes drilled through its centre every 150 mm.",
+      "spec": "Under the desktop’s front edge from x 30 to 1030 (from the desk’s left end), front face flush with the edge. Fixed with 4 × 40 wood screws through Ø4.5 holes drilled through its centre every 150 mm.",
       "links": [
         {
           "store": "Ozon",
@@ -97,7 +97,7 @@
       "ru": {
         "name": "Алюминиевый профиль 2020",
         "qty": "1 шт., 1000 мм",
-        "spec": "Под передней кромкой столешницы от x 570 до 1570 (от левого края стола), передняя грань заподлицо с кромкой. Крепится саморезами 4 × 40 через отверстия Ø4,5, просверленные по центру каждые 150 мм."
+        "spec": "Под передней кромкой столешницы от x 30 до 1030 (от левого края стола), передняя грань заподлицо с кромкой. Крепится саморезами 4 × 40 через отверстия Ø4,5, просверленные по центру каждые 150 мм."
       }
     },
     "rail": {
@@ -224,7 +224,7 @@
     "stops": {
       "name": "End stops",
       "qty": "2",
-      "spec": "Short pieces of 40 × 40 × 4 aluminium angle in the profile’s bottom slot, each with an M6 rubber bumper facing the carriage. The left one stops the sled exactly at the centre of the desk (game), the right one at the parking spot.",
+      "spec": "Short pieces of 40 × 40 × 4 aluminium angle in the profile’s bottom slot, each with an M6 rubber bumper facing the carriage. The right one stops the sled exactly at the centre of the desk (game), the left one at the parking spot.",
       "links": [
         {
           "store": "Ozon",
@@ -247,7 +247,7 @@
       "ru": {
         "name": "Упоры",
         "qty": "2 шт.",
-        "spec": "Короткие отрезки алюминиевого уголка 40 × 40 × 4 в нижнем пазу профиля, на каждом резиновый демпфер М6 в сторону каретки. Левый останавливает платформу точно по центру стола (игра), правый на месте парковки."
+        "spec": "Короткие отрезки алюминиевого уголка 40 × 40 × 4 в нижнем пазу профиля, на каждом резиновый демпфер М6 в сторону каретки. Правый останавливает платформу точно по центру стола (игра), левый на месте парковки."
       }
     },
     "sled": {
@@ -326,7 +326,7 @@
     "insert": {
       "name": "Desk sockets",
       "qty": "4",
-      "spec": "M10 threaded inserts screwed flush into the desktop, 25 mm from the front edge: x 620 and 980 for game, x 1160 and 1520 for parking. The Ø8 pins drop into them; drill through the plunger holes so they line up.",
+      "spec": "M10 threaded inserts screwed flush into the desktop, 25 mm from the front edge: x 620 and 980 for game, x 80 and 440 for parking. The Ø8 pins drop into them; drill through the plunger holes so they line up.",
       "links": [
         {
           "store": "Ozon",
@@ -337,7 +337,7 @@
       "ru": {
         "name": "Гнёзда в столешнице",
         "qty": "4 шт.",
-        "spec": "Резьбовые вставки М10 заподлицо в столешнице, в 25 мм от переднего края: x 620 и 980 для игры, x 1160 и 1520 для парковки. В них входят штифты Ø8; сверлите через отверстия фиксаторов, чтобы всё совпало."
+        "spec": "Резьбовые вставки М10 заподлицо в столешнице, в 25 мм от переднего края: x 620 и 980 для игры, x 80 и 440 для парковки. В них входят штифты Ø8; сверлите через отверстия фиксаторов, чтобы всё совпало."
       }
     },
     "wheel": {
@@ -360,7 +360,7 @@
     "cables": {
       "name": "Cables",
       "qty": "1 set",
-      "spec": "USB and power run from the back of the base along the sled to a Ø60 grommet at the back right of the desktop, with about 70 cm of slack for the 54 cm slide. Spiral wrap keeps the loop tidy.",
+      "spec": "USB and power run from the back of the base along the sled to a Ø60 grommet at the back left of the desktop, with about 70 cm of slack for the 54 cm slide. Spiral wrap keeps the loop tidy.",
       "links": [
         {
           "store": "Ozon",
@@ -381,7 +381,7 @@
       "ru": {
         "name": "Кабели",
         "qty": "1 комплект",
-        "spec": "USB и питание идут от задней стороны базы по платформе к кабельной заглушке Ø60 сзади справа, с запасом около 70 см на ход 54 см. Спиральная оплётка держит петлю аккуратной."
+        "spec": "USB и питание идут от задней стороны базы по платформе к кабельной заглушке Ø60 сзади слева, с запасом около 70 см на ход 54 см. Спиральная оплётка держит петлю аккуратной."
       }
     },
     "pedalsled": {
@@ -1128,13 +1128,13 @@
     {
       "step": 3,
       "title": "Hang the profile",
-      "text": "Drill Ø4.5 holes through the 2020 profile’s centre every 150 mm. Hold it under the front edge from x 570 to 1570, front face flush with the edge and tight to the desktop, and screw it up with 4 × 40 screws. Check it’s straight with a string line.",
+      "text": "Drill Ø4.5 holes through the 2020 profile’s centre every 150 mm. Hold it under the front edge from x 30 to 1030, front face flush with the edge and tight to the desktop, and screw it up with 4 × 40 screws. Check it’s straight with a string line.",
       "parts": [
         "profile"
       ],
       "ru": {
         "title": "Закрепите профиль",
-        "text": "Просверлите по центру профиля 2020 отверстия Ø4,5 каждые 150 мм. Прижмите его под передней кромкой от x 570 до 1570, передней гранью заподлицо с кромкой, и прикрутите саморезами 4 × 40. Проверьте прямизну натянутой нитью."
+        "text": "Просверлите по центру профиля 2020 отверстия Ø4,5 каждые 150 мм. Прижмите его под передней кромкой от x 30 до 1030, передней гранью заподлицо с кромкой, и прикрутите саморезами 4 × 40. Проверьте прямизну натянутой нитью."
       }
     },
     {
@@ -1165,13 +1165,13 @@
     {
       "step": 6,
       "title": "Set the end stops",
-      "text": "Fix the left stop in the profile’s bottom slot so the plate’s centre stops exactly at the desk’s centre, x 800: that is the game position. Fix the right stop for parking, plate centre at x 1340.",
+      "text": "Fix the right stop in the profile’s bottom slot so the plate’s centre stops exactly at the desk’s centre, x 800: that is the game position. Fix the left stop for parking, plate centre at x 260.",
       "parts": [
         "stops"
       ],
       "ru": {
         "title": "Поставьте упоры",
-        "text": "Закрепите левый упор в нижнем пазу профиля так, чтобы центр пластины останавливался точно по центру стола, x 800: это игровое положение. Правый упор ставится для парковки, центр пластины на x 1340."
+        "text": "Закрепите правый упор в нижнем пазу профиля так, чтобы центр пластины останавливался точно по центру стола, x 800: это игровое положение. Левый упор ставится для парковки, центр пластины на x 260."
       }
     },
     {
@@ -1202,14 +1202,14 @@
     {
       "step": 9,
       "title": "Drill the desk sockets",
-      "text": "Screw the plungers in. Push the sled against the left stop, drop the pins to mark the desktop, then drill and screw in two M10 inserts flush. Repeat against the right stop for the parking spot.",
+      "text": "Screw the plungers in. Push the sled against the right stop, drop the pins to mark the desktop, then drill and screw in two M10 inserts flush. Repeat against the left stop for the parking spot.",
       "parts": [
         "insert",
         "plunger"
       ],
       "ru": {
         "title": "Сделайте гнёзда в столешнице",
-        "text": "Вкрутите фиксаторы. Сдвиньте платформу к левому упору, опустите штифты, чтобы наметить точки, затем просверлите и вкрутите две вставки М10 заподлицо. То же у правого упора для парковки."
+        "text": "Вкрутите фиксаторы. Сдвиньте платформу к правому упору, опустите штифты, чтобы наметить точки, затем просверлите и вкрутите две вставки М10 заподлицо. То же у левого упора для парковки."
       }
     },
     {
@@ -1253,13 +1253,13 @@
     {
       "step": 13,
       "title": "Route the cables",
-      "text": "Run USB and power from the back of the base along the sled to the Ø60 grommet at the back right, leaving about 70 cm of slack. Wrap the loop and check it at both ends of the travel.",
+      "text": "Run USB and power from the back of the base along the sled to the Ø60 grommet at the back left, leaving about 70 cm of slack. Wrap the loop and check it at both ends of the travel.",
       "parts": [
         "cables"
       ],
       "ru": {
         "title": "Проложите кабели",
-        "text": "Проведите USB и питание от задней стороны базы по платформе к заглушке Ø60 сзади справа, с запасом около 70 см. Уберите петлю в оплётку и проверьте её в обоих крайних положениях."
+        "text": "Проведите USB и питание от задней стороны базы по платформе к заглушке Ø60 сзади слева, с запасом около 70 см. Уберите петлю в оплётку и проверьте её в обоих крайних положениях."
       }
     },
     {
