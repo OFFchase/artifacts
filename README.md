@@ -6,7 +6,7 @@ Once GitHub Pages is on (see [Deploy](#deploy)), the site is at `https://offchas
 
 ## How it works
 
-Each top-level folder is one artifact, e.g. [`gaming-wheel-desk-mount/`](gaming-wheel-desk-mount/). `scripts/build-manifest.mjs` scans the folders and writes `artifacts.json`, and the page (`index.html` + `site/`) reads that file to draw the gallery.
+Each top-level folder is one artifact, e.g. [`gaming-wheel-under-desk/`](gaming-wheel-under-desk/). `scripts/build-manifest.mjs` scans the folders and writes `artifacts.json`, and the page (`index.html` + `site/`) reads that file to draw the gallery.
 
 For each folder:
 
@@ -21,7 +21,7 @@ For each folder:
 
 Folders starting with `.` or `_`, plus `site/`, `scripts/` and `node_modules/`, are not artifacts.
 
-Links in the viewer are shareable: `#/gaming-wheel-desk-mount` opens the artifact, `#/gaming-wheel-desk-mount/BUILD.md` opens one of its files. Artifacts that style themselves from `:root[data-theme]` follow the site's light/dark switch.
+Links in the viewer are shareable: `#/gaming-wheel-under-desk` opens the artifact, `#/gaming-wheel-under-desk/BUILD.md` opens one of its files. Artifacts that style themselves from `:root[data-theme]` follow the site's light/dark switch.
 
 ## Adding an artifact
 

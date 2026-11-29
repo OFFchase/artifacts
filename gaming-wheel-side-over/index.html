@@ -187,7 +187,7 @@ const I18N = {
     shopOwned: 'Not listed: the PXN V10 wheel and pedals you already own.',
     colItem: 'Item', colQty: 'Qty', colSearch: 'Search',
     note: 'Sizes assume the desk drawn here (1600 × 800 × 750, pedestals 480 wide) and a V10 base of about 270 × 230 × 180 mm. Measure yours before drilling.',
-    phase: { work: 'Work mode: wheel parked at the right end, pedals pushed back', kb: 'Keyboard moving back', up: 'Pins up', slide: 'Wheel sliding to the centre', down: 'Pins dropping into the desk', sled: 'Pedal sled sliding out', brace: 'Brace dropping', game: 'Game mode: wheel pinned at the centre, brace down' }
+    phase: { work: 'Work mode: wheel parked at the left end, pedals pushed back', kb: 'Keyboard moving back', up: 'Pins up', slide: 'Wheel sliding to the centre', down: 'Pins dropping into the desk', sled: 'Pedal sled sliding out', brace: 'Brace dropping', game: 'Game mode: wheel pinned at the centre, brace down' }
   },
   ru: {
     title: 'Стол со сдвижным рулём',
@@ -207,7 +207,7 @@ const I18N = {
     shopOwned: 'Не указаны руль и педали PXN V10, которые у вас уже есть.',
     colItem: 'Позиция', colQty: 'Кол-во', colSearch: 'Поиск',
     note: 'Размеры даны для стола на модели (1600 × 800 × 750, тумбы шириной 480) и базы V10 около 270 × 230 × 180 мм. Перед сверлением сверьте со своими.',
-    phase: { work: 'Рабочий режим: руль стоит справа, педали задвинуты', kb: 'Клавиатура отодвигается', up: 'Штифты подняты', slide: 'Руль едет к центру', down: 'Штифты входят в стол', sled: 'Салазки педалей выдвигаются', brace: 'Упор опускается', game: 'Игровой режим: руль зафиксирован по центру, упор опущен' }
+    phase: { work: 'Рабочий режим: руль стоит слева, педали задвинуты', kb: 'Клавиатура отодвигается', up: 'Штифты подняты', slide: 'Руль едет к центру', down: 'Штифты входят в стол', sled: 'Салазки педалей выдвигаются', brace: 'Упор опускается', game: 'Игровой режим: руль зафиксирован по центру, упор опущен' }
   }
 };
 
@@ -219,8 +219,8 @@ const PARTS = {
               ru: ['Тумба с ящиками', '2 шт.', 'Готовая, шириной до 480 и глубиной до 600, высотой ровно 720, с отступом 40 мм от переднего края. Верхний фасад должен заканчиваться минимум на 60 мм ниже крышки, как на модели, чтобы ящики открывались под рельсом и каретками.'] },
   backpanel: { en: ['Back panel', '1 + 4 spacers', 'Plywood 18, 680 × 720, at the back edge (d 762 to 780), overlapping each pedestal by 20 mm. Four corner brackets into the desktop and four 18 mm spacer blocks to the pedestal backs. It stiffens the desk and carries the pedal brace.'],
                ru: ['Задняя панель', '1 шт. и 4 проставки', 'Фанера 18, 680 × 720, у заднего края (d от 762 до 780), заходит на каждую тумбу на 20 мм. Четыре уголка к столешнице и четыре проставки 18 мм к задним стенкам тумб. Придаёт столу жёсткость и держит упор педалей.'] },
-  profile: { en: ['Aluminium profile 2020', '1 × 1000 mm', 'Under the desktop’s front edge from x 570 to 1570 (from the desk’s left end), front face flush with the edge. Fixed with 4 × 40 wood screws through Ø4.5 holes drilled through its centre every 150 mm.'],
-             ru: ['Алюминиевый профиль 2020', '1 шт., 1000 мм', 'Под передней кромкой столешницы от x 570 до 1570 (от левого края стола), передняя грань заподлицо с кромкой. Крепится саморезами 4 × 40 через отверстия Ø4,5, просверленные по центру каждые 150 мм.'] },
+  profile: { en: ['Aluminium profile 2020', '1 × 1000 mm', 'Under the desktop’s front edge from x 30 to 1030 (from the desk’s left end), front face flush with the edge. Fixed with 4 × 40 wood screws through Ø4.5 holes drilled through its centre every 150 mm.'],
+             ru: ['Алюминиевый профиль 2020', '1 шт., 1000 мм', 'Под передней кромкой столешницы от x 30 до 1030 (от левого края стола), передняя грань заподлицо с кромкой. Крепится саморезами 4 × 40 через отверстия Ø4,5, просверленные по центру каждые 150 мм.'] },
   rail: { en: ['Linear rail HGR20', '1 × 1000 mm', 'On the profile’s front face, M5 × 16 screws into T-nuts at every hole (60 mm pitch). It only guides the wheel; the desk carries the weight.'],
           ru: ['Рельсовая направляющая HGR20', '1 шт., 1000 мм', 'На передней грани профиля, винты М5 × 16 в Т-гайки в каждое отверстие (шаг 60 мм). Рельс только направляет руль, вес несёт стол.'] },
   carriage: { en: ['Carriage HGW20CC', '2', 'Flanged carriages, centres 300 mm apart under the plate. They ship on a plastic dummy rail: slide them straight across onto the steel rail, never off the end, or the balls fall out.'],
@@ -229,20 +229,20 @@ const PARTS = {
            ru: ['Пластина кареток', '1 шт.', 'Алюминий 8 мм, 410 × 63, крепится к обеим кареткам восемью винтами М6 × 16. Две скобы по краям держат платформу.'] },
   tab: { en: ['Sled clips', '2', 'Bent from 30 × 4 steel strip. Each bolts to an end of the plate, bridges the desk edge and fixes to the sled’s front edge with M6 screws through vertical slots into threaded inserts, so the sled rests on its glides and the rail carries no weight.'],
          ru: ['Скобы платформы', '2 шт.', 'Согнуты из стальной полосы 30 × 4. Каждая крепится к краю пластины, перекрывает кромку стола и крепится к переднему краю платформы винтами М6 через вертикальные пазы в резьбовые вставки, поэтому платформа лежит на подпятниках, а рельс не несёт вес.'] },
-  stops: { en: ['End stops', '2', 'Short pieces of 40 × 40 × 4 aluminium angle in the profile’s bottom slot, each with an M6 rubber bumper facing the carriage. The left one stops the sled exactly at the centre of the desk (game), the right one at the parking spot.'],
-           ru: ['Упоры', '2 шт.', 'Короткие отрезки алюминиевого уголка 40 × 40 × 4 в нижнем пазу профиля, на каждом резиновый демпфер М6 в сторону каретки. Левый останавливает платформу точно по центру стола (игра), правый на месте парковки.'] },
+  stops: { en: ['End stops', '2', 'Short pieces of 40 × 40 × 4 aluminium angle in the profile’s bottom slot, each with an M6 rubber bumper facing the carriage. The right one stops the sled exactly at the centre of the desk (game), the left one at the parking spot.'],
+           ru: ['Упоры', '2 шт.', 'Короткие отрезки алюминиевого уголка 40 × 40 × 4 в нижнем пазу профиля, на каждом резиновый демпфер М6 в сторону каретки. Правый останавливает платформу точно по центру стола (игра), левый на месте парковки.'] },
   sled: { en: ['Wheel sled', '1', 'Two layers of 12 mm birch plywood, 420 × 340, glued (top at h 777). Pockets in the bottom layer take the V10’s clamp jaws, so nothing sticks out underneath. Front edge flush with the desk edge.'],
           ru: ['Платформа руля', '1 шт.', 'Два слоя берёзовой фанеры 12 мм, 420 × 340, склеены (верх на h 777). В нижнем слое карманы под губки струбцин V10, снизу ничего не выступает. Передний край заподлицо с кромкой стола.'] },
   glides: { en: ['PTFE glides', '6', 'Self-adhesive, Ø20, under the sled. It slides with one hand, passes the wheel’s weight to the desk and doesn’t scratch it.'],
             ru: ['Тефлоновые подпятники', '6 шт.', 'Самоклеящиеся, Ø20, под платформой. Она двигается одной рукой, вес руля передаётся на стол, и стол не царапается.'] },
   plunger: { en: ['Index plunger M12', '2', 'With rest lock and Ø8 pin, screwed into M12 inserts at the sled’s front corners (180 mm each side of centre, 25 mm from the front). Pull and twist to hold the pins up while sliding; twist back and they drop into the desk sockets.'],
              ru: ['Индексный фиксатор М12', '2 шт.', 'С фиксацией в поднятом положении и штифтом Ø8, вкручен во вставки М12 у передних углов платформы (180 мм от центра, 25 мм от края). Потяните и поверните, чтобы штифты держались поднятыми при перемещении; поверните обратно, и они войдут в гнёзда стола.'] },
-  insert: { en: ['Desk sockets', '4', 'M10 threaded inserts screwed flush into the desktop, 25 mm from the front edge: x 620 and 980 for game, x 1160 and 1520 for parking. The Ø8 pins drop into them; drill through the plunger holes so they line up.'],
-            ru: ['Гнёзда в столешнице', '4 шт.', 'Резьбовые вставки М10 заподлицо в столешнице, в 25 мм от переднего края: x 620 и 980 для игры, x 1160 и 1520 для парковки. В них входят штифты Ø8; сверлите через отверстия фиксаторов, чтобы всё совпало.'] },
+  insert: { en: ['Desk sockets', '4', 'M10 threaded inserts screwed flush into the desktop, 25 mm from the front edge: x 620 and 980 for game, x 80 and 440 for parking. The Ø8 pins drop into them; drill through the plunger holes so they line up.'],
+            ru: ['Гнёзда в столешнице', '4 шт.', 'Резьбовые вставки М10 заподлицо в столешнице, в 25 мм от переднего края: x 620 и 980 для игры, x 80 и 440 для парковки. В них входят штифты Ø8; сверлите через отверстия фиксаторов, чтобы всё совпало.'] },
   wheel: { en: ['PXN V10 wheel', 'yours', 'Base and rim, about 270 × 280 × 249 mm and 2.9 kg, clamped to the sled with its own two clamps, base flush with the sled front. The rim centre sits about h 927, roughly 3 cm higher than clamped straight to a desk.'],
            ru: ['Руль PXN V10', 'ваш', 'База и обод, около 270 × 280 × 249 мм и 2,9 кг, закреплены на платформе своими двумя струбцинами, база заподлицо с передним краем. Центр обода около h 927, примерно на 3 см выше, чем при креплении прямо к столу.'] },
-  cables: { en: ['Cables', '1 set', 'USB and power run from the back of the base along the sled to a Ø60 grommet at the back right of the desktop, with about 70 cm of slack for the 54 cm slide. Spiral wrap keeps the loop tidy.'],
-            ru: ['Кабели', '1 комплект', 'USB и питание идут от задней стороны базы по платформе к кабельной заглушке Ø60 сзади справа, с запасом около 70 см на ход 54 см. Спиральная оплётка держит петлю аккуратной.'] },
+  cables: { en: ['Cables', '1 set', 'USB and power run from the back of the base along the sled to a Ø60 grommet at the back left of the desktop, with about 70 cm of slack for the 54 cm slide. Spiral wrap keeps the loop tidy.'],
+            ru: ['Кабели', '1 комплект', 'USB и питание идут от задней стороны базы по платформе к кабельной заглушке Ø60 сзади слева, с запасом около 70 см на ход 54 см. Спиральная оплётка держит петлю аккуратной.'] },
   pedalsled: { en: ['Pedal sled', '1', 'Base 579 × 480 and two rails 480 × 60 in plywood 18, rear cleat, rubber mat and toe loop. Travels 264 mm: d 264 to 744 parked, d 0 to 480 in game.'],
                ru: ['Салазки педалей', '1 шт.', 'Основание 579 × 480 и два борта 480 × 60 из фанеры 18, задняя планка, резиновый коврик, петля под носок. Ход 264 мм: d от 264 до 744 в покое, d от 0 до 480 в игре.'] },
   slides: { en: ['Drawer slides 450 mm', '1 pair', 'Ball-bearing, full extension, on the pedestals’ inner walls at d 190 to 640, centre h 45. Use screws no longer than 13 mm so they stay clear of the drawers.'],
@@ -293,17 +293,17 @@ const SHOP = [
 const STEPS = [
   [['desktop', 'pedestal'], 'overview', 0, ['Set up the desk', 'Stand the pedestals 640 mm apart with their fronts 40 mm behind the desktop’s front edge, and screw the desktop down into each from inside with six 4 × 35 screws. The underside should sit at 720 mm.'], ['Соберите стол', 'Поставьте тумбы на расстоянии 640 мм друг от друга, фасадами на 40 мм позади передней кромки, и прикрутите столешницу изнутри шестью саморезами 4 × 35 к каждой. Нижняя плоскость должна быть на 720 мм.']],
   [['backpanel'], 'back', 0, ['Fit the back panel', 'Screw the 680 × 720 panel to the desktop’s underside at the back edge with four corner brackets, then tie it to each pedestal’s back with two 18 mm spacer blocks.'], ['Установите заднюю панель', 'Прикрутите панель 680 × 720 к нижней стороне столешницы у заднего края четырьмя уголками, затем соедините её с задними стенками тумб двумя проставками 18 мм с каждой стороны.']],
-  [['profile'], 'railWide', 0, ['Hang the profile', 'Drill Ø4.5 holes through the 2020 profile’s centre every 150 mm. Hold it under the front edge from x 570 to 1570, front face flush with the edge and tight to the desktop, and screw it up with 4 × 40 screws. Check it’s straight with a string line.'], ['Закрепите профиль', 'Просверлите по центру профиля 2020 отверстия Ø4,5 каждые 150 мм. Прижмите его под передней кромкой от x 570 до 1570, передней гранью заподлицо с кромкой, и прикрутите саморезами 4 × 40. Проверьте прямизну натянутой нитью.']],
+  [['profile'], 'railWide', 0, ['Hang the profile', 'Drill Ø4.5 holes through the 2020 profile’s centre every 150 mm. Hold it under the front edge from x 30 to 1030, front face flush with the edge and tight to the desktop, and screw it up with 4 × 40 screws. Check it’s straight with a string line.'], ['Закрепите профиль', 'Просверлите по центру профиля 2020 отверстия Ø4,5 каждые 150 мм. Прижмите его под передней кромкой от x 30 до 1030, передней гранью заподлицо с кромкой, и прикрутите саморезами 4 × 40. Проверьте прямизну натянутой нитью.']],
   [['rail', 'carriage'], 'rail', 0, ['Mount the rail and carriages', 'Drop an M5 T-nut into the profile’s front slot for every rail hole and bolt the HGR20 on, tightening from the middle out. Slide both carriages straight from their plastic dummy rail onto the steel one.'], ['Установите рельс и каретки', 'Вставьте Т-гайку М5 в передний паз профиля под каждое отверстие рельса и прикрутите HGR20, затягивая от середины к краям. Переведите обе каретки с пластиковой оправки прямо на стальной рельс.']],
   [['plate'], 'rail', 0, ['Bolt on the plate', 'Bolt the 410 × 63 aluminium plate across both carriages with eight M6 × 16, carriage centres 300 mm apart. Check they still run freely end to end.'], ['Прикрутите пластину', 'Прикрутите алюминиевую пластину 410 × 63 к обеим кареткам восемью винтами М6 × 16, центры кареток в 300 мм. Проверьте, что они свободно идут по всей длине.']],
-  [['stops'], 'railWide', 1, ['Set the end stops', 'Fix the left stop in the profile’s bottom slot so the plate’s centre stops exactly at the desk’s centre, x 800: that is the game position. Fix the right stop for parking, plate centre at x 1340.'], ['Поставьте упоры', 'Закрепите левый упор в нижнем пазу профиля так, чтобы центр пластины останавливался точно по центру стола, x 800: это игровое положение. Правый упор ставится для парковки, центр пластины на x 1340.']],
+  [['stops'], 'railWide', 1, ['Set the end stops', 'Fix the right stop in the profile’s bottom slot so the plate’s centre stops exactly at the desk’s centre, x 800: that is the game position. Fix the left stop for parking, plate centre at x 260.'], ['Поставьте упоры', 'Закрепите правый упор в нижнем пазу профиля так, чтобы центр пластины останавливался точно по центру стола, x 800: это игровое положение. Левый упор ставится для парковки, центр пластины на x 260.']],
   [['sled', 'glides'], 'sledPark', 0, ['Build the sled', 'Cut the clamp pockets into one 12 mm layer, glue it under the other (420 × 340) and clamp overnight. Stick on six PTFE glides, then fit two M12 inserts for the plungers and two M6 inserts in the front edge, 190 mm each side of centre.'], ['Сделайте платформу', 'Вырежьте карманы под струбцины в одном слое 12 мм, приклейте его под второй (420 × 340) и оставьте под прессом на ночь. Наклейте шесть тефлоновых подпятников, затем вкрутите две вставки М12 под фиксаторы и две вставки М6 в передний край, в 190 мм от центра.']],
   [['tab'], 'sledPark', 0, ['Hang the sled on the clips', 'Bend the two clips from 30 × 4 steel strip and bolt them to the plate’s ends. Sit the sled on the desk against them and screw through their slots into the M6 inserts. Tighten only once the sled rests on its glides, so the desk carries it.'], ['Повесьте платформу на скобы', 'Согните две скобы из стальной полосы 30 × 4 и прикрутите их к концам пластины. Поставьте платформу на стол вплотную к ним и вкрутите винты через пазы во вставки М6. Затягивайте, только когда платформа лежит на подпятниках, чтобы её нёс стол.']],
-  [['insert', 'plunger'], 'sledGame', 1, ['Drill the desk sockets', 'Screw the plungers in. Push the sled against the left stop, drop the pins to mark the desktop, then drill and screw in two M10 inserts flush. Repeat against the right stop for the parking spot.'], ['Сделайте гнёзда в столешнице', 'Вкрутите фиксаторы. Сдвиньте платформу к левому упору, опустите штифты, чтобы наметить точки, затем просверлите и вкрутите две вставки М10 заподлицо. То же у правого упора для парковки.']],
+  [['insert', 'plunger'], 'sledGame', 1, ['Drill the desk sockets', 'Screw the plungers in. Push the sled against the right stop, drop the pins to mark the desktop, then drill and screw in two M10 inserts flush. Repeat against the left stop for the parking spot.'], ['Сделайте гнёзда в столешнице', 'Вкрутите фиксаторы. Сдвиньте платформу к правому упору, опустите штифты, чтобы наметить точки, затем просверлите и вкрутите две вставки М10 заподлицо. То же у левого упора для парковки.']],
   [['wheel'], 'sledGame', 1, ['Clamp the wheel', 'Set the V10 base flush with the sled’s front edge, centred, and tighten its own two clamps with their jaws in the pockets.'], ['Закрепите руль', 'Поставьте базу V10 заподлицо с передним краем платформы по центру и затяните её родные струбцины, губки в карманах.']],
   [['slides', 'pedalsled', 'pedals'], 'pedals', 1, ['Fit the pedal slides and sled', 'Screw the slides’ fixed members to the pedestals’ inner walls at d 190 to 640, centre h 45, with screws no longer than 13 mm. Clip the pedal sled onto them and strap the pedal unit between its cleats.'], ['Установите направляющие и салазки педалей', 'Прикрутите неподвижные части направляющих к внутренним стенкам тумб, d от 190 до 640, центр на h 45, саморезами не длиннее 13 мм. Установите салазки и закрепите блок педалей между планками ремнём.']],
   [['brace'], 'back', 1, ['Hinge the brace', 'Screw the piano hinge to the back panel with its knuckle at h 43, centred, and the brace onto it. Recess the cup magnet flush at h 300 so the folded brace stays up.'], ['Навесьте упор', 'Прикрутите рояльную петлю к задней панели осью на h 43 по центру, на неё упор. Утопите магнит заподлицо на h 300, чтобы поднятый упор держался.']],
-  [['cables'], 'overview', 1, ['Route the cables', 'Run USB and power from the back of the base along the sled to the Ø60 grommet at the back right, leaving about 70 cm of slack. Wrap the loop and check it at both ends of the travel.'], ['Проложите кабели', 'Проведите USB и питание от задней стороны базы по платформе к заглушке Ø60 сзади справа, с запасом около 70 см. Уберите петлю в оплётку и проверьте её в обоих крайних положениях.']],
+  [['cables'], 'overview', 1, ['Route the cables', 'Run USB and power from the back of the base along the sled to the Ø60 grommet at the back left, leaving about 70 cm of slack. Wrap the loop and check it at both ends of the travel.'], ['Проложите кабели', 'Проведите USB и питание от задней стороны базы по платформе к заглушке Ø60 сзади слева, с запасом около 70 см. Уберите петлю в оплётку и проверьте её в обоих крайних положениях.']],
   [[], 'overview', 'cycle', ['Test it', 'Run five work-to-game cycles. The sled should glide with one hand, stop on each end stop with the pins dropping straight in, and not rock when you turn the wheel hard.'], ['Проверьте', 'Сделайте пять циклов из рабочего режима в игровой и обратно. Платформа должна скользить одной рукой, останавливаться на упорах так, чтобы штифты сразу входили в гнёзда, и не качаться при резком повороте руля.']]
 ];
 
@@ -408,13 +408,13 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 40);
 const VIEWS = {
-  overview: { t:[0.90, 0.55, -0.28], th:0.60, ph:1.12, r:2.55 },
-  back:     { t:[0.80, 0.32, -0.62], th:0.95, ph:1.12, r:2.1 },
-  railWide: { t:[1.07, 0.70,  0.00], th:0.05, ph:1.60, r:1.95 },
-  rail:     { t:[1.07, 0.71,  0.02], th:0.32, ph:1.64, r:1.2 },
-  sledPark: { t:[1.34, 0.80, -0.14], th:0.42, ph:1.08, r:1.3 },
-  sledGame: { t:[0.80, 0.80, -0.14], th:0.42, ph:1.08, r:1.3 },
-  pedals:   { t:[0.80, 0.16, -0.30], th:0.12, ph:1.02, r:1.75 }
+  overview: { t:[0.70, 0.55, -0.28], th:-0.60, ph:1.12, r:2.55 },
+  back:     { t:[0.80, 0.32, -0.62], th:-0.95, ph:1.12, r:2.1 },
+  railWide: { t:[0.53, 0.70,  0.00], th:-0.05, ph:1.60, r:1.95 },
+  rail:     { t:[0.53, 0.71,  0.02], th:-0.32, ph:1.64, r:1.2 },
+  sledPark: { t:[0.26, 0.80, -0.14], th:-0.42, ph:1.08, r:1.3 },
+  sledGame: { t:[0.80, 0.80, -0.14], th:-0.42, ph:1.08, r:1.3 },
+  pedals:   { t:[0.80, 0.16, -0.30], th:-0.12, ph:1.02, r:1.75 }
 };
 const cam = { t:new THREE.Vector3(...VIEWS.overview.t), th:VIEWS.overview.th, ph:VIEWS.overview.ph, r:VIEWS.overview.r };
 let camGoal = null;
@@ -439,14 +439,14 @@ function applyTheme(){
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f72, 0.55));
 const sun = new THREE.DirectionalLight(0xfff3e4, 1.25);
-sun.position.set(2.4, 3.6, 2.6);
+sun.position.set(-0.8, 3.6, 2.6);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, {left:-2.2, right:2.2, top:2.2, bottom:-2.2, near:0.5, far:12});
 sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.01;
 scene.add(sun);
 const fill = new THREE.DirectionalLight(0xdfe8ff, 0.35);
-fill.position.set(-2.5, 2.0, -1.5);
+fill.position.set(4.1, 2.0, -1.5);
 scene.add(fill);
 
 (function makeEnv(){
@@ -592,9 +592,9 @@ keyboard.add(box(null, M.plastic, [0,450], [750,770], [0,140]));
 keyboard.add(box(null, M.keys, [12,438], [770,773], [10,130]));
 
 /* ---------- side slide: profile, rail, stops (fixed) ---------- */
-scene.add(box('profile', M.alu, [570,1570], [700,720], [0,20]));
-scene.add(box('rail', M.steel, [570,1570], [700,720], [-17.5,0]));
-for(let x=600; x<=1560; x+=60) scene.add(cyl('rail', M.dark, 'z', x, 710, -17.6, 4.75, 0.6, 12));
+scene.add(box('profile', M.alu, [30,1030], [700,720], [0,20]));
+scene.add(box('rail', M.steel, [30,1030], [700,720], [-17.5,0]));
+for(let x=50; x<=1010; x+=60) scene.add(cyl('rail', M.dark, 'z', x, 710, -17.6, 4.75, 0.6, 12));
 function endStop(xBump, dir){
   /* dir: +1 bumper faces right (left stop), -1 faces left (right stop) */
   const legX = dir > 0 ? [xBump-10-4, xBump-10] : [xBump+10, xBump+10+4];
@@ -603,13 +603,13 @@ function endStop(xBump, dir){
   scene.add(box('stops', M.alu, legX, [664,696], [-26,-2]));
   scene.add(cyl('stops', M.rubber, 'x', xBump - dir*5, 690, -17, 8, 10));
 }
-endStop(611, 1);
-endStop(1529, -1);
+endStop(71, 1);
+endStop(989, -1);
 
 /* desk sockets and cable grommet */
-[620, 980, 1160, 1520].forEach(x => { scene.add(cyl('insert', M.brass, 'y', x, 750.1, 25, 7, 1.2)); scene.add(cyl('insert', M.dark, 'y', x, 750.3, 25, 4.2, 1.2)); });
-scene.add(cyl('cables', M.plastic, 'y', 1480, 751, 720, 32, 2.5));
-scene.add(cyl('cables', M.dark, 'y', 1480, 751.6, 720, 24, 2.5));
+[80, 440, 620, 980].forEach(x => { scene.add(cyl('insert', M.brass, 'y', x, 750.1, 25, 7, 1.2)); scene.add(cyl('insert', M.dark, 'y', x, 750.3, 25, 4.2, 1.2)); });
+scene.add(cyl('cables', M.plastic, 'y', 120, 751, 720, 32, 2.5));
+scene.add(cyl('cables', M.dark, 'y', 120, 751.6, 720, 24, 2.5));
 
 /* ---------- moving wheel assembly, built around its centre line (x 0) ---------- */
 const slider = new THREE.Group(); scene.add(slider);
@@ -656,9 +656,9 @@ slider.add(cyl('wheel', M.black, 'z', 0, 927, -42, 46, 22));
 slider.add(box('wheel', M.black, [-112,-88], [905,955], [-34,-30]));
 slider.add(box('wheel', M.black, [88,112], [905,955], [-34,-30]));
 const cable1 = rod('cables', M.black, 4); slider.add(cable1);
-stretch(cable1, P(60, 800, 230), P(60, 784, 340));
+stretch(cable1, P(-60, 800, 230), P(-60, 784, 340));
 const cable2 = rod('cables', M.black, 4); scene.add(cable2);
-const GROMMET = P(1480, 756, 720);
+const GROMMET = P(120, 756, 720);
 
 /* ---------- pedals: slides on the pedestal walls, sled, brace ---------- */
 scene.add(box('slides', M.zinc, [480,492.7], [22.5,67.5], [190,640]));
@@ -696,7 +696,7 @@ scene.add(cyl('brace', M.steel, 'z', 800, 300, 761, 10, 2));
 const ease = u => u < 0.5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2;
 const clamp01 = v => Math.max(0, Math.min(1, v));
 const seg = (t, a, b) => ease(clamp01((t - a)/(b - a)));
-const PARK = 1340, CENTRE = 800;
+const PARK = 260, CENTRE = 800;
 let pos = 0, goal = 0;
 function phaseOf(t){
   if(t <= 0.001) return 'work';
@@ -705,13 +705,13 @@ function phaseOf(t){
 }
 function apply(t){
   const k = seg(t, 0, 0.15);
-  keyboard.position.set(mm(575 - 195*k), 0, -mm(60 + 320*k));
+  keyboard.position.set(mm(575 + 195*k), 0, -mm(60 + 320*k));
   const lift = seg(t, 0.15, 0.20) * (1 - seg(t, 0.65, 0.70));
   pins.position.y = mm(18*lift);
   const c = PARK + (CENTRE - PARK)*seg(t, 0.20, 0.65);
   slider.position.x = mm(c);
   slider.updateMatrixWorld(true);
-  tmpA.copy(P(60, 784, 340)); tmpA.x += mm(c);
+  tmpA.copy(P(-60, 784, 340)); tmpA.x += mm(c);
   stretch(cable2, tmpA, GROMMET);
   psled.position.z = -mm(264*(1 - seg(t, 0.70, 0.88)));
   brace.rotation.x = -Math.PI/2*(1 - seg(t, 0.88, 1));
