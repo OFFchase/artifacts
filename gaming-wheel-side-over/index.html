@@ -128,6 +128,7 @@ td .term{display:block;color:var(--muted);font-size:13px;margin-bottom:5px;}
     <button id="btnGame" type="button" data-i18n="game">Game mode</button>
     <input id="slider" type="range" min="0" max="1000" value="0" step="1" aria-label="Work to game position" data-i18n-aria="slider">
     <label class="tog"><input id="xray" type="checkbox"> <span data-i18n="xray">See inside</span></label>
+    <button id="btnFlip" type="button" data-i18n="flip" aria-pressed="false">Flip desk</button>
   </div>
 </div>
 
@@ -173,7 +174,7 @@ const I18N = {
     title: 'Sliding wheel desk',
     lead: 'Drag to orbit, pinch or scroll to zoom, tap any part for its spec and where to buy it.',
     lang: 'Language', canvas: '3D model of the desk', work: 'Work mode', game: 'Game mode',
-    slider: 'Work to game position', xray: 'See inside', parts: 'Parts',
+    slider: 'Work to game position', xray: 'See inside', parts: 'Parts', flip: 'Flip desk',
     pickTitle: 'Tap a part',
     pickQty: 'Drawn to size from the build plan.',
     pickSpec: 'Select a part in the model or from the list below to see what it is, how many you need and where to buy it. The assembly guide further down turns the model to each step.',
@@ -193,7 +194,7 @@ const I18N = {
     title: 'Стол со сдвижным рулём',
     lead: 'Перетаскивайте, чтобы вращать, сводите пальцы или крутите колесо мыши для масштаба, нажмите на деталь, чтобы увидеть её характеристики и где её купить.',
     lang: 'Язык', canvas: '3D-модель стола', work: 'Рабочий режим', game: 'Игровой режим',
-    slider: 'Положение от рабочего до игрового', xray: 'Вид изнутри', parts: 'Детали',
+    slider: 'Положение от рабочего до игрового', xray: 'Вид изнутри', parts: 'Детали', flip: 'Отразить стол',
     pickTitle: 'Нажмите на деталь',
     pickQty: 'Модель построена в размерах по плану сборки.',
     pickSpec: 'Выберите деталь на модели или в списке ниже, чтобы узнать, что это, сколько нужно и где купить. Инструкция по сборке ниже поворачивает модель к каждому шагу.',
@@ -324,6 +325,17 @@ function initialLang(){
 let lang = initialLang();
 const L = () => I18N[lang];
 const RU = () => lang === 'ru';
+/* the desk can be mirrored left to right; the text then swaps its sides to match */
+const SIDE_KEY = 'wheel-slide-side', FLIP_DEFAULT = false;
+let flipped = (() => { try{ const v = localStorage.getItem(SIDE_KEY); if(v === '0' || v === '1') return v === '1'; }catch(err){} return FLIP_DEFAULT; })();
+const SIDE_EN = {left:'right', right:'left', Left:'Right', Right:'Left'}, SIDE_RU = {'лев':'прав', 'прав':'лев', 'Лев':'Прав', 'Прав':'Лев'};
+function sides(text){
+  const t = String(text);
+  if(!flipped) return t;
+  return t.replace(/\b(left|right|Left|Right)\b/g, w => SIDE_EN[w])
+    .replace(/(^|[^А-Яа-яЁё])([Лл]ев|[Пп]рав)(ый|ая|ое|ые|ого|ой|ую|ом|ых|ым|ыми|ому|ою)(?![А-Яа-яЁё])/g, (m, pre, stem, end) => pre + SIDE_RU[stem] + end)
+    .replace(/(^|[^А-Яа-яЁё])([Сс])(лева|права)(?![А-Яа-яЁё])/g, (m, pre, c, w) => pre + c + (w === 'лева' ? 'права' : 'лева'));
+}
 const partText = k => PARTS[k][lang];
 const linkQuery = l => (RU() && l[2]) || l[1];
 let refresh = () => {};
@@ -331,7 +343,8 @@ function translateStatic(){
   const t = L();
   document.documentElement.lang = lang;
   document.title = t.title;
-  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = sides(t[el.dataset.i18n]); });
+  document.getElementById('btnFlip').setAttribute('aria-pressed', String(flipped));
   document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t[el.dataset.i18nAria]); });
   document.querySelectorAll('#lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
 }
@@ -342,8 +355,15 @@ function setLang(next){
   renderShop(); renderSteps(); refresh();
 }
 document.querySelectorAll('#lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let onFlip = () => {};
+function setFlip(next){
+  flipped = next;
+  try{ localStorage.setItem(SIDE_KEY, next ? '1' : '0'); }catch(err){}
+  onFlip(); translateStatic(); renderShop(); renderSteps(); refresh();
+}
+document.getElementById('btnFlip').addEventListener('click', () => setFlip(!flipped));
 
-const nb = s => String(s).replace(/(\d) (?=(?:mm|мм|kg|кг|шт|m²|м²|m|м)(?![A-Za-zА-Яа-яЁё]))/g, '$1\u00a0').replace(/ × /g, '\u00a0×\u00a0');
+const nb = s => sides(s).replace(/(\d) (?=(?:mm|мм|kg|кг|шт|m²|м²|m|м)(?![A-Za-zА-Яа-яЁё]))/g, '$1\u00a0').replace(/ × /g, '\u00a0×\u00a0');
 function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = nb(text); return e; }
 function storeLink(l){ const q = linkQuery(l); const a = el('a', null, l[0]); a.href = STORE[l[0]](q); a.target = '_blank'; a.rel = 'noopener'; a.title = q; return a; }
 
@@ -554,65 +574,80 @@ function stretch(m, a, b){
   tmpQ.setFromUnitVectors(UP, tmpD); m.quaternion.copy(tmpQ); m.scale.set(1, len, 1);
 }
 
+/* ---------- mirroring: the model hangs off one group that flips about the desk's middle ---------- */
+const DESK_W = 1.6;
+const root = new THREE.Group(); scene.add(root);
+const LIGHT_X = [sun.position.x, fill.position.x];
+const mirrorView = v => flipped ? { t:[DESK_W - v.t[0], v.t[1], v.t[2]], th:-v.th, ph:v.ph, r:v.r } : v;
+function placeRoot(){
+  root.scale.x = flipped ? -1 : 1; root.position.x = flipped ? DESK_W : 0;
+  sun.position.x = flipped ? DESK_W - LIGHT_X[0] : LIGHT_X[0];
+  fill.position.x = flipped ? DESK_W - LIGHT_X[1] : LIGHT_X[1];
+}
+function mirrorCam(c){ c.t.x = DESK_W - c.t.x; c.th = -c.th; }
+placeRoot();
+if(flipped) mirrorCam(cam);
+onFlip = () => { placeRoot(); mirrorCam(cam); if(camGoal) mirrorCam(camGoal); };
+
 /* ---------- room ---------- */
 floor = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), new THREE.MeshStandardMaterial({color:0xd9dcd6, roughness:0.9}));
-floor.rotation.x = -Math.PI/2; floor.position.set(0.8, 0, -0.2); floor.receiveShadow = true; scene.add(floor);
+floor.rotation.x = -Math.PI/2; floor.position.set(0.8, 0, -0.2); floor.receiveShadow = true; root.add(floor);
 wall = new THREE.Mesh(new THREE.PlaneGeometry(7, 3), new THREE.MeshStandardMaterial({color:0xeef0ec, roughness:0.95}));
-wall.position.set(0.8, 1.5, -0.83); wall.receiveShadow = true; scene.add(wall);
+wall.position.set(0.8, 1.5, -0.83); wall.receiveShadow = true; root.add(wall);
 
 /* ---------- desk ---------- */
-scene.add(box('desktop', M.oak, [0,1600], [720,750], [0,800]));
+root.add(box('desktop', M.oak, [0,1600], [720,750], [0,800]));
 function pedestal(x0, drawers){
-  scene.add(box('pedestal', M.lam, [x0, x0+480], [0,720], [40,640]));
-  scene.add(box('pedestal', M.lamFront, [x0+6, x0+474], [663,715], [22,40]));
+  root.add(box('pedestal', M.lam, [x0, x0+480], [0,720], [40,640]));
+  root.add(box('pedestal', M.lamFront, [x0+6, x0+474], [663,715], [22,40]));
   const pitch = 658/drawers;
   for(let i=0;i<drawers;i++){
     const h0 = i*pitch + 5, h1 = (i+1)*pitch - 3, hc = (h0+h1)/2;
-    scene.add(box('pedestal', M.lamFront, [x0+6, x0+474], [h0,h1], [22,40]));
-    scene.add(cyl('pedestal', M.steel, 'x', x0+240, hc, 8, 4, 120));
-    scene.add(cyl('pedestal', M.steel, 'z', x0+185, hc, 15, 4, 14));
-    scene.add(cyl('pedestal', M.steel, 'z', x0+295, hc, 15, 4, 14));
+    root.add(box('pedestal', M.lamFront, [x0+6, x0+474], [h0,h1], [22,40]));
+    root.add(cyl('pedestal', M.steel, 'x', x0+240, hc, 8, 4, 120));
+    root.add(cyl('pedestal', M.steel, 'z', x0+185, hc, 15, 4, 14));
+    root.add(cyl('pedestal', M.steel, 'z', x0+295, hc, 15, 4, 14));
   }
 }
 pedestal(0, 4);
 pedestal(1120, 3);
-scene.add(box('backpanel', PLYZ, [460,1140], [0,720], [762,780]));
-[[462,480],[1120,1138]].forEach(xr => { scene.add(box('backpanel', PLYX, xr, [100,180], [640,762])); scene.add(box('backpanel', PLYX, xr, [560,640], [640,762])); });
-[560, 1040].forEach(x => { scene.add(box('backpanel', M.steel, [x-20,x+20], [716,720], [722,762])); scene.add(box('backpanel', M.steel, [x-20,x+20], [680,720], [758,762])); });
+root.add(box('backpanel', PLYZ, [460,1140], [0,720], [762,780]));
+[[462,480],[1120,1138]].forEach(xr => { root.add(box('backpanel', PLYX, xr, [100,180], [640,762])); root.add(box('backpanel', PLYX, xr, [560,640], [640,762])); });
+[560, 1040].forEach(x => { root.add(box('backpanel', M.steel, [x-20,x+20], [716,720], [722,762])); root.add(box('backpanel', M.steel, [x-20,x+20], [680,720], [758,762])); });
 
 /* context objects: not parts, hidden with the desktop */
 const context = [];
-function ctx(m){ m.castShadow = true; m.receiveShadow = true; scene.add(m); context.push(m); return m; }
+function ctx(m){ m.castShadow = true; m.receiveShadow = true; root.add(m); context.push(m); return m; }
 ctx(box(null, M.plastic, [720,880], [750,758], [610,720]));
 ctx(box(null, M.plastic, [790,810], [758,960], [690,710]));
 ctx(box(null, M.plastic, [530,1070], [900,1220], [665,690]));
 ctx(box(null, M.screen, [540,1060], [910,1210], [664,665]));
-const keyboard = new THREE.Group(); scene.add(keyboard); context.push(keyboard);
+const keyboard = new THREE.Group(); root.add(keyboard); context.push(keyboard);
 keyboard.add(box(null, M.plastic, [0,450], [750,770], [0,140]));
 keyboard.add(box(null, M.keys, [12,438], [770,773], [10,130]));
 
 /* ---------- side slide: profile, rail, stops (fixed) ---------- */
-scene.add(box('profile', M.alu, [570,1570], [700,720], [0,20]));
-scene.add(box('rail', M.steel, [570,1570], [700,720], [-17.5,0]));
-for(let x=600; x<=1560; x+=60) scene.add(cyl('rail', M.dark, 'z', x, 710, -17.6, 4.75, 0.6, 12));
+root.add(box('profile', M.alu, [570,1570], [700,720], [0,20]));
+root.add(box('rail', M.steel, [570,1570], [700,720], [-17.5,0]));
+for(let x=600; x<=1560; x+=60) root.add(cyl('rail', M.dark, 'z', x, 710, -17.6, 4.75, 0.6, 12));
 function endStop(xBump, dir){
   /* dir: +1 bumper faces right (left stop), -1 faces left (right stop) */
   const legX = dir > 0 ? [xBump-10-4, xBump-10] : [xBump+10, xBump+10+4];
   const topX = dir > 0 ? [xBump-10-25, xBump-10] : [xBump+10, xBump+10+25];
-  scene.add(box('stops', M.alu, topX, [696,700], [-26,20]));
-  scene.add(box('stops', M.alu, legX, [664,696], [-26,-2]));
-  scene.add(cyl('stops', M.rubber, 'x', xBump - dir*5, 690, -17, 8, 10));
+  root.add(box('stops', M.alu, topX, [696,700], [-26,20]));
+  root.add(box('stops', M.alu, legX, [664,696], [-26,-2]));
+  root.add(cyl('stops', M.rubber, 'x', xBump - dir*5, 690, -17, 8, 10));
 }
 endStop(611, 1);
 endStop(1529, -1);
 
 /* desk sockets and cable grommet */
-[620, 980, 1160, 1520].forEach(x => { scene.add(cyl('insert', M.brass, 'y', x, 750.1, 25, 7, 1.2)); scene.add(cyl('insert', M.dark, 'y', x, 750.3, 25, 4.2, 1.2)); });
-scene.add(cyl('cables', M.plastic, 'y', 1480, 751, 720, 32, 2.5));
-scene.add(cyl('cables', M.dark, 'y', 1480, 751.6, 720, 24, 2.5));
+[620, 980, 1160, 1520].forEach(x => { root.add(cyl('insert', M.brass, 'y', x, 750.1, 25, 7, 1.2)); root.add(cyl('insert', M.dark, 'y', x, 750.3, 25, 4.2, 1.2)); });
+root.add(cyl('cables', M.plastic, 'y', 1480, 751, 720, 32, 2.5));
+root.add(cyl('cables', M.dark, 'y', 1480, 751.6, 720, 24, 2.5));
 
 /* ---------- moving wheel assembly, built around its centre line (x 0) ---------- */
-const slider = new THREE.Group(); scene.add(slider);
+const slider = new THREE.Group(); root.add(slider);
 [-150, 150].forEach(cx => {
   slider.add(box('carriage', M.steel, [cx-34.75, cx+34.75], [678.5,741.5], [-30,-4]));
   slider.add(box('carriage', M.black, [cx-38.75, cx-34.75], [683,737], [-29,-6]));
@@ -657,13 +692,13 @@ slider.add(box('wheel', M.black, [-112,-88], [905,955], [-34,-30]));
 slider.add(box('wheel', M.black, [88,112], [905,955], [-34,-30]));
 const cable1 = rod('cables', M.black, 4); slider.add(cable1);
 stretch(cable1, P(60, 800, 230), P(60, 784, 340));
-const cable2 = rod('cables', M.black, 4); scene.add(cable2);
+const cable2 = rod('cables', M.black, 4); root.add(cable2);
 const GROMMET = P(1480, 756, 720);
 
 /* ---------- pedals: slides on the pedestal walls, sled, brace ---------- */
-scene.add(box('slides', M.zinc, [480,492.7], [22.5,67.5], [190,640]));
-scene.add(box('slides', M.zinc, [1107.3,1120], [22.5,67.5], [190,640]));
-const psled = new THREE.Group(); scene.add(psled);
+root.add(box('slides', M.zinc, [480,492.7], [22.5,67.5], [190,640]));
+root.add(box('slides', M.zinc, [1107.3,1120], [22.5,67.5], [190,640]));
+const psled = new THREE.Group(); root.add(psled);
 psled.add(box('pedalsled', PLYY, [510.7,1089.3], [25,43], [0,480]));
 psled.add(box('pedalsled', PLYX, [492.7,510.7], [15,75], [0,480]));
 psled.add(box('pedalsled', PLYX, [1089.3,1107.3], [15,75], [0,480]));
@@ -683,14 +718,14 @@ psled.add(box('pedals', M.plastic, [610,990], [46,70], [40,340]));
 });
 const loop = new THREE.Mesh(new THREE.TorusGeometry(mm(28), mm(5), 10, 32), M.felt);
 loop.position.set(mm(800), mm(44), mm(2)); psled.add(tag(loop, 'pedalsled'));
-const brace = new THREE.Group(); brace.position.set(0, mm(43), -mm(762)); scene.add(brace);
+const brace = new THREE.Group(); brace.position.set(0, mm(43), -mm(762)); root.add(brace);
 brace.add(box('brace', PLYY, [650,950], [-18,0], [-272,0]));
 brace.add(cyl('brace', M.rubber, 'y', 710, -30.5, -242, 10, 25));
 brace.add(cyl('brace', M.rubber, 'y', 890, -30.5, -242, 10, 25));
 brace.add(cyl('brace', M.rubber, 'z', 800, -9, -277, 10, 10));
 brace.add(cyl('brace', M.steel, 'y', 800, 0.5, -257, 10, 1));
-scene.add(cyl('brace', M.zinc, 'x', 800, 43, 762, 5, 300));
-scene.add(cyl('brace', M.steel, 'z', 800, 300, 761, 10, 2));
+root.add(cyl('brace', M.zinc, 'x', 800, 43, 762, 5, 300));
+root.add(cyl('brace', M.steel, 'z', 800, 300, 761, 10, 2));
 
 /* ---------- motion ---------- */
 const ease = u => u < 0.5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2;
@@ -715,7 +750,7 @@ function apply(t){
   stretch(cable2, tmpA, GROMMET);
   psled.position.z = -mm(264*(1 - seg(t, 0.70, 0.88)));
   brace.rotation.x = -Math.PI/2*(1 - seg(t, 0.88, 1));
-  document.getElementById('phase').textContent = L().phase[phaseOf(t)];
+  document.getElementById('phase').textContent = sides(L().phase[phaseOf(t)]);
 }
 
 const slider01 = document.getElementById('slider');
@@ -783,7 +818,7 @@ function selectPart(k){
   light(k ? [k] : []);
   renderCard(); markChips(); renderSteps();
 }
-function flyTo(name){ const v = VIEWS[name]; camGoal = { t:new THREE.Vector3(...v.t), th:v.th, ph:v.ph, r:v.r }; }
+function flyTo(name){ const v = mirrorView(VIEWS[name]); camGoal = { t:new THREE.Vector3(...v.t), th:v.th, ph:v.ph, r:v.r }; }
 onPart = (k, scroll) => { selectPart(k); if(!shown[k]) setShown(k, true); if(scroll) stage.scrollIntoView({behavior:'smooth', block:'start'}); };
 onStep = i => {
   const s = STEPS[i];

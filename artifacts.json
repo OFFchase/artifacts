@@ -2,6 +2,36 @@
   "repository": "https://github.com/OFFchase/artifacts",
   "artifacts": [
     {
+      "slug": "gaming-wheel-swing-arm",
+      "title": "Swing-arm wheel desk",
+      "summary": "The SV-Мебель desk with a shelf unit, where the PXN V10 wheel rides a steel arm that swings in the gap between the shelf top and the desktop. In work mode the arm lies along the shelf and the wheel is parked over the shelf's free end. In game mode the arm turns 90° out under the desk's right edge, and the wheel's plate rests on top of the desktop, centred on it and pinned. All parts are sourced from Ozon, Wildberries or AliExpress.",
+      "entry": "index.html",
+      "preview": "preview.jpg",
+      "updated": "2026-11-29T07:13:44.898Z",
+      "files": [
+        {
+          "name": "index.html",
+          "kind": "html",
+          "size": 83191
+        },
+        {
+          "name": "README.md",
+          "kind": "markdown",
+          "size": 3534
+        },
+        {
+          "name": "BUILD.md",
+          "kind": "markdown",
+          "size": 9994
+        },
+        {
+          "name": "parts.json",
+          "kind": "json",
+          "size": 55975
+        }
+      ]
+    },
+    {
       "slug": "gaming-wheel-under-desk",
       "title": "Gaming desk wheel plugin",
       "summary": "A desk with drawers that hides a PXN V10 racing wheel and its pedals. The wheel stays clamped to a tray that swings on parallelogram arms between a parked position behind your knees and a locked position in front of the desk edge. The pedals ride a floor sled with a hinged brace. All parts are sourced from Ozon, Wildberries or AliExpress.",
@@ -17,7 +47,7 @@
         {
           "name": "README.md",
           "kind": "markdown",
-          "size": 2483
+          "size": 2622
         },
         {
           "name": "BUILD.md",
@@ -42,12 +72,12 @@
         {
           "name": "index.html",
           "kind": "html",
-          "size": 76975
+          "size": 79221
         },
         {
           "name": "README.md",
           "kind": "markdown",
-          "size": 2476
+          "size": 2752
         },
         {
           "name": "BUILD.md",

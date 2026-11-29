@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swing-arm wheel desk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a build sheet for one person's desk
+   IDEA a workshop assembly sheet, with the 3D model as its drawing
+   PICTURE the shelf-and-desktop desk in 3D, the arm swinging the wheel from the shelf's free end onto the desk
+   COLOUR sage-grey ground, near-black ink, workshop green; graphite laminate, birch, steel in the model
+   TYPE IBM Plex Sans throughout, matching the other wheel-desk models
+   LAYOUT title row, model full width, then card, parts, steps and shopping list in one column; phone stacks the same */
+:root{
+  --bg:#e8eae6; --panel:#f7f8f6; --text:#1f2421; --muted:#5f6a64; --line:#cfd5cf;
+  --accent:#16725a; --accent-soft:#d7ebe4; --chip:#ffffff; --chip-on:#16725a; --chip-on-text:#ffffff;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#191c1b; --panel:#232726; --text:#eceeea; --muted:#a4aca7; --line:#3a403d;
+    --accent:#5fcfa9; --accent-soft:#1f3a33; --chip:#2b302e; --chip-on:#5fcfa9; --chip-on-text:#10211b;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191c1b; --panel:#232726; --text:#eceeea; --muted:#a4aca7; --line:#3a403d;
+  --accent:#5fcfa9; --accent-soft:#1f3a33; --chip:#2b302e; --chip-on:#5fcfa9; --chip-on-text:#10211b;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;overflow-x:clip;}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));}
+header{padding-top:14px;padding-bottom:8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;}
+header h1{font-size:18px;font-weight:600;margin:0;letter-spacing:-0.01em;}
+header p{margin:0;color:var(--muted);font-size:13px;}
+#lang{margin-left:auto;align-self:center;display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--panel);}
+#lang button{border:0;background:none;padding:4px 11px;font-size:13px;font-weight:500;color:var(--muted);}
+#lang button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-text);}
+@media (max-width:640px){ header h1{flex:1 1 0;} #lang{order:1;align-self:flex-start;} header p{order:2;flex-basis:100%;} }
+#stage{position:relative;height:58vh;min-height:340px;max-height:620px;background:var(--bg);}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none;}
+#stage canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--accent);}
+#bar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none;}
+#bar > *{pointer-events:auto;}
+button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+button.on{background:var(--chip-on);color:var(--chip-on-text);border-color:var(--chip-on);}
+#slider{flex:1;min-width:120px;accent-color:var(--accent);}
+label.tog{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;}
+label.tog input{accent-color:var(--accent);margin:0;}
+#phase{position:absolute;top:10px;left:12px;right:12px;width:max-content;max-width:calc(100% - 24px);font-size:13px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;}
+main{padding-top:12px;padding-bottom:28px;max-width:calc(900px + 10vw);}
+#card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;}
+#card .sup{color:var(--accent);font-size:13px;font-weight:600;margin:0 0 2px;}
+#card h2{margin:0 0 4px;font-size:17px;font-weight:600;}
+#card .qty{color:var(--muted);font-size:13px;margin:0 0 8px;}
+#card p.spec{margin:0 0 10px;max-width:68ch;}
+#card h3{font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 6px;}
+.buy{display:grid;gap:8px;margin:0;padding:0;list-style:none;}
+.buy li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.buy .what{flex:1 1 16em;font-size:14px;}
+.buy .what span{color:var(--muted);white-space:nowrap;}
+.pills{display:flex;flex-wrap:wrap;gap:6px;}
+.pills a,.pills button{display:inline-block;padding:6px 11px;border-radius:999px;background:var(--accent-soft);color:var(--text);text-decoration:none;font-size:13px;border:1px solid transparent;}
+.pills a:hover,.pills button:hover{border-color:var(--accent);}
+/* a part pill: visibility checkbox + name button that selects the part */
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--chip);color:var(--text);}
+.chip label{display:flex;align-items:center;padding:7px 2px 7px 10px;cursor:pointer;}
+.chip input{margin:0;width:15px;height:15px;accent-color:var(--accent);cursor:pointer;}
+.chip button{font-size:13px;padding:6px 12px 6px 6px;border:0;background:none;color:inherit;}
+.chip.on{background:var(--chip-on);color:var(--chip-on-text);border-color:var(--chip-on);}
+.chip.on input{accent-color:var(--chip-on-text);}
+.chip.off button{color:var(--muted);text-decoration:line-through;}
+.chip.on.off button{color:var(--chip-on-text);opacity:.75;}
+#showAll{font-size:13px;padding:6px 12px;background:none;border-style:dashed;}
+#hint{color:var(--muted);font-size:13px;margin:10px 0 0;}
+section{margin-top:34px;}
+section > h2{font-size:24px;line-height:1.15;letter-spacing:-0.015em;font-weight:600;margin:0 0 6px;}
+section > p{color:var(--muted);margin:0 0 14px;max-width:68ch;}
+#steps{list-style:none;margin:0;padding:0;display:grid;gap:2px;}
+#steps li{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:4px 12px;padding:12px 12px 12px 6px;border-radius:12px;}
+#steps li.cur{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);}
+#steps .n{font-size:24px;font-weight:600;line-height:1.1;color:var(--accent);text-align:right;font-variant-numeric:tabular-nums;}
+#steps h3{margin:0 0 3px;font-size:16px;font-weight:600;line-height:1.35;}
+#steps p{margin:0 0 8px;max-width:68ch;}
+#steps button{font-size:13px;padding:5px 12px;}
+.scroll{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;font-size:14px;}
+th,td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);}
+thead th{font-size:13px;font-weight:600;color:var(--muted);}
+tr.grp th{padding-top:18px;font-size:15px;font-weight:600;color:var(--accent);border-bottom:2px solid var(--accent);}
+td.q{white-space:nowrap;font-variant-numeric:tabular-nums;}
+td .term{display:block;color:var(--muted);font-size:13px;margin-bottom:5px;}
+.lnk{border:0;background:none;padding:0;font-size:inherit;text-align:left;color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;border-radius:4px;}
+.lnk:hover{text-decoration-color:var(--accent);}
+#owned,#note{color:var(--muted);font-size:13px;margin:12px 0 0;}
+@media (max-width:600px){
+  table{font-size:14px;}
+  .stack thead{display:none;}
+  .stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line);}
+  .stack td,.stack th{border:0;padding:3px 0;}
+  .stack tr.grp{border-bottom:2px solid var(--accent);}
+  .stack td.q::before{content:attr(data-l) ": ";color:var(--muted);}
+  #steps li{grid-template-columns:2em minmax(0,1fr);}
+}
+</style>
+</head>
+<body>
+
+<header class="gut">
+  <h1 data-i18n="title">Swing-arm wheel desk</h1>
+  <p data-i18n="lead">Drag to orbit, pinch or scroll to zoom, tap any part for its spec and where to buy it.</p>
+  <div id="lang" role="group" aria-label="Language" data-i18n-aria="lang">
+    <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="ru" lang="ru" aria-pressed="false">RU</button>
+  </div>
+</header>
+
+<div id="stage">
+  <canvas id="c" tabindex="0" aria-label="3D model of the desk" data-i18n-aria="canvas"></canvas>
+  <div id="phase"></div>
+  <div id="bar">
+    <button id="btnWork" class="on" type="button" data-i18n="work">Work mode</button>
+    <button id="btnGame" type="button" data-i18n="game">Game mode</button>
+    <input id="slider" type="range" min="0" max="1000" value="0" step="1" aria-label="Work to game position" data-i18n-aria="slider">
+    <label class="tog"><input id="xray" type="checkbox"> <span data-i18n="xray">See under the desktop</span></label>
+    <button id="btnFlip" type="button" data-i18n="flip" aria-pressed="false">Flip desk</button>
+  </div>
+</div>
+
+<main class="gut">
+  <div id="card" aria-live="polite">
+    <p class="sup" id="psup" hidden></p>
+    <h2 id="pname">Tap a part</h2>
+    <p class="qty" id="pqty"></p>
+    <p class="spec" id="pspec"></p>
+    <div id="pmore"></div>
+  </div>
+  <nav id="chips" aria-label="Parts" data-i18n-aria="parts"></nav>
+  <p id="hint" data-i18n="hint"></p>
+
+  <section id="guide" aria-labelledby="guideH">
+    <h2 id="guideH" data-i18n="guideTitle">Assembly guide</h2>
+    <p data-i18n="guideLead"></p>
+    <ol id="steps"></ol>
+  </section>
+
+  <section id="shop" aria-labelledby="shopH">
+    <h2 id="shopH" data-i18n="shopTitle">Shopping list</h2>
+    <p data-i18n="shopLead"></p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th data-i18n="colItem">Item</th><th data-i18n="colQty">Qty</th><th data-i18n="colSearch">Search</th></tr></thead>
+        <tbody id="shopBody"></tbody>
+      </table>
+    </div>
+    <p id="owned" data-i18n="shopOwned"></p>
+    <p id="note" data-i18n="note"></p>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ---------- text ---------- */
+const I18N = {
+  en: {
+    title: 'Swing-arm wheel desk',
+    lead: 'Drag to orbit, pinch or scroll to zoom, tap any part for its spec and where to buy it.',
+    lang: 'Language', canvas: '3D model of the desk', work: 'Work mode', game: 'Game mode',
+    slider: 'Work to game position', xray: 'See under the desktop', parts: 'Parts', flip: 'Flip desk',
+    pickTitle: 'Tap a part',
+    pickQty: 'Drawn to size from the build plan.',
+    pickSpec: 'Select a part in the model or from the list below to see what it is, how many you need and where to buy it. The assembly guide further down turns the model to each step.',
+    qty: 'Quantity: ', show: n => 'Show ' + n, showAll: 'Show all parts',
+    hint: 'Untick a part to hide it. Game mode: the keyboard moves back, the arm swings the wheel off the shelf and onto the desk, then the pin drops into the desk socket.',
+    noLib: 'The 3D library did not load. The assembly guide and the shopping list below still work.',
+    buy: 'Where to buy', owned: 'You already have this.', noBuy: 'Nothing to buy: this only marks where the arm moves.',
+    stepOf: (n, t) => 'Step ' + n + ' of ' + t,
+    stepParts: 'Parts in this step', showStep: 'Show in model',
+    guideTitle: 'Assembly guide', guideLead: 'Thirteen steps, in order. Each one turns the model to the parts it uses and lights them up.',
+    shopTitle: 'Shopping list', shopLead: 'Everything to buy, grouped by job. Each link opens a marketplace search, so check the size in the listing before you order.',
+    shopOwned: 'Not listed: the desk with its shelf unit and the PXN V10 wheel, which you already have.',
+    colItem: 'Item', colQty: 'Qty', colSearch: 'Search',
+    note: 'Sizes assume the desk in your photo: shelf unit 800 × 260 × 700 against the wall, desktop 1050 × 460 × 16 with its top at 740, flush with the shelf’s right end. That leaves 340 mm of shelf top free and a 24 mm gap under the desktop. The V10 base is taken as about 270 × 230 × 170 mm. Measure yours before drilling.',
+    phase: { work: 'Work mode: wheel parked over the free end of the shelf', kb: 'Keyboard moving back', swing: 'Arm swinging the wheel onto the desk', down: 'Pin dropping into the desk', game: 'Game mode: wheel centred at the desk edge, pinned' }
+  },
+  ru: {
+    title: 'Стол с поворотным рулём',
+    lead: 'Перетаскивайте, чтобы вращать, сводите пальцы или крутите колесо мыши для масштаба, нажмите на деталь, чтобы увидеть её характеристики и где её купить.',
+    lang: 'Язык', canvas: '3D-модель стола', work: 'Рабочий режим', game: 'Игровой режим',
+    slider: 'Положение от рабочего до игрового', xray: 'Вид под столешницей', parts: 'Детали', flip: 'Отразить стол',
+    pickTitle: 'Нажмите на деталь',
+    pickQty: 'Модель построена в размерах по плану сборки.',
+    pickSpec: 'Выберите деталь на модели или в списке ниже, чтобы узнать, что это, сколько нужно и где купить. Инструкция по сборке ниже поворачивает модель к каждому шагу.',
+    qty: 'Количество: ', show: n => 'Показать: ' + n, showAll: 'Показать все детали',
+    hint: 'Снимите отметку с детали, чтобы скрыть её. Игровой режим: клавиатура отодвигается, рычаг переносит руль с полки на стол, затем штифт входит в гнездо в столешнице.',
+    noLib: 'Не удалось загрузить 3D-⁠библиотеку. Инструкция по сборке и список покупок ниже работают.',
+    buy: 'Где купить', owned: 'Это у вас уже есть.', noBuy: 'Покупать ничего не нужно: это только показывает, где ходит рычаг.',
+    stepOf: (n, t) => 'Шаг ' + n + ' из ' + t,
+    stepParts: 'Детали этого шага', showStep: 'Показать на модели',
+    guideTitle: 'Инструкция по сборке', guideLead: 'Тринадцать шагов по порядку. Каждый поворачивает модель к нужным деталям и подсвечивает их.',
+    shopTitle: 'Список покупок', shopLead: 'Всё, что нужно купить, по группам. Ссылки открывают поиск на маркетплейсе, поэтому проверяйте размеры в карточке товара перед заказом.',
+    shopOwned: 'Не указаны стол со стеллажом и руль PXN V10, которые у вас уже есть.',
+    colItem: 'Позиция', colQty: 'Кол-во', colSearch: 'Поиск',
+    note: 'Размеры даны для стола с вашего фото: стеллаж 800 × 260 × 700 у стены, столешница 1050 × 460 × 16, верх на 740, заподлицо с правым краем стеллажа. Так слева остаётся 340 мм свободной крышки стеллажа, а под столешницей зазор 24 мм. База V10 взята около 270 × 230 × 170 мм. Перед сверлением сверьте со своими.',
+    phase: { work: 'Рабочий режим: руль стоит над свободным краем стеллажа', kb: 'Клавиатура отодвигается', swing: 'Рычаг переносит руль на стол', down: 'Штифт входит в столешницу', game: 'Игровой режим: руль по центру у края стола, зафиксирован' }
+  }
+};
+
+/* parts in the model: [name, quantity, spec] in English and Russian */
+const PARTS = {
+  shelf: { en: ['Shelf unit', 'yours', 'SV-Мебель, 800 × 260 × 700, two rows of cubbies, back to the wall. The arm’s pivot bolts through its top at x 480, d 225; the left 340 mm of its top stays free and becomes the wheel’s parking spot.'],
+           ru: ['Стеллаж', 'ваш', 'SV-Мебель, 800 × 260 × 700, два ряда ячеек, задней стенкой к стене. Ось рычага проходит через его крышку в точке x 480, d 225; левые 340 мм крышки остаются свободными и служат парковкой руля.'] },
+  desktop: { en: ['Desktop and leg', 'yours', 'Desktop 1050 × 460, top at h 740, taken as 16 mm thick. Its wall end lies over the shelf unit from x 340 to 800, its far end on the 460 × 740 leg. The arm swings in the 24 mm gap between it and the shelf top.'],
+             ru: ['Столешница и опора', 'ваши', 'Столешница 1050 × 460, верх на h 740, толщина принята 16 мм. У стены она лежит над стеллажом от x 340 до 800, дальний конец стоит на опоре 460 × 740. Рычаг ходит в зазоре 24 мм между ней и крышкой стеллажа.'] },
+  zone: { en: ['Swept zone', '—', 'Where the arm and its tail pass between the shelf top and the desktop. Nothing may stand here between h 700 and 724: move any factory spacer or fitting out of it before you drill.'],
+          ru: ['Зона хода', '—', 'Где проходят рычаг и его хвостовик между крышкой стеллажа и столешницей. Здесь на высоте от h 700 до 724 ничего не должно стоять: перенесите заводские проставки и крепёж до сверления.'] },
+  spacers: { en: ['Spacer blocks', '4', '40 × 40 × 24, two layers of 12 mm plywood, between the shelf top and the desktop, outside the swept zone: x 370 d 35, x 640 d 35, x 775 d 35 and x 775 d 225. The desktop screws down to the shelf unit through them, with 4 × 50 screws from inside the cubbies.'],
+             ru: ['Проставки', '4 шт.', '40 × 40 × 24, два слоя фанеры 12 мм, между крышкой стеллажа и столешницей, вне зоны хода: x 370 d 35, x 640 d 35, x 775 d 35 и x 775 d 225. Через них столешница крепится к стеллажу саморезами 4 × 50 изнутри ячеек.'] },
+  pivot: { en: ['Pivot', '1 set', 'M12 × 40 bolt pushed up from inside the top cubby through a Ø50 body washer and the shelf top at x 480, d 225. On it, bottom to top: a 2 mm PTFE washer, a 13 mm bronze sleeve the arm turns on, a 1 mm PTFE washer, a steel washer and a thin M12 nut. All of it stays below h 722, under the desktop.'],
+           ru: ['Ось', '1 комплект', 'Болт М12 × 40 вставлен снизу из верхней ячейки через кузовную шайбу Ø50 и крышку стеллажа в точке x 480, d 225. На нём снизу вверх: фторопластовая шайба 2 мм, бронзовая втулка 13 мм, на которой вращается рычаг, фторопластовая шайба 1 мм, стальная шайба и низкая гайка М12. Всё ниже h 722, под столешницей.'] },
+  arm: { en: ['Swing arm', '1', 'Steel flat bar 50 × 10, 500 long, ends rounded R25, lying flat at h 702 to 712. Pivot hole 90 mm from the tail end; the tip, 380 mm from the pivot, carries the riser. It turns 90°: along the shelf top toward the parking spot in work mode, out under the desk’s left edge in game mode.'],
+         ru: ['Рычаг', '1 шт.', 'Стальная полоса 50 × 10, длина 500, концы скруглены R25, лежит плашмя на h 702–712. Отверстие оси в 90 мм от хвостового конца; на конце, в 380 мм от оси, стоит стойка платформы. Поворачивается на 90°: в рабочем режиме лежит вдоль крышки стеллажа к парковке, в игровом выходит из-под левой кромки стола.'] },
+  tailpad: { en: ['Tail pad', '1', 'Caprolon block 30 × 30 on the arm’s tail with a PTFE glide on top, cut so it just touches the desktop underside (h 724). While the wheel hangs off the arm mid-swing, the tail presses up on the desktop, so the pivot doesn’t have to hold the arm level on its own.'],
+             ru: ['Упор хвостовика', '1 шт.', 'Брусок капролона 30 × 30 на хвостовике рычага с тефлоновым подпятником сверху, по высоте так, чтобы касался низа столешницы (h 724). Пока руль на полпути висит на рычаге, хвостовик упирается в столешницу снизу, и ось не держит рычаг в одиночку.'] },
+  riser: { en: ['Riser', '4 + 4', 'Four steel spacers Ø16 × 30 between the arm tip (h 712) and the plate (h 743), with M8 × 60 countersunk bolts down through the plate into M8 threads tapped in the arm. In game mode they stand just outside the desk’s left edge, 7 mm clear of it: this is how the arm under the desktop holds a plate on top of it.'],
+           ru: ['Стойка', '4 + 4 шт.', 'Четыре стальные втулки Ø16 × 30 между концом рычага (h 712) и платформой (h 743), винты М8 × 60 с потайной головкой сверху через платформу в резьбу М8, нарезанную в рычаге. В игровом режиме они стоят сразу за левой кромкой стола, в 7 мм от неё: так рычаг под столешницей держит платформу над ней.'] },
+  plate: { en: ['Wheel plate', '1', 'Two layers of 12 mm birch plywood, 350 × 340, glued (h 743 to 767). In game mode it rests on the desktop with its front 70 mm out past the edge, under the rim; slots in the top layer and pockets in the bottom one take the V10’s clamp jaws. In work mode it sits over the free end of the shelf.'],
+           ru: ['Платформа руля', '1 шт.', 'Два слоя берёзовой фанеры 12 мм, 350 × 340, склеены (h 743–767). В игровом режиме лежит на столешнице и выступает за кромку на 70 мм, под ободом; пазы в верхнем слое и карманы в нижнем принимают губки струбцин V10. В рабочем режиме стоит над свободным краем стеллажа.'] },
+  glides: { en: ['PTFE glides', '5', 'Self-adhesive, Ø20. Four under the plate slide it across the desktop and onto the parking block; a thin one under the arm tip lets the parked arm rest on the shelf top.'],
+            ru: ['Тефлоновые подпятники', '5 шт.', 'Самоклеящиеся, Ø20. Четыре под платформой, по ним она скользит по столешнице и на парковочный брусок; тонкий под концом рычага, на него рычаг опирается о крышку стеллажа на парковке.'] },
+  plunger: { en: ['Index plunger M12', '1', 'With rest lock and Ø8 pin, in an M12 insert at the plate’s back edge, centred, 25 mm in. Twist it up before you swing; at the game position it drops into the desk socket and holds the plate against steering forces.'],
+             ru: ['Индексный фиксатор М12', '1 шт.', 'С фиксацией в поднятом положении и штифтом Ø8, во вставке М12 у заднего края платформы по центру, в 25 мм от края. Перед поворотом поднимите и поверните; в игровом положении штифт входит в гнездо стола и держит платформу при рулении.'] },
+  socket: { en: ['Desk socket', '1', 'M10 threaded insert flush in the desktop at x 595, d 525, under the plunger in game mode. Mark it by dropping the pin with the plate in place.'],
+            ru: ['Гнездо в столешнице', '1 шт.', 'Резьбовая вставка М10 заподлицо в столешнице в точке x 595, d 525, под фиксатором в игровом положении. Наметьте её, опустив штифт при установленной платформе.'] },
+  stops: { en: ['Arm stops', '2', 'Ø30 plywood pucks wrapped in rubber tape, 18 tall, that the arm’s side lands against at each end of the swing: one on the shelf top at x 394, d 131 (work), one screwed under the desktop at x 460, d 351 (game).'],
+           ru: ['Упоры рычага', '2 шт.', 'Фанерные шайбы Ø30, обёрнутые резиновой лентой, высотой 18; в них рычаг упирается боком в конце хода: одна на крышке стеллажа в точке x 394, d 131 (работа), вторая прикручена под столешницей в точке x 460, d 351 (игра).'] },
+  pad: { en: ['Parking block', '1', '40 × 155, two layers of 18 mm plywood plus felt, exactly 40 tall so its top is level with the desktop (h 740), at the left end of the shelf top (x 10 to 50, d 100 to 255), clear of the arm’s sweep. A cup magnet in it holds a steel washer under the plate in work mode.'],
+         ru: ['Парковочный брусок', '1 шт.', '40 × 155, два слоя фанеры 18 мм и войлок, высота ровно 40, верх вровень со столешницей (h 740), у левого края крышки стеллажа (x 10–50, d 100–255), вне зоны хода рычага. Магнит в нём держит стальную шайбу под платформой в рабочем режиме.'] },
+  wheel: { en: ['PXN V10 wheel', 'yours', 'Base about 270 × 230 × 170 with a 280 mm rim, clamped to the plate. Game: base front flush with the desk’s left edge, centred on the desktop at d 525, rim centre about h 917, roughly 3 cm higher than clamped to the desk. Work: parked over the shelf’s free end, rim facing the wall 30 mm off it.'],
+           ru: ['Руль PXN V10', 'ваш', 'База около 270 × 230 × 170, обод 280 мм, закреплена на платформе. Игра: передний край базы вровень с левой кромкой стола, по центру столешницы на d 525, центр обода около h 917, примерно на 3 см выше, чем на самом столе. Работа: стоит над свободным краем стеллажа, обод к стене, в 30 мм от неё.'] },
+  cables: { en: ['Cables', '1 set', 'USB and power from the back of the base along the plate, down through a hole in its front strip, along the arm in spiral wrap, and through a Ø35 grommet beside the pivot into the top cubby. The pivot only turns 90°, so a loose loop there is enough.'],
+            ru: ['Кабели', '1 комплект', 'USB и питание от задней стороны базы по платформе, вниз через отверстие в её переднем выступе, вдоль рычага в спиральной оплётке и через кабельную заглушку Ø35 рядом с осью в верхнюю ячейку. Ось поворачивается всего на 90°, поэтому там достаточно свободной петли.'] }
+};
+const OWNED = { shelf: ['Ozon', 'SV-Мебель стол письменный со стеллажом'], desktop: ['Ozon', 'SV-Мебель стол письменный со стеллажом'], wheel: ['Ozon', 'PXN V10'] };
+
+/* shopping list: group, part, English, Russian, quantity [en, ru], searches [store, query(, Russian query for AliExpress)] */
+const GROUPS = { arm: ['Swing arm and pivot', 'Рычаг и ось'], plate: ['Plate and lock', 'Платформа и фиксатор'], park: ['Parking, stops and spacers', 'Парковка, упоры и проставки'], cables: ['Cables', 'Кабели'] };
+const SHOP = [
+  ['arm', 'arm', 'Steel flat bar 50 × 10, 0.5 m', 'Стальная полоса 50 × 10, 0,5 м', ['1', '1 шт.'], [['Ozon', 'полоса стальная 50х10']]],
+  ['arm', 'arm', 'M8 tap and Ø6.8 drill bit', 'Метчик М8 и сверло по металлу 6,8', ['1 + 1', '1 + 1 шт.'], [['Ozon', 'метчик М8'], ['Ozon', 'сверло по металлу 6.8 мм']]],
+  ['arm', 'pivot', 'Hex bolt M12 × 40', 'Болт М12 × 40', ['1', '1 шт.'], [['Ozon', 'болт М12х40 DIN 933']]],
+  ['arm', 'pivot', 'Thin nut M12 (DIN 439) and two M12 washers', 'Низкая гайка М12 (DIN 439) и две шайбы М12', ['1 + 2', '1 + 2 шт.'], [['Ozon', 'гайка М12 низкая DIN 439']]],
+  ['arm', 'pivot', 'Body washer M12, Ø50', 'Кузовная шайба М12, Ø50', ['1', '1 шт.'], [['Ozon', 'шайба кузовная М12']]],
+  ['arm', 'pivot', 'Bronze bushing 12 × 16, cut to 13 mm', 'Бронзовая втулка 12 × 16, отрезать 13 мм', ['1', '1 шт.'], [['Ozon', 'втулка бронзовая 12х16'], ['AliExpress', 'bronze bushing 12x16mm', 'бронзовая втулка 12х16']]],
+  ['arm', 'pivot', 'PTFE sheet 1 mm and 2 mm, for the washers', 'Фторопласт листовой 1 мм и 2 мм, на шайбы', ['1 small piece each', 'по 1 небольшому листу'], [['Ozon', 'фторопласт лист 2 мм'], ['Ozon', 'фторопласт лист 1 мм']]],
+  ['arm', 'pivot', 'Medium-strength thread locker', 'Фиксатор резьбы средней прочности', ['1', '1 шт.'], [['Ozon', 'фиксатор резьбы средний']]],
+  ['arm', 'tailpad', 'Caprolon plate 10 mm', 'Капролон листовой 10 мм', ['1 small piece', '1 небольшой кусок'], [['Ozon', 'капролон лист 10 мм']]],
+  ['plate', 'riser', 'Steel spacers Ø16 × 30 for M8', 'Стальные дистанционные втулки Ø16 × 30 под М8', ['4', '4 шт.'], [['Ozon', 'втулка дистанционная М8 30 мм'], ['AliExpress', 'M8 spacer sleeve 30mm steel', 'дистанционная втулка М8 30 мм']]],
+  ['plate', 'riser', 'Countersunk bolts M8 × 60 (DIN 7991)', 'Винты М8 × 60 с потайной головкой (DIN 7991)', ['4', '4 шт.'], [['Ozon', 'винт М8х60 DIN 7991']]],
+  ['plate', 'plate', 'Birch plywood 12 mm: plate (2 × 350 × 340) and spacer blocks', 'Берёзовая фанера 12 мм: платформа (2 × 350 × 340) и проставки', ['1 small sheet', '1 небольшой лист'], [['Ozon', 'фанера березовая 12 мм']]],
+  ['plate', 'plate', 'Wood glue PVA D3', 'Клей ПВА столярный D3', ['1', '1 шт.'], [['Ozon', 'клей ПВА столярный D3']]],
+  ['plate', 'glides', 'Self-adhesive PTFE glides Ø20', 'Самоклеящиеся тефлоновые подпятники Ø20', ['5', '5 шт.'], [['Ozon', 'подпятник тефлоновый самоклеящийся 20 мм'], ['WB', 'тефлоновые подпятники для мебели']]],
+  ['plate', 'plunger', 'Index plunger M12 with rest lock, Ø8 pin', 'Индексный фиксатор М12 с фиксацией, штифт Ø8', ['1', '1 шт.'], [['Ozon', 'фиксатор пружинный индексный М12'], ['AliExpress', 'index plunger M12 locking', 'индексный плунжер М12']]],
+  ['plate', 'plunger', 'Threaded insert M12 for wood (plunger mount)', 'Резьбовая вставка М12 для дерева (под фиксатор)', ['1', '1 шт.'], [['Ozon', 'вставка резьбовая М12 для дерева']]],
+  ['plate', 'socket', 'Threaded insert M10 for wood (desk socket)', 'Резьбовая вставка М10 для дерева (гнездо в столешнице)', ['1', '1 шт.'], [['Ozon', 'вставка резьбовая М10 для дерева']]],
+  ['park', 'pad', 'Plywood 18 mm: parking block and stop pucks', 'Фанера 18 мм: парковочный брусок и шайбы упоров', ['1 small piece', '1 небольшой кусок'], [['Ozon', 'фанера 18 мм']]],
+  ['park', 'pad', 'Self-adhesive felt sheet', 'Самоклеящийся войлок листом', ['1', '1 шт.'], [['Ozon', 'войлок самоклеящийся лист']]],
+  ['park', 'pad', 'Countersunk cup magnet Ø20 + steel cup washer', 'Неодимовый магнит Ø20 с зенковкой и ответная шайба', ['1', '1 шт.'], [['Ozon', 'магнит неодимовый с зенковкой 20 мм']]],
+  ['park', 'stops', 'Self-adhesive rubber tape 3 mm', 'Самоклеящаяся резиновая лента 3 мм', ['1', '1 шт.'], [['Ozon', 'лента резиновая самоклеящаяся']]],
+  ['park', 'spacers', 'Wood screws 4 × 30 and 4 × 50', 'Саморезы по дереву 4 × 30 и 4 × 50', ['1 box each', 'по 1 упаковке'], [['Ozon', 'саморезы по дереву 4x30'], ['Ozon', 'саморезы по дереву 4x50']]],
+  ['cables', 'cables', 'Cable grommet Ø35', 'Кабельная заглушка Ø35', ['1', '1 шт.'], [['Ozon', 'заглушка кабельная 35 мм']]],
+  ['cables', 'cables', 'Spiral wrap 10 mm, 2 m + velcro cable ties', 'Спиральная оплётка 10 мм, 2 м, и липучки для кабеля', ['1 + 10', '1 + 10 шт.'], [['Ozon', 'спиральная оплетка 10 мм'], ['Ozon', 'стяжки липучки для кабеля']]]
+];
+
+/* assembly steps: parts lit, camera view, mode (0 work, 1 game, 'cycle' runs it), English, Russian, hide the desktop to see under it */
+const STEPS = [
+  [['shelf', 'desktop'], 'overview', 0, ['Check your desk', 'Everything below is set out from three numbers on the desk in your photo: 340 mm of free shelf top on the left, the desktop flush with the shelf’s right end, and a 24 mm gap between the shelf top and the desktop underside. The arm needs at least 15 mm of that gap. If yours differ, adjust the positions before you drill.'], ['Проверьте стол', 'Всё ниже размечено от трёх размеров стола с вашего фото: слева свободно 340 мм крышки стеллажа, столешница заподлицо с правым краем стеллажа, а между крышкой стеллажа и низом столешницы зазор 24 мм. Рычагу нужно не меньше 15 мм этого зазора. Если у вас иначе, пересчитайте разметку до сверления.'], false],
+  [['zone', 'spacers'], 'zone', 0, ['Clear the swept zone', 'Prop the desktop’s wall end on a box, free it from the shelf unit and slide the shelf unit out. Whatever joined them must stay out of the green zone the arm sweeps. Screw four 40 × 40 × 24 spacer blocks to the shelf top at the marked spots instead.'], ['Освободите зону хода', 'Подоприте столешницу у стены коробкой, отсоедините её от стеллажа и выдвиньте стеллаж. Всё, что их соединяло, должно оказаться вне зелёной зоны хода рычага. Вместо этого прикрутите к крышке стеллажа четыре проставки 40 × 40 × 24 в отмеченных местах.'], true],
+  [['pivot', 'cables'], 'pivot', 0, ['Drill the shelf top', 'Mark the pivot 480 mm from the shelf’s left end and 225 mm from the wall, and drill Ø12.5 straight through the top. Drill the Ø35 cable hole at x 450, d 150 and press in the grommet.'], ['Просверлите крышку стеллажа', 'Наметьте ось в 480 мм от левого края стеллажа и в 225 мм от стены и просверлите крышку насквозь сверлом Ø12,5. Просверлите отверстие Ø35 под кабель в точке x 450, d 150 и вставьте заглушку.'], true],
+  [['arm'], 'pivot', 0, ['Make the arm', 'Cut 500 mm of 50 × 10 steel flat bar and round both ends to R25. Drill Ø16 on the centre line 90 mm from one end: that end is the tail. At 440 and 480 mm from the tail end, drill Ø6.8 holes 12 mm each side of the centre line and tap them M8. Deburr everything.'], ['Сделайте рычаг', 'Отрежьте 500 мм стальной полосы 50 × 10 и скруглите оба конца R25. Просверлите Ø16 по оси в 90 мм от одного конца: этот конец будет хвостовиком. На 440 и 480 мм от хвостового конца просверлите отверстия Ø6,8 в 12 мм по обе стороны от оси и нарежьте резьбу М8. Снимите заусенцы.'], true],
+  [['pivot', 'arm', 'tailpad'], 'pivot', 0, ['Hang the arm on the pivot', 'Push the M12 bolt up from inside the top cubby through the body washer and the shelf top. Stack the 2 mm PTFE washer, the bronze sleeve, the arm, the 1 mm PTFE washer, a steel washer and the thin nut. Tighten until the arm turns with two fingers, then lock the nut with thread locker. Screw the tail pad on and trim it until it stands 12 mm above the arm.'], ['Установите рычаг на ось', 'Вставьте болт М12 снизу из верхней ячейки через кузовную шайбу и крышку стеллажа. Наденьте фторопластовую шайбу 2 мм, бронзовую втулку, рычаг, фторопластовую шайбу 1 мм, стальную шайбу и низкую гайку. Затяните так, чтобы рычаг поворачивался двумя пальцами, и законтрите гайку фиксатором резьбы. Прикрутите упор хвостовика и подрежьте его, чтобы он возвышался над рычагом на 12 мм.'], true],
+  [['spacers', 'stops'], 'swing', 0, ['Put the desk back together', 'Slide the shelf unit back under the desktop with the arm turned along the shelf, and screw the desktop down through the spacer blocks from inside the cubbies. Glue and screw on the two stops where the arm’s side meets them: the work stop on the shelf top at x 394, d 131, the game stop under the desktop at x 460, d 351.'], ['Соберите стол обратно', 'Задвиньте стеллаж под столешницу, развернув рычаг вдоль стеллажа, и прикрутите столешницу через проставки изнутри ячеек. Приклейте и прикрутите два упора там, где в них упирается рычаг: рабочий на крышке стеллажа в точке x 394, d 131, игровой под столешницей в точке x 460, d 351.'], true],
+  [['plate'], 'plate', 1, ['Build the plate', 'Cut two 350 × 340 pieces of 12 mm birch plywood. Set the V10 base on one, 70 mm back from a long edge and centred, and mark its clamp jaws. Cut slots for the jaws in that top piece and pockets under them in the other, then glue the two together and clamp overnight.'], ['Сделайте платформу', 'Выпилите две детали 350 × 340 из берёзовой фанеры 12 мм. Поставьте базу V10 на одну из них в 70 мм от длинного края по центру и отметьте губки струбцин. Прорежьте под губки пазы в этой верхней детали и карманы под ними во второй, затем склейте детали и оставьте под прессом на ночь.'], false],
+  [['riser', 'plate'], 'plate', 1, ['Bolt the plate to the arm', 'Swing the arm to the game stop and sit the plate on the desk: front edge 70 mm out past the desk’s left edge, centred 525 mm from the wall. Mark the four tapped holes from below, drill and countersink the plate, then bolt it down through the 30 mm spacers with the M8 × 60 bolts.'], ['Прикрутите платформу к рычагу', 'Поверните рычаг до игрового упора и положите платформу на стол: передний край выступает за левую кромку стола на 70 мм, центр в 525 мм от стены. Наметьте снизу четыре резьбовых отверстия, просверлите платформу с зенковкой и притяните её винтами М8 × 60 через втулки 30 мм.'], false],
+  [['glides', 'plunger', 'socket'], 'plate', 1, ['Fit the glides and the lock', 'Stick four PTFE glides under the plate where it lies on the desk and the thin one under the arm tip. Fit the M12 insert at the plate’s back edge, centred, and screw the plunger in. With the plate on the game stop, drop the pin to mark the desk, then drill and set the M10 insert flush.'], ['Наклейте подпятники и поставьте фиксатор', 'Наклейте четыре тефлоновых подпятника под платформу там, где она лежит на столе, и тонкий под конец рычага. Вкрутите вставку М12 у заднего края платформы по центру и вверните фиксатор. Поставив рычаг к игровому упору, опустите штифт, чтобы наметить точку, затем просверлите столешницу и вкрутите вставку М10 заподлицо.'], false],
+  [['pad'], 'park', 0, ['Make the parking spot', 'Glue two 40 × 155 pieces of 18 mm plywood and add felt until the block is exactly 40 mm tall, level with the desktop. Screw it to the shelf top 10 mm from the left end and 100 mm from the wall. Recess the cup magnet into it and fix the steel washer under the plate above it.'], ['Сделайте парковку', 'Склейте две детали 40 × 155 из фанеры 18 мм и добавьте войлок, чтобы высота бруска была ровно 40 мм, вровень со столешницей. Прикрутите его к крышке стеллажа в 10 мм от левого края и в 100 мм от стены. Утопите в нём магнит и закрепите ответную шайбу под платформой над ним.'], false],
+  [['wheel'], 'game', 1, ['Clamp the wheel', 'Set the V10 base on the plate, its front flush with the desk’s left edge and centred, and tighten its own clamps with the jaws in the pockets. The plate’s front strip stays out under the rim.'], ['Закрепите руль', 'Поставьте базу V10 на платформу передним краем вровень с левой кромкой стола, по центру, и затяните её родные струбцины, губки в карманах. Передний выступ платформы остаётся под ободом.'], false],
+  [['cables'], 'swing', 1, ['Route the cables', 'Run USB and power from the back of the base along the plate’s side to its front strip, down through a Ø20 hole there, along the arm in spiral wrap and down through the grommet beside the pivot. Leave a loose loop at the pivot and check it at both ends of the swing.'], ['Проложите кабели', 'Проведите USB и питание от задней стороны базы вдоль края платформы к её переднему выступу, вниз через отверстие Ø20 в нём, вдоль рычага в спиральной оплётке и в заглушку рядом с осью. Оставьте у оси свободную петлю и проверьте её в обоих крайних положениях.'], true],
+  [[], 'overview', 'cycle', ['Test it', 'Run five work-to-game cycles with one hand on the rim. The arm should land softly on each stop, the pin should drop straight into the desk socket, the plate shouldn’t rock when you turn the wheel hard, and the parked rim must stay clear of the wall.'], ['Проверьте', 'Сделайте пять циклов из рабочего режима в игровой и обратно, держа руль за обод. Рычаг должен мягко вставать на упоры, штифт сразу входить в гнездо, платформа не качаться при резком повороте руля, а обод на парковке не касаться стены.'], false]
+];
+
+const STORE = {
+  Ozon: q => 'https://www.ozon.ru/search/?text=' + encodeURIComponent(q),
+  WB: q => 'https://www.wildberries.ru/catalog/0/search.aspx?search=' + encodeURIComponent(q),
+  AliExpress: q => 'https://aliexpress.ru/wholesale?SearchText=' + encodeURIComponent(q)
+};
+
+/* ---------- language ---------- */
+const LANG_KEY = 'wheel-swing-lang';
+function initialLang(){
+  const q = new URLSearchParams(location.search).get('lang');
+  if(q === 'en' || q === 'ru') return q;
+  try{ const s = localStorage.getItem(LANG_KEY); if(s === 'en' || s === 'ru') return s; }catch(err){}
+  return /^ru\b/i.test(navigator.language || '') ? 'ru' : 'en';
+}
+let lang = initialLang();
+const L = () => I18N[lang];
+const RU = () => lang === 'ru';
+/* the desk can be mirrored left to right; the text then swaps its sides to match */
+const SIDE_KEY = 'wheel-swing-side', FLIP_DEFAULT = true;
+let flipped = (() => { try{ const v = localStorage.getItem(SIDE_KEY); if(v === '0' || v === '1') return v === '1'; }catch(err){} return FLIP_DEFAULT; })();
+const SIDE_EN = {left:'right', right:'left', Left:'Right', Right:'Left'}, SIDE_RU = {'лев':'прав', 'прав':'лев', 'Лев':'Прав', 'Прав':'Лев'};
+function sides(text){
+  const t = String(text);
+  if(!flipped) return t;
+  return t.replace(/\b(left|right|Left|Right)\b/g, w => SIDE_EN[w])
+    .replace(/(^|[^А-Яа-яЁё])([Лл]ев|[Пп]рав)(ый|ая|ое|ые|ого|ой|ую|ом|ых|ым|ыми|ому|ою)(?![А-Яа-яЁё])/g, (m, pre, stem, end) => pre + SIDE_RU[stem] + end)
+    .replace(/(^|[^А-Яа-яЁё])([Сс])(лева|права)(?![А-Яа-яЁё])/g, (m, pre, c, w) => pre + c + (w === 'лева' ? 'права' : 'лева'));
+}
+const partText = k => PARTS[k][lang];
+const linkQuery = l => (RU() && l[2]) || l[1];
+let refresh = () => {};
+function translateStatic(){
+  const t = L();
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = sides(t[el.dataset.i18n]); });
+  document.getElementById('btnFlip').setAttribute('aria-pressed', String(flipped));
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t[el.dataset.i18nAria]); });
+  document.querySelectorAll('#lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+}
+function setLang(next){
+  lang = next;
+  try{ localStorage.setItem(LANG_KEY, next); }catch(err){}
+  translateStatic();
+  renderShop(); renderSteps(); refresh();
+}
+document.querySelectorAll('#lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let onFlip = () => {};
+function setFlip(next){
+  flipped = next;
+  try{ localStorage.setItem(SIDE_KEY, next ? '1' : '0'); }catch(err){}
+  onFlip(); translateStatic(); renderShop(); renderSteps(); refresh();
+}
+document.getElementById('btnFlip').addEventListener('click', () => setFlip(!flipped));
+
+const nb = s => sides(s).replace(/(\d) (?=(?:mm|мм|kg|кг|шт|m²|м²|m|м)(?![A-Za-zА-Яа-яЁё]))/g, '$1 ').replace(/ × /g, ' × ');
+function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = nb(text); return e; }
+function storeLink(l){ const q = linkQuery(l); const a = el('a', null, l[0]); a.href = STORE[l[0]](q); a.target = '_blank'; a.rel = 'noopener'; a.title = q; return a; }
+
+/* ---------- shopping list and steps (work without the 3D library) ---------- */
+let has3D = false, onPart = () => {}, onStep = () => {}, activeStep = -1;
+function renderShop(){
+  const body = document.getElementById('shopBody');
+  body.textContent = '';
+  let g = '';
+  SHOP.forEach(r => {
+    if(r[0] !== g){
+      g = r[0];
+      const tr = el('tr', 'grp'); const th = el('th', null, GROUPS[g][RU() ? 1 : 0]); th.colSpan = 3; tr.appendChild(th); body.appendChild(tr);
+    }
+    const tr = el('tr');
+    const td1 = el('td'); td1.dataset.l = L().colItem;
+    const name = RU() ? r[3] : r[2];
+    if(has3D){ const b = el('button', 'lnk', name); b.type = 'button'; b.addEventListener('click', () => onPart(r[1], true)); td1.appendChild(b); }
+    else td1.textContent = nb(name);
+    const td2 = el('td', 'q', r[4][RU() ? 1 : 0]); td2.dataset.l = L().colQty;
+    const td3 = el('td'); td3.dataset.l = L().colSearch;
+    td3.appendChild(el('span', 'term', '«' + linkQuery(r[5][0]) + '»'));
+    const p = el('div', 'pills'); r[5].forEach(l => p.appendChild(storeLink(l))); td3.appendChild(p);
+    tr.append(td1, td2, td3); body.appendChild(tr);
+  });
+}
+function renderSteps(){
+  const ol = document.getElementById('steps');
+  ol.textContent = '';
+  STEPS.forEach((s, i) => {
+    const txt = RU() ? s[4] : s[3];
+    const li = el('li'); if(i === activeStep){ li.className = 'cur'; li.setAttribute('aria-current', 'step'); }
+    const body = el('div');
+    body.append(el('h3', null, txt[0]), el('p', null, txt[1]));
+    if(has3D){ const b = el('button', null, L().showStep); b.type = 'button'; b.addEventListener('click', () => onStep(i)); body.appendChild(b); }
+    li.append(el('div', 'n', String(i + 1)), body);
+    ol.appendChild(li);
+  });
+}
+
+translateStatic();
+has3D = !!window.THREE;
+renderShop(); renderSteps();
+if(!has3D){
+  document.getElementById('pname').textContent = L().pickTitle;
+  document.getElementById('pspec').textContent = L().noLib;
+  document.getElementById('bar').hidden = true;
+  return;
+}
+
+/* ---------- renderer, scene, camera ---------- */
+const canvas = document.getElementById('c');
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 40);
+/* targets in metres: [x along the wall, h up, d out from the wall] */
+const VIEWS = {
+  overview: { t:[0.40, 0.60, 0.45], th:-0.78, ph:1.10, r:2.05 },
+  zone:     { t:[0.40, 0.70, 0.17], th:-0.22, ph:0.40, r:1.45 },
+  pivot:    { t:[0.46, 0.71, 0.21], th:-0.62, ph:1.22, r:0.8 },
+  swing:    { t:[0.38, 0.70, 0.30], th:-0.55, ph:0.80, r:1.2 },
+  plate:    { t:[0.42, 0.76, 0.52], th:-0.95, ph:0.95, r:1.05 },
+  park:     { t:[0.18, 0.84, 0.20], th:-0.55, ph:1.05, r:1.3 },
+  game:     { t:[0.45, 0.84, 0.52], th:-1.30, ph:1.12, r:1.35 }
+};
+const cam = { t:new THREE.Vector3(...VIEWS.overview.t), th:VIEWS.overview.th, ph:VIEWS.overview.ph, r:VIEWS.overview.r };
+let camGoal = null;
+const PHMAX = 1.95;
+function placeCamera(){
+  camera.position.set(cam.t.x + cam.r*Math.sin(cam.ph)*Math.sin(cam.th), cam.t.y + cam.r*Math.cos(cam.ph), cam.t.z + cam.r*Math.sin(cam.ph)*Math.cos(cam.th));
+  if(camera.position.y < 0.05) camera.position.y = 0.05;
+  if(camera.position.z < 0.03) camera.position.z = 0.03;
+  camera.lookAt(cam.t);
+}
+function isDark(){
+  const t = document.documentElement.dataset.theme;
+  if(t) return t === 'dark';
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+let floor, wall;
+function applyTheme(){
+  const d = isDark();
+  scene.background = new THREE.Color(d ? 0x1b1e1d : 0xe6e8e4);
+  if(floor) floor.material.color.set(d ? 0x5a534c : 0xf2ece4);
+  if(wall) wall.material.color.set(d ? 0x2a2d2b : 0xe9e4da);
+}
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f72, 0.55));
+const sun = new THREE.DirectionalLight(0xfff3e4, 1.25);
+sun.position.set(2.2, 3.4, 2.8);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left:-1.8, right:1.8, top:1.8, bottom:-1.8, near:0.5, far:10});
+sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.01;
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0xdfe8ff, 0.4);
+fill.position.set(-2.5, 2.0, 1.5);
+scene.add(fill);
+
+(function makeEnv(){
+  const env = new THREE.Scene();
+  env.add(new THREE.Mesh(new THREE.SphereGeometry(8, 24, 16), new THREE.MeshBasicMaterial({color:0x8e9092, side:THREE.BackSide})));
+  const lamp = (x,y,z,w,h,c) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:c, side:THREE.DoubleSide})); m.position.set(x,y,z); m.lookAt(0,0,0); env.add(m); };
+  lamp(0, 6, 0, 4, 4, 0xffffff); lamp(5, 2, 3, 3, 2, 0xf4f0e6); lamp(-5, 2, -2, 3, 2, 0xd8e2f2); lamp(0, -5, 0, 6, 6, 0x4a4a48);
+  const pm = new THREE.PMREMGenerator(renderer);
+  pm.compileCubemapShader();
+  scene.environment = pm.fromScene(env, 0.04).texture;
+  pm.dispose();
+})();
+
+/* ---------- materials ---------- */
+function woodCanvas(base, grain, dark, density, seed0){
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = base; g.fillRect(0,0,512,512);
+  let seed = seed0;
+  const rnd = () => { seed = (seed*9301 + 49297) % 233280; return seed/233280; };
+  for(let i=0;i<density;i++){
+    const y = rnd()*512, amp = 1.5 + rnd()*7, f = 0.008 + rnd()*0.03, ph = rnd()*6.28;
+    g.strokeStyle = rnd() < 0.3 ? dark : grain;
+    g.globalAlpha = 0.07 + rnd()*0.2;
+    g.lineWidth = 0.5 + rnd()*2.4;
+    g.beginPath();
+    for(let x=0;x<=512;x+=12){ const yy = y + Math.sin(x*f+ph)*amp; if(x===0) g.moveTo(x,yy); else g.lineTo(x,yy); }
+    g.stroke();
+  }
+  g.globalAlpha = 1;
+  for(let i=0;i<2600;i++){ g.fillStyle = rnd()<0.5 ? grain : dark; g.globalAlpha = 0.03 + rnd()*0.05; g.fillRect(rnd()*512, rnd()*512, 1+rnd()*2, 1); }
+  g.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+  return t;
+}
+function plyEdgeCanvas(vertical){
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  const g = c.getContext('2d');
+  const cols = ['#e3cfa6','#b98f5e','#e8d7b4','#c39a68','#ebdbb9','#b78a58','#e5d2aa','#bc9262','#ead9b6','#c09766','#e4d0a7','#b98e5c','#e7d5b1'];
+  const w = 256/cols.length;
+  cols.forEach((col, i) => { g.fillStyle = col; if(vertical) g.fillRect(i*w, 0, w+1, 256); else g.fillRect(0, i*w, 256, w+1); });
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
+}
+const texPly = woodCanvas('#e6d3ab', '#c8aa78', '#a98652', 110, 11);
+const texFloor = woodCanvas('#b89a74', '#9c7d58', '#7a5d3d', 190, 5); texFloor.repeat.set(3, 3);
+const M = {
+  ply: new THREE.MeshStandardMaterial({map:texPly, roughness:0.72}),
+  plyEdgeU: new THREE.MeshStandardMaterial({map:plyEdgeCanvas(true), roughness:0.8}),
+  plyEdgeV: new THREE.MeshStandardMaterial({map:plyEdgeCanvas(false), roughness:0.8}),
+  lsd: new THREE.MeshStandardMaterial({color:new THREE.Color(0x3a3c3f).convertSRGBToLinear(), roughness:0.58, metalness:0.04}),
+  lsdTop: new THREE.MeshStandardMaterial({color:new THREE.Color(0x46484b).convertSRGBToLinear(), roughness:0.5, metalness:0.04}),
+  alu: new THREE.MeshStandardMaterial({color:0xd4d8db, roughness:0.32, metalness:0.85}),
+  zinc: new THREE.MeshStandardMaterial({color:0xb9bdc1, roughness:0.4, metalness:0.9}),
+  steel: new THREE.MeshStandardMaterial({color:0x8f959b, roughness:0.38, metalness:0.92}),
+  dark: new THREE.MeshStandardMaterial({color:0x2c2f33, roughness:0.45, metalness:0.6}),
+  black: new THREE.MeshStandardMaterial({color:0x202224, roughness:0.5, metalness:0.15}),
+  plastic: new THREE.MeshStandardMaterial({color:0x16181a, roughness:0.55, metalness:0.1}),
+  rubber: new THREE.MeshStandardMaterial({color:0x111213, roughness:0.95}),
+  grip: new THREE.MeshStandardMaterial({color:0x1a1b1d, roughness:0.9}),
+  red: new THREE.MeshStandardMaterial({color:0xb8262b, roughness:0.5, metalness:0.1}),
+  brass: new THREE.MeshStandardMaterial({color:0xc9a85a, roughness:0.4, metalness:0.9}),
+  bronze: new THREE.MeshStandardMaterial({color:0xb07a45, roughness:0.4, metalness:0.85}),
+  ptfe: new THREE.MeshStandardMaterial({color:0xf4f4f2, roughness:0.35}),
+  caprolon: new THREE.MeshStandardMaterial({color:0xe6d6b0, roughness:0.5}),
+  felt: new THREE.MeshStandardMaterial({color:0x4b4f55, roughness:1.0}),
+  keys: new THREE.MeshStandardMaterial({color:0x3a3d42, roughness:0.6}),
+  book1: new THREE.MeshStandardMaterial({color:0xddd5c4, roughness:0.85}),
+  book2: new THREE.MeshStandardMaterial({color:0x8f9a92, roughness:0.85}),
+  book3: new THREE.MeshStandardMaterial({color:0x6d7a88, roughness:0.85}),
+  screen: new THREE.MeshStandardMaterial({color:0x10161c, roughness:0.2, metalness:0.3, emissive:0x0b1a26, emissiveIntensity:0.6}),
+  zone: new THREE.MeshBasicMaterial({color:0x22a07a, transparent:true, opacity:0.42, depthWrite:false, side:THREE.DoubleSide})
+};
+function plyMats(axis){
+  const F = M.ply, U = M.plyEdgeU, V = M.plyEdgeV;
+  const px = axis==='x' ? F : (axis==='y' ? V : U);
+  const py = axis==='y' ? F : (axis==='x' ? U : V);
+  const pz = axis==='z' ? F : (axis==='x' ? U : V);
+  return [px, px, py, py, pz, pz];
+}
+const PLYY = plyMats('y');
+
+/* ---------- geometry helpers: mm in, metres out; x along the wall, h up, d out from the wall ---------- */
+const mm = v => v/1000;
+const partMeshes = {};
+function tag(mesh, part){
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  if(part){ mesh.userData.part = part; (partMeshes[part] = partMeshes[part] || []).push(mesh); }
+  return mesh;
+}
+/* box from ranges in the parent's frame: [x0,x1] across, [h0,h1] up, [z0,z1] along its z (d in the room) */
+function box(part, mat, xr, hr, zr){
+  const m = new THREE.Mesh(new THREE.BoxGeometry(mm(xr[1]-xr[0]), mm(hr[1]-hr[0]), mm(zr[1]-zr[0])), mat);
+  m.position.set(mm((xr[0]+xr[1])/2), mm((hr[0]+hr[1])/2), mm((zr[0]+zr[1])/2));
+  return tag(m, part);
+}
+function cyl(part, mat, axis, x, h, z, r, len, seg){
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(mm(r), mm(r), mm(len), seg || 24), mat);
+  if(axis==='x') m.rotation.z = Math.PI/2; else if(axis==='z') m.rotation.x = Math.PI/2;
+  m.position.set(mm(x), mm(h), mm(z));
+  return tag(m, part);
+}
+/* vertical cylinder from h0 to h1 */
+const post = (part, mat, x, z, r, h0, h1, seg) => cyl(part, mat, 'y', x, (h0+h1)/2, z, r, h1-h0, seg);
+const V3 = (x, h, z) => new THREE.Vector3(mm(x), mm(h), mm(z));
+const UP = new THREE.Vector3(0,1,0), tmpA = new THREE.Vector3(), tmpD = new THREE.Vector3(), tmpQ = new THREE.Quaternion();
+/* a unit-length cylinder stretched between two points, for cables */
+function rod(part, mat, r){ const m = new THREE.Mesh(new THREE.CylinderGeometry(mm(r), mm(r), 1, 10), mat); return tag(m, part); }
+function stretch(m, a, b){
+  tmpD.copy(b).sub(a); const len = Math.max(tmpD.length(), 0.001); tmpD.normalize();
+  m.position.copy(a).add(b).multiplyScalar(0.5);
+  tmpQ.setFromUnitVectors(UP, tmpD); m.quaternion.copy(tmpQ); m.scale.set(1, len, 1);
+}
+
+/* ---------- mirroring: the model hangs off one group that flips about the desk's middle ---------- */
+const DESK_W = 0.8;
+const root = new THREE.Group(); scene.add(root);
+const LIGHT_X = [sun.position.x, fill.position.x];
+const mirrorView = v => flipped ? { t:[DESK_W - v.t[0], v.t[1], v.t[2]], th:-v.th, ph:v.ph, r:v.r } : v;
+function placeRoot(){
+  root.scale.x = flipped ? -1 : 1; root.position.x = flipped ? DESK_W : 0;
+  sun.position.x = flipped ? DESK_W - LIGHT_X[0] : LIGHT_X[0];
+  fill.position.x = flipped ? DESK_W - LIGHT_X[1] : LIGHT_X[1];
+}
+function mirrorCam(c){ c.t.x = DESK_W - c.t.x; c.th = -c.th; }
+placeRoot();
+if(flipped) mirrorCam(cam);
+onFlip = () => { placeRoot(); mirrorCam(cam); if(camGoal) mirrorCam(camGoal); };
+
+/* ---------- room ---------- */
+floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshStandardMaterial({color:0xf2ece4, map:texFloor, roughness:0.8}));
+floor.rotation.x = -Math.PI/2; floor.position.set(0.6, 0, 1.4); floor.receiveShadow = true; root.add(floor);
+wall = new THREE.Mesh(new THREE.PlaneGeometry(6, 3), new THREE.MeshStandardMaterial({color:0xe9e4da, roughness:0.95}));
+wall.position.set(0.6, 1.5, 0); wall.receiveShadow = true; root.add(wall);
+
+/* ---------- the desk you have: shelf unit, desktop, leg ---------- */
+const shelfCtx = [], deskCtx = [];
+function ctx(list, m){ m.castShadow = true; m.receiveShadow = true; root.add(m); list.push(m); return m; }
+root.add(box('shelf', M.lsd, [0,16], [10,684], [3,260]));
+root.add(box('shelf', M.lsd, [784,800], [10,684], [3,260]));
+root.add(box('shelf', M.lsdTop, [0,800], [684,700], [0,260]));
+root.add(box('shelf', M.lsd, [16,784], [10,26], [3,260]));
+root.add(box('shelf', M.lsd, [16,784], [350,366], [3,260]));
+root.add(box('shelf', M.lsd, [316,332], [366,684], [3,260]));
+root.add(box('shelf', M.lsd, [476,492], [26,350], [3,260]));
+root.add(box('shelf', M.lsd, [0,800], [10,700], [0,3]));
+[[30,30],[770,30],[30,230],[770,230]].forEach(p => root.add(post('shelf', M.black, p[0], p[1], 10, 0, 10, 16)));
+/* books and boxes in the cubbies */
+[[345,0,'book1',230],[363,0,'book2',245],[381,0,'book1',225],[399,0,'book3',240],[417,0,'book1',220]].forEach(b => ctx(shelfCtx, box(null, M[b[2]], [b[0], b[0]+16], [366, 366+b[3]], [40, 215])));
+ctx(shelfCtx, box(null, M.book1, [40,210], [366,382], [40,220])); ctx(shelfCtx, box(null, M.book3, [46,204], [382,394], [44,216]));
+ctx(shelfCtx, box(null, M.book2, [110,380], [26,60], [40,230])); ctx(shelfCtx, box(null, M.book1, [120,370], [60,82], [46,224]));
+ctx(shelfCtx, box(null, M.book1, [520,760], [26,190], [30,230]));
+[[30,0,'book3',250],[48,0,'book1',235],[66,0,'book2',260]].forEach(b => ctx(shelfCtx, box(null, M[b[2]], [b[0], b[0]+16], [26, 26+b[3]], [40, 220])));
+
+root.add(box('desktop', M.lsdTop, [340,800], [724,740], [0,1050]));
+root.add(box('desktop', M.lsd, [340,800], [0,724], [1034,1050]));
+/* monitor and keyboard on the desktop: not parts, hidden with it */
+ctx(deskCtx, box(null, M.plastic, [690,790], [740,748], [430,620]));
+ctx(deskCtx, box(null, M.plastic, [755,775], [748,960], [515,535]));
+ctx(deskCtx, box(null, M.plastic, [752,772], [880,1230], [230,830]));
+ctx(deskCtx, box(null, M.screen, [751,752], [890,1220], [240,820]));
+const keyboard = new THREE.Group(); root.add(keyboard); deskCtx.push(keyboard);
+keyboard.add(box(null, M.plastic, [0,140], [740,758], [0,400]));
+keyboard.add(box(null, M.keys, [10,130], [758,761], [12,388]));
+keyboard.children.forEach(m => { m.castShadow = true; m.receiveShadow = true; });
+
+/* ---------- fixed parts: spacers, pivot, stops, parking block, socket, grommet, swept zone ---------- */
+const PIV = {x:480, d:225};
+[[370,35],[640,35],[775,35],[775,225]].forEach(p => {
+  root.add(box('spacers', PLYY, [p[0]-20,p[0]+20], [700,712], [p[1]-20,p[1]+20]));
+  root.add(box('spacers', PLYY, [p[0]-20,p[0]+20], [712,724], [p[1]-20,p[1]+20]));
+});
+/* pivot: bolt head and body washer inside the top cubby, washers and thin nut above the arm */
+root.add(post('pivot', M.zinc, PIV.x, PIV.d, 10.4, 673, 681, 6));
+root.add(post('pivot', M.zinc, PIV.x, PIV.d, 25, 681, 684, 32));
+root.add(post('pivot', M.ptfe, PIV.x, PIV.d, 25, 700, 702, 32));
+root.add(post('pivot', M.bronze, PIV.x, PIV.d, 8, 700, 713, 20));
+root.add(post('pivot', M.ptfe, PIV.x, PIV.d, 20, 712, 713, 28));
+root.add(post('pivot', M.zinc, PIV.x, PIV.d, 20, 713, 714.5, 28));
+root.add(post('pivot', M.zinc, PIV.x, PIV.d, 10.4, 714.5, 721.5, 6));
+root.add(post('pivot', M.steel, PIV.x, PIV.d, 6, 721.5, 722, 16));
+/* stops: plywood pucks in rubber, one on the shelf top (work), one under the desktop (game) */
+[[394,131,700,718],[460,351,706,724]].forEach(s => {
+  root.add(post('stops', M.ply, s[0], s[1], 14, s[2], s[3], 20));
+  root.add(post('stops', M.rubber, s[0], s[1], 16, s[2]+3, s[3]-3, 20));
+});
+/* parking block with felt and the cup magnet */
+root.add(box('pad', PLYY, [10,50], [700,718], [100,255]));
+root.add(box('pad', PLYY, [10,50], [718,736], [100,255]));
+root.add(box('pad', M.felt, [10,50], [736,740], [100,255]));
+root.add(post('pad', M.zinc, 33, 220, 10, 739.6, 740.2, 20));
+/* desk socket and cable grommet */
+root.add(post('socket', M.brass, 595, 525, 7, 740, 740.8, 20));
+root.add(post('socket', M.dark, 595, 525, 4.2, 740.2, 741, 16));
+root.add(post('cables', M.plastic, 450, 150, 21, 700, 702.5, 28));
+root.add(post('cables', M.dark, 450, 150, 15, 700.4, 703, 24));
+/* swept zone: arm sector (110° to 216°, r 412), tail sector (283° to 403°, r 95), clipped to the shelf top */
+(function zone(){
+  const pts = [];
+  const arc = (r, a0, a1) => { const n = Math.max(2, Math.ceil(Math.abs(a1 - a0)/3)); for(let i=0;i<=n;i++){ const a = (a0 + (a1 - a0)*i/n)*Math.PI/180; pts.push([PIV.x + r*Math.cos(a), PIV.d + r*Math.sin(a)]); } };
+  arc(412, 110, 216); arc(32, 216, 283); arc(95, 283, 403); arc(32, 403, 470);
+  let poly = pts;
+  const clip = (inside, cut) => {
+    const out = [];
+    poly.forEach((cur, i) => {
+      const prev = poly[(i + poly.length - 1) % poly.length];
+      if(inside(cur)){ if(!inside(prev)) out.push(cut(prev, cur)); out.push(cur); }
+      else if(inside(prev)) out.push(cut(prev, cur));
+    });
+    poly = out;
+  };
+  const atX = v => (a, b) => [v, a[1] + (v - a[0])*(b[1] - a[1])/(b[0] - a[0])];
+  const atD = v => (a, b) => [a[0] + (v - a[1])*(b[0] - a[0])/(b[1] - a[1]), v];
+  clip(p => p[0] >= 16, atX(16)); clip(p => p[0] <= 784, atX(784));
+  clip(p => p[1] >= 3, atD(3)); clip(p => p[1] <= 260, atD(260));
+  const shape = new THREE.Shape(poly.map(p => new THREE.Vector2(mm(p[0]), -mm(p[1]))));
+  const m = new THREE.Mesh(new THREE.ShapeGeometry(shape), M.zone);
+  m.rotation.x = -Math.PI/2; m.position.y = mm(700.6); m.renderOrder = 2;
+  m.userData.part = 'zone'; (partMeshes.zone = partMeshes.zone || []).push(m);
+  root.add(m);
+})();
+
+/* ---------- the swinging assembly, built in its game pose around the pivot ---------- */
+const swing = new THREE.Group(); swing.position.set(mm(PIV.x), 0, mm(PIV.d)); root.add(swing);
+/* game coordinates (x, d) to the swing group's frame */
+const gx = v => v - PIV.x, gd = v => v - PIV.d;
+const G = (part, mat, xr, hr, dr) => swing.add(box(part, mat, [gx(xr[0]), gx(xr[1])], hr, [gd(dr[0]), gd(dr[1])]));
+const Gpost = (part, mat, x, d, r, h0, h1, seg) => swing.add(post(part, mat, gx(x), gd(d), r, h0, h1, seg));
+/* the arm: pivot to riser centre (300, 560) in game, 380 mm; local z runs along the arm, local x across it */
+const TIP = {x:300, d:560};
+const BETA = Math.atan2(TIP.x - PIV.x, TIP.d - PIV.d);
+const armG = new THREE.Group(); armG.rotation.y = BETA; swing.add(armG);
+const A = (part, mat, latR, hr, sR) => armG.add(box(part, mat, latR, hr, sR));
+const Apost = (part, mat, lat, s, r, h0, h1, seg) => armG.add(post(part, mat, lat, s, r, h0, h1, seg));
+A('arm', M.steel, [-25,25], [702,712], [-65,385]);
+Apost('arm', M.steel, 0, -65, 25, 702, 712, 32);
+Apost('arm', M.steel, 0, 385, 25, 702, 712, 32);
+A('tailpad', M.caprolon, [-15,15], [712,722], [-70,-40]);
+Apost('tailpad', M.ptfe, 0, -55, 10, 722, 724, 20);
+Apost('glides', M.ptfe, 0, 380, 10, 700.5, 702, 20);
+[350, 390].forEach(s => [-12, 12].forEach(lat => {
+  Apost('riser', M.zinc, lat, s, 8, 712, 743, 20);
+  Apost('riser', M.dark, lat, s, 8, 767, 767.6, 20);
+}));
+/* a point on the arm (across, h, along) in the swing group's frame, in metres */
+function armPt(lat, h, s){ return new THREE.Vector3(mm(lat*Math.cos(BETA) + s*Math.sin(BETA)), mm(h), mm(-lat*Math.sin(BETA) + s*Math.cos(BETA))); }
+/* plate, glides, steel washer for the magnet, cable hole */
+G('plate', PLYY, [270,620], [743,755], [355,695]);
+G('plate', PLYY, [270,620], [755,767], [355,695]);
+Gpost('plate', M.dark, 295, 680, 10, 767, 767.4, 20);
+[[380,400],[420,672],[590,400],[590,672]].forEach(p => Gpost('glides', M.ptfe, p[0], p[1], 10, 740, 743, 20));
+Gpost('pad', M.steel, 475, 672, 10, 742.4, 743, 20);
+/* plunger: hex body on the plate, pin and knob lift together */
+Gpost('plunger', M.zinc, 595, 525, 9.5, 767, 779, 6);
+const pins = new THREE.Group(); swing.add(pins);
+pins.add(post('plunger', M.steel, gx(595), gd(525), 4, 730, 800, 12));
+pins.add(post('plunger', M.black, gx(595), gd(525), 12, 800, 816, 24));
+pins.add(post('plunger', M.black, gx(595), gd(525), 8, 816, 820, 20));
+/* PXN V10: built facing +z (toward the driver), base front at z 0, then turned to face the desk's left edge */
+const v10 = new THREE.Group(); v10.position.set(mm(gx(340)), 0, mm(gd(525))); v10.rotation.y = -Math.PI/2; swing.add(v10);
+v10.add(box('wheel', M.plastic, [-135,135], [767,937], [-230,0]));
+v10.add(box('wheel', M.black, [-110,110], [937,951], [-215,-30]));
+v10.add(box('wheel', M.red, [-120,120], [860,868], [0,1]));
+v10.add(cyl('wheel', M.black, 'z', 0, 917, 14, 24, 30));
+v10.add(cyl('wheel', M.zinc, 'z', 0, 917, 28, 32, 6));
+const rim = new THREE.Mesh(new THREE.TorusGeometry(mm(125), mm(15), 20, 72), M.grip);
+rim.position.set(0, mm(917), mm(40)); v10.add(tag(rim, 'wheel'));
+v10.add(cyl('wheel', M.black, 'z', 0, 917, 42, 46, 22));
+[0, 2*Math.PI/3, 4*Math.PI/3].forEach(a => {
+  const g = new THREE.Group(); g.position.set(0, mm(917), 0); g.rotation.z = a + Math.PI;
+  g.add(box('wheel', M.black, [-14,14], [40,115], [34,46])); v10.add(g);
+});
+v10.add(box('wheel', M.black, [-112,-88], [895,945], [30,34]));
+v10.add(box('wheel', M.black, [88,112], [895,945], [30,34]));
+/* cables: base back, along the plate's side strip, down the front hole, along the arm; the last bit to the grommet moves */
+(function cables(){
+  const g = (x, h, d) => V3(gx(x), h, gd(d));
+  const pts = [g(572,800,600), g(588,772,640), g(590,769.5,682), g(300,769.5,682), g(295,768,680), g(295,736,680), g(302,716,640), armPt(31,707,300), armPt(31,707,60)];
+  for(let i=1;i<pts.length;i++){ const r = rod('cables', M.black, 4); stretch(r, pts[i-1], pts[i]); swing.add(r); }
+})();
+const cableEnd = armPt(31, 707, 60);
+const cable2 = rod('cables', M.black, 4); root.add(cable2);
+const GROMMET = V3(450, 701, 150);
+
+/* ---------- motion ---------- */
+const ease = u => u < 0.5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2;
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const seg = (t, a, b) => ease(clamp01((t - a)/(b - a)));
+const KB_WORK = [360, 330], KB_GAME = [625, 630];
+let pos = 0, goal = 0;
+function phaseOf(t){
+  if(t <= 0.001) return 'work';
+  if(t >= 0.999) return 'game';
+  return t < 0.15 ? 'kb' : t < 0.85 ? 'swing' : 'down';
+}
+function apply(t){
+  const k = seg(t, 0, 0.15);
+  keyboard.position.set(mm(KB_WORK[0] + (KB_GAME[0] - KB_WORK[0])*k), 0, mm(KB_WORK[1] + (KB_GAME[1] - KB_WORK[1])*k));
+  /* work pose is the game pose turned 90° about the pivot, toward the wall */
+  swing.rotation.y = -Math.PI/2 * (1 - seg(t, 0.15, 0.85));
+  pins.position.y = mm(18*(1 - seg(t, 0.85, 1)));
+  /* both ends in the root group's frame, so the cable follows the mirror */
+  swing.updateMatrix();
+  stretch(cable2, tmpA.copy(cableEnd).applyMatrix4(swing.matrix), GROMMET);
+  document.getElementById('phase').textContent = sides(L().phase[phaseOf(t)]);
+}
+
+const slider01 = document.getElementById('slider');
+const btnWork = document.getElementById('btnWork');
+const btnGame = document.getElementById('btnGame');
+function setButtons(){ btnWork.classList.toggle('on', pos < 0.5); btnGame.classList.toggle('on', pos >= 0.5); }
+btnWork.addEventListener('click', () => { goal = 0; });
+btnGame.addEventListener('click', () => { goal = 1; });
+slider01.addEventListener('input', () => { pos = goal = slider01.value/1000; apply(pos); setButtons(); });
+
+/* ---------- selection, visibility, steps ---------- */
+const nameEl = document.getElementById('pname'), supEl = document.getElementById('psup'), qtyEl = document.getElementById('pqty'), specEl = document.getElementById('pspec'), moreEl = document.getElementById('pmore'), chips = document.getElementById('chips');
+let sel = null; /* {part} or {step} */
+let lit = [];
+const glowCache = new Map();
+function glowFor(mat){
+  if(!glowCache.has(mat)){ const m = mat.clone(); if(m.emissive){ m.emissive = new THREE.Color(0x22a07a); m.emissiveIntensity = 0.55; } else { m.opacity = Math.min(1, (m.opacity || 1) + 0.2); } glowCache.set(mat, m); }
+  return glowCache.get(mat);
+}
+function light(parts){
+  lit.forEach(p => (partMeshes[p] || []).forEach(m => { if(m.userData.base){ m.material = m.userData.base; m.userData.base = null; } }));
+  lit = parts.slice();
+  lit.forEach(p => (partMeshes[p] || []).forEach(m => { m.userData.base = m.material; m.material = Array.isArray(m.material) ? m.material.map(glowFor) : glowFor(m.material); }));
+}
+function buyList(part){
+  const wrap = el('div');
+  const rows = SHOP.filter(r => r[1] === part);
+  if(!OWNED[part] && !rows.length){ wrap.appendChild(el('p', 'spec', L().noBuy)); return wrap; }
+  wrap.appendChild(el('h3', null, L().buy));
+  if(OWNED[part]){
+    const li = el('p', 'spec', L().owned); wrap.appendChild(li);
+    const p = el('div', 'pills'); p.appendChild(storeLink(OWNED[part])); wrap.appendChild(p);
+    return wrap;
+  }
+  const ul = el('ul', 'buy');
+  rows.forEach(r => {
+    const li = el('li'); const w = el('div', 'what', RU() ? r[3] : r[2]);
+    w.append(' ', el('span', null, '× ' + r[4][RU() ? 1 : 0]));
+    const p = el('div', 'pills'); r[5].forEach(l => p.appendChild(storeLink(l)));
+    li.append(w, p); ul.appendChild(li);
+  });
+  wrap.appendChild(ul);
+  return wrap;
+}
+function renderCard(){
+  moreEl.textContent = ''; supEl.hidden = true;
+  if(!sel){ nameEl.textContent = L().pickTitle; qtyEl.textContent = L().pickQty; specEl.textContent = L().pickSpec; return; }
+  if(sel.part){
+    const p = partText(sel.part);
+    nameEl.textContent = nb(p[0]); qtyEl.textContent = nb(L().qty + p[1]); specEl.textContent = nb(p[2]);
+    moreEl.appendChild(buyList(sel.part));
+    return;
+  }
+  const s = STEPS[sel.step], txt = RU() ? s[4] : s[3];
+  supEl.hidden = false; supEl.textContent = L().stepOf(sel.step + 1, STEPS.length);
+  nameEl.textContent = nb(txt[0]); qtyEl.textContent = ''; specEl.textContent = nb(txt[1]);
+  if(s[0].length){
+    moreEl.appendChild(el('h3', null, L().stepParts));
+    const p = el('div', 'pills');
+    s[0].forEach(k => { const b = el('button', null, partText(k)[0]); b.type = 'button'; b.addEventListener('click', () => selectPart(k)); p.appendChild(b); });
+    moreEl.appendChild(p);
+  }
+}
+function markChips(){ Object.keys(chipEls).forEach(k => chipEls[k].chip.classList.toggle('on', lit.includes(k))); }
+function selectPart(k){
+  sel = k ? {part:k} : null; activeStep = -1;
+  light(k ? [k] : []);
+  renderCard(); markChips(); renderSteps();
+}
+function flyTo(name){ const v = mirrorView(VIEWS[name]); camGoal = { t:new THREE.Vector3(...v.t), th:v.th, ph:v.ph, r:v.r }; }
+onPart = (k, scroll) => { selectPart(k); if(!shown[k]) setShown(k, true); if(scroll) stage.scrollIntoView({behavior:'smooth', block:'start'}); };
+onStep = i => {
+  const s = STEPS[i];
+  sel = {step:i}; activeStep = i;
+  s[0].forEach(k => { if(!shown[k]) setShown(k, true); });
+  setShown('desktop', !s[5]);
+  light(s[0]);
+  if(s[2] === 'cycle') goal = pos < 0.5 ? 1 : 0; else goal = s[2];
+  flyTo(s[1]);
+  renderCard(); markChips(); renderSteps();
+  stage.scrollIntoView({behavior:'smooth', block:'start'});
+};
+
+const chipEls = {};
+Object.keys(PARTS).forEach(k => {
+  const chip = el('span', 'chip');
+  const label = el('label');
+  const boxIn = el('input'); boxIn.type = 'checkbox'; boxIn.checked = true;
+  boxIn.addEventListener('change', () => setShown(k, boxIn.checked));
+  label.appendChild(boxIn);
+  const b = el('button'); b.type = 'button';
+  b.addEventListener('click', () => { selectPart(k); if(!shown[k]) setShown(k, true); document.getElementById('card').scrollIntoView({behavior:'smooth', block:'nearest'}); });
+  chip.append(label, b);
+  chips.appendChild(chip);
+  chipEls[k] = {chip, label, box:boxIn, b};
+});
+const showAll = el('button'); showAll.type = 'button'; showAll.id = 'showAll'; showAll.hidden = true;
+showAll.addEventListener('click', () => Object.keys(PARTS).forEach(k => { if(k !== 'zone') setShown(k, true); }));
+chips.appendChild(showAll);
+function labelChips(){
+  Object.keys(chipEls).forEach(k => {
+    const c = chipEls[k], n = partText(k)[0];
+    c.b.textContent = n; c.box.setAttribute('aria-label', L().show(n)); c.label.title = L().show(n);
+  });
+  showAll.textContent = L().showAll;
+}
+const xray = document.getElementById('xray');
+const shown = {};
+Object.keys(PARTS).forEach(k => { shown[k] = true; });
+function setShown(part, on){
+  shown[part] = on;
+  (partMeshes[part] || []).forEach(m => { m.visible = on; });
+  chipEls[part].box.checked = on;
+  chipEls[part].chip.classList.toggle('off', !on);
+  if(part === 'desktop') deskCtx.forEach(o => { o.visible = on; });
+  if(part === 'shelf') shelfCtx.forEach(o => { o.visible = on; });
+  xray.checked = !shown.desktop;
+  /* the swept zone is an overlay, off until a step or the list asks for it */
+  showAll.hidden = Object.keys(shown).every(k => k === 'zone' || shown[k]);
+}
+xray.addEventListener('change', () => setShown('desktop', !xray.checked));
+setShown('zone', false);
+
+const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
+function pick(px, py){
+  const r = canvas.getBoundingClientRect();
+  ndc.x = ((px - r.left)/r.width)*2 - 1; ndc.y = -((py - r.top)/r.height)*2 + 1;
+  ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects(scene.children, true);
+  for(const h of hits){
+    if(!h.object.visible) continue;
+    if(h.object.userData.part){ selectPart(h.object.userData.part); return; }
+    if(deskCtx.includes(h.object) || deskCtx.includes(h.object.parent) || shelfCtx.includes(h.object)) continue;
+  }
+}
+
+/* ---------- orbit controls ---------- */
+const pointers = new Map(); let moved = 0, downAt = 0, pinchDist = 0;
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, {x:e.clientX, y:e.clientY}); moved = 0; downAt = performance.now(); camGoal = null; if(pointers.size===2){ const p = [...pointers.values()]; pinchDist = Math.hypot(p[0].x-p[1].x, p[0].y-p[1].y); } });
+canvas.addEventListener('pointermove', e => {
+  if(!pointers.has(e.pointerId)) return;
+  const prev = pointers.get(e.pointerId);
+  const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+  pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  moved += Math.abs(dx) + Math.abs(dy);
+  if(pointers.size === 1){ cam.th -= dx*0.006; cam.ph = Math.min(PHMAX, Math.max(0.15, cam.ph - dy*0.006)); }
+  else if(pointers.size === 2){
+    const p = [...pointers.values()]; const d = Math.hypot(p[0].x-p[1].x, p[0].y-p[1].y);
+    if(pinchDist > 0) cam.r = Math.min(7, Math.max(0.5, cam.r * pinchDist/d));
+    pinchDist = d;
+  }
+});
+canvas.addEventListener('pointerup', e => { if(pointers.size === 1 && moved < 8 && performance.now() - downAt < 600) pick(e.clientX, e.clientY); pointers.delete(e.pointerId); pinchDist = 0; });
+canvas.addEventListener('pointercancel', e => { pointers.delete(e.pointerId); pinchDist = 0; });
+canvas.addEventListener('wheel', e => { e.preventDefault(); camGoal = null; cam.r = Math.min(7, Math.max(0.5, cam.r * (1 + e.deltaY*0.0012))); }, {passive:false});
+canvas.addEventListener('keydown', e => {
+  const step = 0.08;
+  if(e.key==='ArrowLeft') cam.th += step; else if(e.key==='ArrowRight') cam.th -= step;
+  else if(e.key==='ArrowUp') cam.ph = Math.max(0.15, cam.ph - step); else if(e.key==='ArrowDown') cam.ph = Math.min(PHMAX, cam.ph + step);
+  else if(e.key==='+' || e.key==='=') cam.r = Math.max(0.5, cam.r*0.9); else if(e.key==='-') cam.r = Math.min(7, cam.r*1.1);
+  else return;
+  camGoal = null; e.preventDefault();
+});
+
+/* ---------- sizing and loop ---------- */
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w/h; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+if(window.ResizeObserver){ const ro = new ResizeObserver(resize); ro.observe(stage); }
+if(window.matchMedia){ try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); }catch(err){} }
+const mo = new MutationObserver(applyTheme); mo.observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+
+const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last = performance.now();
+function frame(now){
+  const dt = Math.min(0.05, (now - last)/1000); last = now;
+  if(Math.abs(goal - pos) > 0.0005){
+    const speed = reduced ? 10 : 0.42;
+    pos += Math.sign(goal - pos) * Math.min(Math.abs(goal - pos), speed*dt);
+    slider01.value = Math.round(pos*1000);
+    apply(pos); setButtons();
+  }
+  if(camGoal){
+    const k = reduced ? 1 : 1 - Math.pow(0.002, dt);
+    cam.t.lerp(camGoal.t, k); cam.th += (camGoal.th - cam.th)*k; cam.ph += (camGoal.ph - cam.ph)*k; cam.r += (camGoal.r - cam.r)*k;
+    if(Math.abs(camGoal.r - cam.r) < 0.002 && cam.t.distanceTo(camGoal.t) < 0.002) camGoal = null;
+  }
+  placeCamera();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+refresh = () => { labelChips(); renderCard(); apply(pos); };
+/*TEST-HOOK*/
+resize(); applyTheme(); refresh(); setButtons(); renderShop(); renderSteps();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

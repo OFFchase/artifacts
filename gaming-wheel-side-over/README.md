@@ -6,14 +6,15 @@ A desk with drawers where the PXN V10 wheel slides sideways along the front edge
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Interactive 3D model (three.js r128 from cdnjs). Orbit, zoom, Work/Game animation, "See inside", tap a part for its spec and where to buy it, untick a part to hide it. Includes the 14-step assembly guide (each step turns the model to its parts) and the full shopping list. English or Russian (EN/RU switch; `?lang=ru` opens it in Russian). Single file. |
+| `index.html` | Interactive 3D model (three.js r128 from cdnjs). Orbit, zoom, Work/Game animation, "See inside", "Flip desk" (mirrors the whole desk so the wheel parks at the left end, swaps left and right in the text and remembers your choice), tap a part for its spec and where to buy it, untick a part to hide it. Includes the 14-step assembly guide (each step turns the model to its parts) and the full shopping list. English or Russian (EN/RU switch; `?lang=ru` opens it in Russian). Single file. |
 | `BUILD.md` | Key geometry, cut list, shopping list and assembly guide as text. |
 | `parts.json` | The part catalogue, shopping list and assembly steps used by the model, with resolved marketplace search URLs and the Russian text under `ru` (`query_ru`/`url_ru` where the Russian AliExpress search differs). |
 
 ## Live version
 
 - 3D model: https://claude.ai/artifact/PTrauUVJzeU96M68Zhy3ox
-- The other version of this desk, with the wheel swinging out from under it: [`gaming-wheel-desk-mount/`](../gaming-wheel-desk-mount/)
+- The other version of this desk, with the wheel swinging out from under it: [`gaming-wheel-under-desk/`](../gaming-wheel-under-desk/)
+- On the SV-Мебель desk with a shelf unit, the wheel on an arm that swings between the shelf top and the desktop: [`gaming-wheel-swing-arm/`](../gaming-wheel-swing-arm/)
 
 ## Coordinates used everywhere
 

@@ -1,0 +1,1021 @@
+{
+  "parts": {
+    "shelf": {
+      "name": "Shelf unit",
+      "qty": "yours",
+      "spec": "SV-Мебель, 800 × 260 × 700, two rows of cubbies, back to the wall. The arm’s pivot bolts through its top at x 480, d 225; the right 340 mm of its top stays free and becomes the wheel’s parking spot.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "SV-Мебель стол письменный со стеллажом",
+          "url": "https://www.ozon.ru/search/?text=SV-%D0%9C%D0%B5%D0%B1%D0%B5%D0%BB%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB%20%D0%BF%D0%B8%D1%81%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BE%20%D1%81%D1%82%D0%B5%D0%BB%D0%BB%D0%B0%D0%B6%D0%BE%D0%BC"
+        }
+      ],
+      "ru": {
+        "name": "Стеллаж",
+        "qty": "ваш",
+        "spec": "SV-Мебель, 800 × 260 × 700, два ряда ячеек, задней стенкой к стене. Ось рычага проходит через его крышку в точке x 480, d 225; правые 340 мм крышки остаются свободными и служат парковкой руля."
+      }
+    },
+    "desktop": {
+      "name": "Desktop and leg",
+      "qty": "yours",
+      "spec": "Desktop 1050 × 460, top at h 740, taken as 16 mm thick. Its wall end lies over the shelf unit from x 340 to 800, its far end on the 460 × 740 leg. The arm swings in the 24 mm gap between it and the shelf top.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "SV-Мебель стол письменный со стеллажом",
+          "url": "https://www.ozon.ru/search/?text=SV-%D0%9C%D0%B5%D0%B1%D0%B5%D0%BB%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB%20%D0%BF%D0%B8%D1%81%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BE%20%D1%81%D1%82%D0%B5%D0%BB%D0%BB%D0%B0%D0%B6%D0%BE%D0%BC"
+        }
+      ],
+      "ru": {
+        "name": "Столешница и опора",
+        "qty": "ваши",
+        "spec": "Столешница 1050 × 460, верх на h 740, толщина принята 16 мм. У стены она лежит над стеллажом от x 340 до 800, дальний конец стоит на опоре 460 × 740. Рычаг ходит в зазоре 24 мм между ней и крышкой стеллажа."
+      }
+    },
+    "zone": {
+      "name": "Swept zone",
+      "qty": "—",
+      "spec": "Where the arm and its tail pass between the shelf top and the desktop. Nothing may stand here between h 700 and 724: move any factory spacer or fitting out of it before you drill.",
+      "links": [],
+      "ru": {
+        "name": "Зона хода",
+        "qty": "—",
+        "spec": "Где проходят рычаг и его хвостовик между крышкой стеллажа и столешницей. Здесь на высоте от h 700 до 724 ничего не должно стоять: перенесите заводские проставки и крепёж до сверления."
+      }
+    },
+    "spacers": {
+      "name": "Spacer blocks",
+      "qty": "4",
+      "spec": "40 × 40 × 24, two layers of 12 mm plywood, between the shelf top and the desktop, outside the swept zone: x 370 d 35, x 640 d 35, x 775 d 35 and x 775 d 225. The desktop screws down to the shelf unit through them, with 4 × 50 screws from inside the cubbies.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "саморезы по дереву 4x30",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D0%B0%D0%BC%D0%BE%D1%80%D0%B5%D0%B7%D1%8B%20%D0%BF%D0%BE%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D1%83%204x30"
+        },
+        {
+          "store": "Ozon",
+          "query": "саморезы по дереву 4x50",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D0%B0%D0%BC%D0%BE%D1%80%D0%B5%D0%B7%D1%8B%20%D0%BF%D0%BE%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D1%83%204x50"
+        }
+      ],
+      "ru": {
+        "name": "Проставки",
+        "qty": "4 шт.",
+        "spec": "40 × 40 × 24, два слоя фанеры 12 мм, между крышкой стеллажа и столешницей, вне зоны хода: x 370 d 35, x 640 d 35, x 775 d 35 и x 775 d 225. Через них столешница крепится к стеллажу саморезами 4 × 50 изнутри ячеек."
+      }
+    },
+    "pivot": {
+      "name": "Pivot",
+      "qty": "1 set",
+      "spec": "M12 × 40 bolt pushed up from inside the top cubby through a Ø50 body washer and the shelf top at x 480, d 225. On it, bottom to top: a 2 mm PTFE washer, a 13 mm bronze sleeve the arm turns on, a 1 mm PTFE washer, a steel washer and a thin M12 nut. All of it stays below h 722, under the desktop.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "болт М12х40 DIN 933",
+          "url": "https://www.ozon.ru/search/?text=%D0%B1%D0%BE%D0%BB%D1%82%20%D0%9C12%D1%8540%20DIN%20933"
+        },
+        {
+          "store": "Ozon",
+          "query": "гайка М12 низкая DIN 439",
+          "url": "https://www.ozon.ru/search/?text=%D0%B3%D0%B0%D0%B9%D0%BA%D0%B0%20%D0%9C12%20%D0%BD%D0%B8%D0%B7%D0%BA%D0%B0%D1%8F%20DIN%20439"
+        },
+        {
+          "store": "Ozon",
+          "query": "шайба кузовная М12",
+          "url": "https://www.ozon.ru/search/?text=%D1%88%D0%B0%D0%B9%D0%B1%D0%B0%20%D0%BA%D1%83%D0%B7%D0%BE%D0%B2%D0%BD%D0%B0%D1%8F%20%D0%9C12"
+        },
+        {
+          "store": "Ozon",
+          "query": "втулка бронзовая 12х16",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D1%82%D1%83%D0%BB%D0%BA%D0%B0%20%D0%B1%D1%80%D0%BE%D0%BD%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F%2012%D1%8516"
+        },
+        {
+          "store": "AliExpress",
+          "query": "bronze bushing 12x16mm",
+          "url": "https://aliexpress.ru/wholesale?SearchText=bronze%20bushing%2012x16mm",
+          "query_ru": "бронзовая втулка 12х16",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D0%B1%D1%80%D0%BE%D0%BD%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%B2%D1%82%D1%83%D0%BB%D0%BA%D0%B0%2012%D1%8516"
+        },
+        {
+          "store": "Ozon",
+          "query": "фторопласт лист 2 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D1%82%D0%BE%D1%80%D0%BE%D0%BF%D0%BB%D0%B0%D1%81%D1%82%20%D0%BB%D0%B8%D1%81%D1%82%202%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "фторопласт лист 1 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D1%82%D0%BE%D1%80%D0%BE%D0%BF%D0%BB%D0%B0%D1%81%D1%82%20%D0%BB%D0%B8%D1%81%D1%82%201%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "фиксатор резьбы средний",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B8%D0%BA%D1%81%D0%B0%D1%82%D0%BE%D1%80%20%D1%80%D0%B5%D0%B7%D1%8C%D0%B1%D1%8B%20%D1%81%D1%80%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9"
+        }
+      ],
+      "ru": {
+        "name": "Ось",
+        "qty": "1 комплект",
+        "spec": "Болт М12 × 40 вставлен снизу из верхней ячейки через кузовную шайбу Ø50 и крышку стеллажа в точке x 480, d 225. На нём снизу вверх: фторопластовая шайба 2 мм, бронзовая втулка 13 мм, на которой вращается рычаг, фторопластовая шайба 1 мм, стальная шайба и низкая гайка М12. Всё ниже h 722, под столешницей."
+      }
+    },
+    "arm": {
+      "name": "Swing arm",
+      "qty": "1",
+      "spec": "Steel flat bar 50 × 10, 500 long, ends rounded R25, lying flat at h 702 to 712. Pivot hole 90 mm from the tail end; the tip, 380 mm from the pivot, carries the riser. It turns 90°: along the shelf top toward the parking spot in work mode, out under the desk’s right edge in game mode.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "полоса стальная 50х10",
+          "url": "https://www.ozon.ru/search/?text=%D0%BF%D0%BE%D0%BB%D0%BE%D1%81%D0%B0%20%D1%81%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%2050%D1%8510"
+        },
+        {
+          "store": "Ozon",
+          "query": "метчик М8",
+          "url": "https://www.ozon.ru/search/?text=%D0%BC%D0%B5%D1%82%D1%87%D0%B8%D0%BA%20%D0%9C8"
+        },
+        {
+          "store": "Ozon",
+          "query": "сверло по металлу 6.8 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D0%B2%D0%B5%D1%80%D0%BB%D0%BE%20%D0%BF%D0%BE%20%D0%BC%D0%B5%D1%82%D0%B0%D0%BB%D0%BB%D1%83%206.8%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "name": "Рычаг",
+        "qty": "1 шт.",
+        "spec": "Стальная полоса 50 × 10, длина 500, концы скруглены R25, лежит плашмя на h 702–712. Отверстие оси в 90 мм от хвостового конца; на конце, в 380 мм от оси, стоит стойка платформы. Поворачивается на 90°: в рабочем режиме лежит вдоль крышки стеллажа к парковке, в игровом выходит из-под правой кромки стола."
+      }
+    },
+    "tailpad": {
+      "name": "Tail pad",
+      "qty": "1",
+      "spec": "Caprolon block 30 × 30 on the arm’s tail with a PTFE glide on top, cut so it just touches the desktop underside (h 724). While the wheel hangs off the arm mid-swing, the tail presses up on the desktop, so the pivot doesn’t have to hold the arm level on its own.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "капролон лист 10 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BA%D0%B0%D0%BF%D1%80%D0%BE%D0%BB%D0%BE%D0%BD%20%D0%BB%D0%B8%D1%81%D1%82%2010%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "name": "Упор хвостовика",
+        "qty": "1 шт.",
+        "spec": "Брусок капролона 30 × 30 на хвостовике рычага с тефлоновым подпятником сверху, по высоте так, чтобы касался низа столешницы (h 724). Пока руль на полпути висит на рычаге, хвостовик упирается в столешницу снизу, и ось не держит рычаг в одиночку."
+      }
+    },
+    "riser": {
+      "name": "Riser",
+      "qty": "4 + 4",
+      "spec": "Four steel spacers Ø16 × 30 between the arm tip (h 712) and the plate (h 743), with M8 × 60 countersunk bolts down through the plate into M8 threads tapped in the arm. In game mode they stand just outside the desk’s right edge, 7 mm clear of it: this is how the arm under the desktop holds a plate on top of it.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "втулка дистанционная М8 30 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D1%82%D1%83%D0%BB%D0%BA%D0%B0%20%D0%B4%D0%B8%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%9C8%2030%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "AliExpress",
+          "query": "M8 spacer sleeve 30mm steel",
+          "url": "https://aliexpress.ru/wholesale?SearchText=M8%20spacer%20sleeve%2030mm%20steel",
+          "query_ru": "дистанционная втулка М8 30 мм",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D0%B4%D0%B8%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B2%D1%82%D1%83%D0%BB%D0%BA%D0%B0%20%D0%9C8%2030%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "винт М8х60 DIN 7991",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D0%B8%D0%BD%D1%82%20%D0%9C8%D1%8560%20DIN%207991"
+        }
+      ],
+      "ru": {
+        "name": "Стойка",
+        "qty": "4 + 4 шт.",
+        "spec": "Четыре стальные втулки Ø16 × 30 между концом рычага (h 712) и платформой (h 743), винты М8 × 60 с потайной головкой сверху через платформу в резьбу М8, нарезанную в рычаге. В игровом режиме они стоят сразу за правой кромкой стола, в 7 мм от неё: так рычаг под столешницей держит платформу над ней."
+      }
+    },
+    "plate": {
+      "name": "Wheel plate",
+      "qty": "1",
+      "spec": "Two layers of 12 mm birch plywood, 350 × 340, glued (h 743 to 767). In game mode it rests on the desktop with its front 70 mm out past the edge, under the rim; slots in the top layer and pockets in the bottom one take the V10’s clamp jaws. In work mode it sits over the free end of the shelf.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "фанера березовая 12 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B0%D0%BD%D0%B5%D1%80%D0%B0%20%D0%B1%D0%B5%D1%80%D0%B5%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F%2012%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "клей ПВА столярный D3",
+          "url": "https://www.ozon.ru/search/?text=%D0%BA%D0%BB%D0%B5%D0%B9%20%D0%9F%D0%92%D0%90%20%D1%81%D1%82%D0%BE%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B9%20D3"
+        }
+      ],
+      "ru": {
+        "name": "Платформа руля",
+        "qty": "1 шт.",
+        "spec": "Два слоя берёзовой фанеры 12 мм, 350 × 340, склеены (h 743–767). В игровом режиме лежит на столешнице и выступает за кромку на 70 мм, под ободом; пазы в верхнем слое и карманы в нижнем принимают губки струбцин V10. В рабочем режиме стоит над свободным краем стеллажа."
+      }
+    },
+    "glides": {
+      "name": "PTFE glides",
+      "qty": "5",
+      "spec": "Self-adhesive, Ø20. Four under the plate slide it across the desktop and onto the parking block; a thin one under the arm tip lets the parked arm rest on the shelf top.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "подпятник тефлоновый самоклеящийся 20 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BF%D0%BE%D0%B4%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D0%BA%20%D1%82%D0%B5%D1%84%D0%BB%D0%BE%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%81%D0%B0%D0%BC%D0%BE%D0%BA%D0%BB%D0%B5%D1%8F%D1%89%D0%B8%D0%B9%D1%81%D1%8F%2020%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "WB",
+          "query": "тефлоновые подпятники для мебели",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=%D1%82%D0%B5%D1%84%D0%BB%D0%BE%D0%BD%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BF%D0%BE%D0%B4%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D0%BA%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%B5%D0%B1%D0%B5%D0%BB%D0%B8"
+        }
+      ],
+      "ru": {
+        "name": "Тефлоновые подпятники",
+        "qty": "5 шт.",
+        "spec": "Самоклеящиеся, Ø20. Четыре под платформой, по ним она скользит по столешнице и на парковочный брусок; тонкий под концом рычага, на него рычаг опирается о крышку стеллажа на парковке."
+      }
+    },
+    "plunger": {
+      "name": "Index plunger M12",
+      "qty": "1",
+      "spec": "With rest lock and Ø8 pin, in an M12 insert at the plate’s back edge, centred, 25 mm in. Twist it up before you swing; at the game position it drops into the desk socket and holds the plate against steering forces.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "фиксатор пружинный индексный М12",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B8%D0%BA%D1%81%D0%B0%D1%82%D0%BE%D1%80%20%D0%BF%D1%80%D1%83%D0%B6%D0%B8%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B8%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%D0%BD%D1%8B%D0%B9%20%D0%9C12"
+        },
+        {
+          "store": "AliExpress",
+          "query": "index plunger M12 locking",
+          "url": "https://aliexpress.ru/wholesale?SearchText=index%20plunger%20M12%20locking",
+          "query_ru": "индексный плунжер М12",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D0%B8%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BB%D1%83%D0%BD%D0%B6%D0%B5%D1%80%20%D0%9C12"
+        },
+        {
+          "store": "Ozon",
+          "query": "вставка резьбовая М12 для дерева",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%80%D0%B5%D0%B7%D1%8C%D0%B1%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%9C12%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B0"
+        }
+      ],
+      "ru": {
+        "name": "Индексный фиксатор М12",
+        "qty": "1 шт.",
+        "spec": "С фиксацией в поднятом положении и штифтом Ø8, во вставке М12 у заднего края платформы по центру, в 25 мм от края. Перед поворотом поднимите и поверните; в игровом положении штифт входит в гнездо стола и держит платформу при рулении."
+      }
+    },
+    "socket": {
+      "name": "Desk socket",
+      "qty": "1",
+      "spec": "M10 threaded insert flush in the desktop at x 595, d 525, under the plunger in game mode. Mark it by dropping the pin with the plate in place.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "вставка резьбовая М10 для дерева",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%80%D0%B5%D0%B7%D1%8C%D0%B1%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%9C10%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B0"
+        }
+      ],
+      "ru": {
+        "name": "Гнездо в столешнице",
+        "qty": "1 шт.",
+        "spec": "Резьбовая вставка М10 заподлицо в столешнице в точке x 595, d 525, под фиксатором в игровом положении. Наметьте её, опустив штифт при установленной платформе."
+      }
+    },
+    "stops": {
+      "name": "Arm stops",
+      "qty": "2",
+      "spec": "Ø30 plywood pucks wrapped in rubber tape, 18 tall, that the arm’s side lands against at each end of the swing: one on the shelf top at x 394, d 131 (work), one screwed under the desktop at x 460, d 351 (game).",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "лента резиновая самоклеящаяся",
+          "url": "https://www.ozon.ru/search/?text=%D0%BB%D0%B5%D0%BD%D1%82%D0%B0%20%D1%80%D0%B5%D0%B7%D0%B8%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%81%D0%B0%D0%BC%D0%BE%D0%BA%D0%BB%D0%B5%D1%8F%D1%89%D0%B0%D1%8F%D1%81%D1%8F"
+        }
+      ],
+      "ru": {
+        "name": "Упоры рычага",
+        "qty": "2 шт.",
+        "spec": "Фанерные шайбы Ø30, обёрнутые резиновой лентой, высотой 18; в них рычаг упирается боком в конце хода: одна на крышке стеллажа в точке x 394, d 131 (работа), вторая прикручена под столешницей в точке x 460, d 351 (игра)."
+      }
+    },
+    "pad": {
+      "name": "Parking block",
+      "qty": "1",
+      "spec": "40 × 155, two layers of 18 mm plywood plus felt, exactly 40 tall so its top is level with the desktop (h 740), at the right end of the shelf top (x 10 to 50, d 100 to 255), clear of the arm’s sweep. A cup magnet in it holds a steel washer under the plate in work mode.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "фанера 18 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B0%D0%BD%D0%B5%D1%80%D0%B0%2018%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "войлок самоклеящийся лист",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D0%BE%D0%B9%D0%BB%D0%BE%D0%BA%20%D1%81%D0%B0%D0%BC%D0%BE%D0%BA%D0%BB%D0%B5%D1%8F%D1%89%D0%B8%D0%B9%D1%81%D1%8F%20%D0%BB%D0%B8%D1%81%D1%82"
+        },
+        {
+          "store": "Ozon",
+          "query": "магнит неодимовый с зенковкой 20 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BC%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%20%D0%BD%D0%B5%D0%BE%D0%B4%D0%B8%D0%BC%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%81%20%D0%B7%D0%B5%D0%BD%D0%BA%D0%BE%D0%B2%D0%BA%D0%BE%D0%B9%2020%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "name": "Парковочный брусок",
+        "qty": "1 шт.",
+        "spec": "40 × 155, два слоя фанеры 18 мм и войлок, высота ровно 40, верх вровень со столешницей (h 740), у правого края крышки стеллажа (x 10–50, d 100–255), вне зоны хода рычага. Магнит в нём держит стальную шайбу под платформой в рабочем режиме."
+      }
+    },
+    "wheel": {
+      "name": "PXN V10 wheel",
+      "qty": "yours",
+      "spec": "Base about 270 × 230 × 170 with a 280 mm rim, clamped to the plate. Game: base front flush with the desk’s right edge, centred on the desktop at d 525, rim centre about h 917, roughly 3 cm higher than clamped to the desk. Work: parked over the shelf’s free end, rim facing the wall 30 mm off it.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "PXN V10",
+          "url": "https://www.ozon.ru/search/?text=PXN%20V10"
+        }
+      ],
+      "ru": {
+        "name": "Руль PXN V10",
+        "qty": "ваш",
+        "spec": "База около 270 × 230 × 170, обод 280 мм, закреплена на платформе. Игра: передний край базы вровень с правой кромкой стола, по центру столешницы на d 525, центр обода около h 917, примерно на 3 см выше, чем на самом столе. Работа: стоит над свободным краем стеллажа, обод к стене, в 30 мм от неё."
+      }
+    },
+    "cables": {
+      "name": "Cables",
+      "qty": "1 set",
+      "spec": "USB and power from the back of the base along the plate, down through a hole in its front strip, along the arm in spiral wrap, and through a Ø35 grommet beside the pivot into the top cubby. The pivot only turns 90°, so a loose loop there is enough.",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "заглушка кабельная 35 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%B7%D0%B0%D0%B3%D0%BB%D1%83%D1%88%D0%BA%D0%B0%20%D0%BA%D0%B0%D0%B1%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%2035%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "спиральная оплетка 10 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D0%BF%D0%B8%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%BE%D0%BF%D0%BB%D0%B5%D1%82%D0%BA%D0%B0%2010%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "стяжки липучки для кабеля",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D1%82%D1%8F%D0%B6%D0%BA%D0%B8%20%D0%BB%D0%B8%D0%BF%D1%83%D1%87%D0%BA%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%B0%D0%B1%D0%B5%D0%BB%D1%8F"
+        }
+      ],
+      "ru": {
+        "name": "Кабели",
+        "qty": "1 комплект",
+        "spec": "USB и питание от задней стороны базы по платформе, вниз через отверстие в её переднем выступе, вдоль рычага в спиральной оплётке и через кабельную заглушку Ø35 рядом с осью в верхнюю ячейку. Ось поворачивается всего на 90°, поэтому там достаточно свободной петли."
+      }
+    }
+  },
+  "shopping": [
+    {
+      "group": "Swing arm and pivot",
+      "part": "arm",
+      "item": "Steel flat bar 50 × 10, 0.5 m",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "полоса стальная 50х10",
+          "url": "https://www.ozon.ru/search/?text=%D0%BF%D0%BE%D0%BB%D0%BE%D1%81%D0%B0%20%D1%81%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%2050%D1%8510"
+        }
+      ],
+      "ru": {
+        "group": "Рычаг и ось",
+        "item": "Стальная полоса 50 × 10, 0,5 м",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Swing arm and pivot",
+      "part": "arm",
+      "item": "M8 tap and Ø6.8 drill bit",
+      "qty": "1 + 1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "метчик М8",
+          "url": "https://www.ozon.ru/search/?text=%D0%BC%D0%B5%D1%82%D1%87%D0%B8%D0%BA%20%D0%9C8"
+        },
+        {
+          "store": "Ozon",
+          "query": "сверло по металлу 6.8 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D0%B2%D0%B5%D1%80%D0%BB%D0%BE%20%D0%BF%D0%BE%20%D0%BC%D0%B5%D1%82%D0%B0%D0%BB%D0%BB%D1%83%206.8%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Рычаг и ось",
+        "item": "Метчик М8 и сверло по металлу 6,8",
+        "qty": "1 + 1 шт."
+      }
+    },
+    {
+      "group": "Swing arm and pivot",
+      "part": "pivot",
+      "item": "Hex bolt M12 × 40",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "болт М12х40 DIN 933",
+          "url": "https://www.ozon.ru/search/?text=%D0%B1%D0%BE%D0%BB%D1%82%20%D0%9C12%D1%8540%20DIN%20933"
+        }
+      ],
+      "ru": {
+        "group": "Рычаг и ось",
+        "item": "Болт М12 × 40",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Swing arm and pivot",
+      "part": "pivot",
+      "item": "Thin nut M12 (DIN 439) and two M12 washers",
+      "qty": "1 + 2",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "гайка М12 низкая DIN 439",
+          "url": "https://www.ozon.ru/search/?text=%D0%B3%D0%B0%D0%B9%D0%BA%D0%B0%20%D0%9C12%20%D0%BD%D0%B8%D0%B7%D0%BA%D0%B0%D1%8F%20DIN%20439"
+        }
+      ],
+      "ru": {
+        "group": "Рычаг и ось",
+        "item": "Низкая гайка М12 (DIN 439) и две шайбы М12",
+        "qty": "1 + 2 шт."
+      }
+    },
+    {
+      "group": "Swing arm and pivot",
+      "part": "pivot",
+      "item": "Body washer M12, Ø50",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "шайба кузовная М12",
+          "url": "https://www.ozon.ru/search/?text=%D1%88%D0%B0%D0%B9%D0%B1%D0%B0%20%D0%BA%D1%83%D0%B7%D0%BE%D0%B2%D0%BD%D0%B0%D1%8F%20%D0%9C12"
+        }
+      ],
+      "ru": {
+        "group": "Рычаг и ось",
+        "item": "Кузовная шайба М12, Ø50",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Swing arm and pivot",
+      "part": "pivot",
+      "item": "Bronze bushing 12 × 16, cut to 13 mm",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "втулка бронзовая 12х16",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D1%82%D1%83%D0%BB%D0%BA%D0%B0%20%D0%B1%D1%80%D0%BE%D0%BD%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F%2012%D1%8516"
+        },
+        {
+          "store": "AliExpress",
+          "query": "bronze bushing 12x16mm",
+          "url": "https://aliexpress.ru/wholesale?SearchText=bronze%20bushing%2012x16mm",
+          "query_ru": "бронзовая втулка 12х16",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D0%B1%D1%80%D0%BE%D0%BD%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%B2%D1%82%D1%83%D0%BB%D0%BA%D0%B0%2012%D1%8516"
+        }
+      ],
+      "ru": {
+        "group": "Рычаг и ось",
+        "item": "Бронзовая втулка 12 × 16, отрезать 13 мм",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Swing arm and pivot",
+      "part": "pivot",
+      "item": "PTFE sheet 1 mm and 2 mm, for the washers",
+      "qty": "1 small piece each",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "фторопласт лист 2 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D1%82%D0%BE%D1%80%D0%BE%D0%BF%D0%BB%D0%B0%D1%81%D1%82%20%D0%BB%D0%B8%D1%81%D1%82%202%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "фторопласт лист 1 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D1%82%D0%BE%D1%80%D0%BE%D0%BF%D0%BB%D0%B0%D1%81%D1%82%20%D0%BB%D0%B8%D1%81%D1%82%201%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Рычаг и ось",
+        "item": "Фторопласт листовой 1 мм и 2 мм, на шайбы",
+        "qty": "по 1 небольшому листу"
+      }
+    },
+    {
+      "group": "Swing arm and pivot",
+      "part": "pivot",
+      "item": "Medium-strength thread locker",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "фиксатор резьбы средний",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B8%D0%BA%D1%81%D0%B0%D1%82%D0%BE%D1%80%20%D1%80%D0%B5%D0%B7%D1%8C%D0%B1%D1%8B%20%D1%81%D1%80%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9"
+        }
+      ],
+      "ru": {
+        "group": "Рычаг и ось",
+        "item": "Фиксатор резьбы средней прочности",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Swing arm and pivot",
+      "part": "tailpad",
+      "item": "Caprolon plate 10 mm",
+      "qty": "1 small piece",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "капролон лист 10 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BA%D0%B0%D0%BF%D1%80%D0%BE%D0%BB%D0%BE%D0%BD%20%D0%BB%D0%B8%D1%81%D1%82%2010%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Рычаг и ось",
+        "item": "Капролон листовой 10 мм",
+        "qty": "1 небольшой кусок"
+      }
+    },
+    {
+      "group": "Plate and lock",
+      "part": "riser",
+      "item": "Steel spacers Ø16 × 30 for M8",
+      "qty": "4",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "втулка дистанционная М8 30 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D1%82%D1%83%D0%BB%D0%BA%D0%B0%20%D0%B4%D0%B8%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%9C8%2030%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "AliExpress",
+          "query": "M8 spacer sleeve 30mm steel",
+          "url": "https://aliexpress.ru/wholesale?SearchText=M8%20spacer%20sleeve%2030mm%20steel",
+          "query_ru": "дистанционная втулка М8 30 мм",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D0%B4%D0%B8%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B2%D1%82%D1%83%D0%BB%D0%BA%D0%B0%20%D0%9C8%2030%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Платформа и фиксатор",
+        "item": "Стальные дистанционные втулки Ø16 × 30 под М8",
+        "qty": "4 шт."
+      }
+    },
+    {
+      "group": "Plate and lock",
+      "part": "riser",
+      "item": "Countersunk bolts M8 × 60 (DIN 7991)",
+      "qty": "4",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "винт М8х60 DIN 7991",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D0%B8%D0%BD%D1%82%20%D0%9C8%D1%8560%20DIN%207991"
+        }
+      ],
+      "ru": {
+        "group": "Платформа и фиксатор",
+        "item": "Винты М8 × 60 с потайной головкой (DIN 7991)",
+        "qty": "4 шт."
+      }
+    },
+    {
+      "group": "Plate and lock",
+      "part": "plate",
+      "item": "Birch plywood 12 mm: plate (2 × 350 × 340) and spacer blocks",
+      "qty": "1 small sheet",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "фанера березовая 12 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B0%D0%BD%D0%B5%D1%80%D0%B0%20%D0%B1%D0%B5%D1%80%D0%B5%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F%2012%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Платформа и фиксатор",
+        "item": "Берёзовая фанера 12 мм: платформа (2 × 350 × 340) и проставки",
+        "qty": "1 небольшой лист"
+      }
+    },
+    {
+      "group": "Plate and lock",
+      "part": "plate",
+      "item": "Wood glue PVA D3",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "клей ПВА столярный D3",
+          "url": "https://www.ozon.ru/search/?text=%D0%BA%D0%BB%D0%B5%D0%B9%20%D0%9F%D0%92%D0%90%20%D1%81%D1%82%D0%BE%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B9%20D3"
+        }
+      ],
+      "ru": {
+        "group": "Платформа и фиксатор",
+        "item": "Клей ПВА столярный D3",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Plate and lock",
+      "part": "glides",
+      "item": "Self-adhesive PTFE glides Ø20",
+      "qty": "5",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "подпятник тефлоновый самоклеящийся 20 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BF%D0%BE%D0%B4%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D0%BA%20%D1%82%D0%B5%D1%84%D0%BB%D0%BE%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%81%D0%B0%D0%BC%D0%BE%D0%BA%D0%BB%D0%B5%D1%8F%D1%89%D0%B8%D0%B9%D1%81%D1%8F%2020%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "WB",
+          "query": "тефлоновые подпятники для мебели",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=%D1%82%D0%B5%D1%84%D0%BB%D0%BE%D0%BD%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BF%D0%BE%D0%B4%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D0%BA%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%B5%D0%B1%D0%B5%D0%BB%D0%B8"
+        }
+      ],
+      "ru": {
+        "group": "Платформа и фиксатор",
+        "item": "Самоклеящиеся тефлоновые подпятники Ø20",
+        "qty": "5 шт."
+      }
+    },
+    {
+      "group": "Plate and lock",
+      "part": "plunger",
+      "item": "Index plunger M12 with rest lock, Ø8 pin",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "фиксатор пружинный индексный М12",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B8%D0%BA%D1%81%D0%B0%D1%82%D0%BE%D1%80%20%D0%BF%D1%80%D1%83%D0%B6%D0%B8%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B8%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%D0%BD%D1%8B%D0%B9%20%D0%9C12"
+        },
+        {
+          "store": "AliExpress",
+          "query": "index plunger M12 locking",
+          "url": "https://aliexpress.ru/wholesale?SearchText=index%20plunger%20M12%20locking",
+          "query_ru": "индексный плунжер М12",
+          "url_ru": "https://aliexpress.ru/wholesale?SearchText=%D0%B8%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BB%D1%83%D0%BD%D0%B6%D0%B5%D1%80%20%D0%9C12"
+        }
+      ],
+      "ru": {
+        "group": "Платформа и фиксатор",
+        "item": "Индексный фиксатор М12 с фиксацией, штифт Ø8",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Plate and lock",
+      "part": "plunger",
+      "item": "Threaded insert M12 for wood (plunger mount)",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "вставка резьбовая М12 для дерева",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%80%D0%B5%D0%B7%D1%8C%D0%B1%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%9C12%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B0"
+        }
+      ],
+      "ru": {
+        "group": "Платформа и фиксатор",
+        "item": "Резьбовая вставка М12 для дерева (под фиксатор)",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Plate and lock",
+      "part": "socket",
+      "item": "Threaded insert M10 for wood (desk socket)",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "вставка резьбовая М10 для дерева",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%80%D0%B5%D0%B7%D1%8C%D0%B1%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%9C10%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B0"
+        }
+      ],
+      "ru": {
+        "group": "Платформа и фиксатор",
+        "item": "Резьбовая вставка М10 для дерева (гнездо в столешнице)",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Parking, stops and spacers",
+      "part": "pad",
+      "item": "Plywood 18 mm: parking block and stop pucks",
+      "qty": "1 small piece",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "фанера 18 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%84%D0%B0%D0%BD%D0%B5%D1%80%D0%B0%2018%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Парковка, упоры и проставки",
+        "item": "Фанера 18 мм: парковочный брусок и шайбы упоров",
+        "qty": "1 небольшой кусок"
+      }
+    },
+    {
+      "group": "Parking, stops and spacers",
+      "part": "pad",
+      "item": "Self-adhesive felt sheet",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "войлок самоклеящийся лист",
+          "url": "https://www.ozon.ru/search/?text=%D0%B2%D0%BE%D0%B9%D0%BB%D0%BE%D0%BA%20%D1%81%D0%B0%D0%BC%D0%BE%D0%BA%D0%BB%D0%B5%D1%8F%D1%89%D0%B8%D0%B9%D1%81%D1%8F%20%D0%BB%D0%B8%D1%81%D1%82"
+        }
+      ],
+      "ru": {
+        "group": "Парковка, упоры и проставки",
+        "item": "Самоклеящийся войлок листом",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Parking, stops and spacers",
+      "part": "pad",
+      "item": "Countersunk cup magnet Ø20 + steel cup washer",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "магнит неодимовый с зенковкой 20 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%BC%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%20%D0%BD%D0%B5%D0%BE%D0%B4%D0%B8%D0%BC%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%81%20%D0%B7%D0%B5%D0%BD%D0%BA%D0%BE%D0%B2%D0%BA%D0%BE%D0%B9%2020%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Парковка, упоры и проставки",
+        "item": "Неодимовый магнит Ø20 с зенковкой и ответная шайба",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Parking, stops and spacers",
+      "part": "stops",
+      "item": "Self-adhesive rubber tape 3 mm",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "лента резиновая самоклеящаяся",
+          "url": "https://www.ozon.ru/search/?text=%D0%BB%D0%B5%D0%BD%D1%82%D0%B0%20%D1%80%D0%B5%D0%B7%D0%B8%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%81%D0%B0%D0%BC%D0%BE%D0%BA%D0%BB%D0%B5%D1%8F%D1%89%D0%B0%D1%8F%D1%81%D1%8F"
+        }
+      ],
+      "ru": {
+        "group": "Парковка, упоры и проставки",
+        "item": "Самоклеящаяся резиновая лента 3 мм",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Parking, stops and spacers",
+      "part": "spacers",
+      "item": "Wood screws 4 × 30 and 4 × 50",
+      "qty": "1 box each",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "саморезы по дереву 4x30",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D0%B0%D0%BC%D0%BE%D1%80%D0%B5%D0%B7%D1%8B%20%D0%BF%D0%BE%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D1%83%204x30"
+        },
+        {
+          "store": "Ozon",
+          "query": "саморезы по дереву 4x50",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D0%B0%D0%BC%D0%BE%D1%80%D0%B5%D0%B7%D1%8B%20%D0%BF%D0%BE%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D1%83%204x50"
+        }
+      ],
+      "ru": {
+        "group": "Парковка, упоры и проставки",
+        "item": "Саморезы по дереву 4 × 30 и 4 × 50",
+        "qty": "по 1 упаковке"
+      }
+    },
+    {
+      "group": "Cables",
+      "part": "cables",
+      "item": "Cable grommet Ø35",
+      "qty": "1",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "заглушка кабельная 35 мм",
+          "url": "https://www.ozon.ru/search/?text=%D0%B7%D0%B0%D0%B3%D0%BB%D1%83%D1%88%D0%BA%D0%B0%20%D0%BA%D0%B0%D0%B1%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%2035%20%D0%BC%D0%BC"
+        }
+      ],
+      "ru": {
+        "group": "Кабели",
+        "item": "Кабельная заглушка Ø35",
+        "qty": "1 шт."
+      }
+    },
+    {
+      "group": "Cables",
+      "part": "cables",
+      "item": "Spiral wrap 10 mm, 2 m + velcro cable ties",
+      "qty": "1 + 10",
+      "links": [
+        {
+          "store": "Ozon",
+          "query": "спиральная оплетка 10 мм",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D0%BF%D0%B8%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%BE%D0%BF%D0%BB%D0%B5%D1%82%D0%BA%D0%B0%2010%20%D0%BC%D0%BC"
+        },
+        {
+          "store": "Ozon",
+          "query": "стяжки липучки для кабеля",
+          "url": "https://www.ozon.ru/search/?text=%D1%81%D1%82%D1%8F%D0%B6%D0%BA%D0%B8%20%D0%BB%D0%B8%D0%BF%D1%83%D1%87%D0%BA%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%B0%D0%B1%D0%B5%D0%BB%D1%8F"
+        }
+      ],
+      "ru": {
+        "group": "Кабели",
+        "item": "Спиральная оплётка 10 мм, 2 м, и липучки для кабеля",
+        "qty": "1 + 10 шт."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "title": "Check your desk",
+      "text": "Everything below is set out from three numbers on the desk in your photo: 340 mm of free shelf top on the right, the desktop flush with the shelf’s left end, and a 24 mm gap between the shelf top and the desktop underside. The arm needs at least 15 mm of that gap. If yours differ, adjust the positions before you drill.",
+      "parts": [
+        "shelf",
+        "desktop"
+      ],
+      "ru": {
+        "title": "Проверьте стол",
+        "text": "Всё ниже размечено от трёх размеров стола с вашего фото: справа свободно 340 мм крышки стеллажа, столешница заподлицо с левым краем стеллажа, а между крышкой стеллажа и низом столешницы зазор 24 мм. Рычагу нужно не меньше 15 мм этого зазора. Если у вас иначе, пересчитайте разметку до сверления."
+      }
+    },
+    {
+      "step": 2,
+      "title": "Clear the swept zone",
+      "text": "Prop the desktop’s wall end on a box, free it from the shelf unit and slide the shelf unit out. Whatever joined them must stay out of the green zone the arm sweeps. Screw four 40 × 40 × 24 spacer blocks to the shelf top at the marked spots instead.",
+      "parts": [
+        "zone",
+        "spacers"
+      ],
+      "ru": {
+        "title": "Освободите зону хода",
+        "text": "Подоприте столешницу у стены коробкой, отсоедините её от стеллажа и выдвиньте стеллаж. Всё, что их соединяло, должно оказаться вне зелёной зоны хода рычага. Вместо этого прикрутите к крышке стеллажа четыре проставки 40 × 40 × 24 в отмеченных местах."
+      }
+    },
+    {
+      "step": 3,
+      "title": "Drill the shelf top",
+      "text": "Mark the pivot 480 mm from the shelf’s right end and 225 mm from the wall, and drill Ø12.5 straight through the top. Drill the Ø35 cable hole at x 450, d 150 and press in the grommet.",
+      "parts": [
+        "pivot",
+        "cables"
+      ],
+      "ru": {
+        "title": "Просверлите крышку стеллажа",
+        "text": "Наметьте ось в 480 мм от правого края стеллажа и в 225 мм от стены и просверлите крышку насквозь сверлом Ø12,5. Просверлите отверстие Ø35 под кабель в точке x 450, d 150 и вставьте заглушку."
+      }
+    },
+    {
+      "step": 4,
+      "title": "Make the arm",
+      "text": "Cut 500 mm of 50 × 10 steel flat bar and round both ends to R25. Drill Ø16 on the centre line 90 mm from one end: that end is the tail. At 440 and 480 mm from the tail end, drill Ø6.8 holes 12 mm each side of the centre line and tap them M8. Deburr everything.",
+      "parts": [
+        "arm"
+      ],
+      "ru": {
+        "title": "Сделайте рычаг",
+        "text": "Отрежьте 500 мм стальной полосы 50 × 10 и скруглите оба конца R25. Просверлите Ø16 по оси в 90 мм от одного конца: этот конец будет хвостовиком. На 440 и 480 мм от хвостового конца просверлите отверстия Ø6,8 в 12 мм по обе стороны от оси и нарежьте резьбу М8. Снимите заусенцы."
+      }
+    },
+    {
+      "step": 5,
+      "title": "Hang the arm on the pivot",
+      "text": "Push the M12 bolt up from inside the top cubby through the body washer and the shelf top. Stack the 2 mm PTFE washer, the bronze sleeve, the arm, the 1 mm PTFE washer, a steel washer and the thin nut. Tighten until the arm turns with two fingers, then lock the nut with thread locker. Screw the tail pad on and trim it until it stands 12 mm above the arm.",
+      "parts": [
+        "pivot",
+        "arm",
+        "tailpad"
+      ],
+      "ru": {
+        "title": "Установите рычаг на ось",
+        "text": "Вставьте болт М12 снизу из верхней ячейки через кузовную шайбу и крышку стеллажа. Наденьте фторопластовую шайбу 2 мм, бронзовую втулку, рычаг, фторопластовую шайбу 1 мм, стальную шайбу и низкую гайку. Затяните так, чтобы рычаг поворачивался двумя пальцами, и законтрите гайку фиксатором резьбы. Прикрутите упор хвостовика и подрежьте его, чтобы он возвышался над рычагом на 12 мм."
+      }
+    },
+    {
+      "step": 6,
+      "title": "Put the desk back together",
+      "text": "Slide the shelf unit back under the desktop with the arm turned along the shelf, and screw the desktop down through the spacer blocks from inside the cubbies. Glue and screw on the two stops where the arm’s side meets them: the work stop on the shelf top at x 394, d 131, the game stop under the desktop at x 460, d 351.",
+      "parts": [
+        "spacers",
+        "stops"
+      ],
+      "ru": {
+        "title": "Соберите стол обратно",
+        "text": "Задвиньте стеллаж под столешницу, развернув рычаг вдоль стеллажа, и прикрутите столешницу через проставки изнутри ячеек. Приклейте и прикрутите два упора там, где в них упирается рычаг: рабочий на крышке стеллажа в точке x 394, d 131, игровой под столешницей в точке x 460, d 351."
+      }
+    },
+    {
+      "step": 7,
+      "title": "Build the plate",
+      "text": "Cut two 350 × 340 pieces of 12 mm birch plywood. Set the V10 base on one, 70 mm back from a long edge and centred, and mark its clamp jaws. Cut slots for the jaws in that top piece and pockets under them in the other, then glue the two together and clamp overnight.",
+      "parts": [
+        "plate"
+      ],
+      "ru": {
+        "title": "Сделайте платформу",
+        "text": "Выпилите две детали 350 × 340 из берёзовой фанеры 12 мм. Поставьте базу V10 на одну из них в 70 мм от длинного края по центру и отметьте губки струбцин. Прорежьте под губки пазы в этой верхней детали и карманы под ними во второй, затем склейте детали и оставьте под прессом на ночь."
+      }
+    },
+    {
+      "step": 8,
+      "title": "Bolt the plate to the arm",
+      "text": "Swing the arm to the game stop and sit the plate on the desk: front edge 70 mm out past the desk’s right edge, centred 525 mm from the wall. Mark the four tapped holes from below, drill and countersink the plate, then bolt it down through the 30 mm spacers with the M8 × 60 bolts.",
+      "parts": [
+        "riser",
+        "plate"
+      ],
+      "ru": {
+        "title": "Прикрутите платформу к рычагу",
+        "text": "Поверните рычаг до игрового упора и положите платформу на стол: передний край выступает за правую кромку стола на 70 мм, центр в 525 мм от стены. Наметьте снизу четыре резьбовых отверстия, просверлите платформу с зенковкой и притяните её винтами М8 × 60 через втулки 30 мм."
+      }
+    },
+    {
+      "step": 9,
+      "title": "Fit the glides and the lock",
+      "text": "Stick four PTFE glides under the plate where it lies on the desk and the thin one under the arm tip. Fit the M12 insert at the plate’s back edge, centred, and screw the plunger in. With the plate on the game stop, drop the pin to mark the desk, then drill and set the M10 insert flush.",
+      "parts": [
+        "glides",
+        "plunger",
+        "socket"
+      ],
+      "ru": {
+        "title": "Наклейте подпятники и поставьте фиксатор",
+        "text": "Наклейте четыре тефлоновых подпятника под платформу там, где она лежит на столе, и тонкий под конец рычага. Вкрутите вставку М12 у заднего края платформы по центру и вверните фиксатор. Поставив рычаг к игровому упору, опустите штифт, чтобы наметить точку, затем просверлите столешницу и вкрутите вставку М10 заподлицо."
+      }
+    },
+    {
+      "step": 10,
+      "title": "Make the parking spot",
+      "text": "Glue two 40 × 155 pieces of 18 mm plywood and add felt until the block is exactly 40 mm tall, level with the desktop. Screw it to the shelf top 10 mm from the right end and 100 mm from the wall. Recess the cup magnet into it and fix the steel washer under the plate above it.",
+      "parts": [
+        "pad"
+      ],
+      "ru": {
+        "title": "Сделайте парковку",
+        "text": "Склейте две детали 40 × 155 из фанеры 18 мм и добавьте войлок, чтобы высота бруска была ровно 40 мм, вровень со столешницей. Прикрутите его к крышке стеллажа в 10 мм от правого края и в 100 мм от стены. Утопите в нём магнит и закрепите ответную шайбу под платформой над ним."
+      }
+    },
+    {
+      "step": 11,
+      "title": "Clamp the wheel",
+      "text": "Set the V10 base on the plate, its front flush with the desk’s right edge and centred, and tighten its own clamps with the jaws in the pockets. The plate’s front strip stays out under the rim.",
+      "parts": [
+        "wheel"
+      ],
+      "ru": {
+        "title": "Закрепите руль",
+        "text": "Поставьте базу V10 на платформу передним краем вровень с правой кромкой стола, по центру, и затяните её родные струбцины, губки в карманах. Передний выступ платформы остаётся под ободом."
+      }
+    },
+    {
+      "step": 12,
+      "title": "Route the cables",
+      "text": "Run USB and power from the back of the base along the plate’s side to its front strip, down through a Ø20 hole there, along the arm in spiral wrap and down through the grommet beside the pivot. Leave a loose loop at the pivot and check it at both ends of the swing.",
+      "parts": [
+        "cables"
+      ],
+      "ru": {
+        "title": "Проложите кабели",
+        "text": "Проведите USB и питание от задней стороны базы вдоль края платформы к её переднему выступу, вниз через отверстие Ø20 в нём, вдоль рычага в спиральной оплётке и в заглушку рядом с осью. Оставьте у оси свободную петлю и проверьте её в обоих крайних положениях."
+      }
+    },
+    {
+      "step": 13,
+      "title": "Test it",
+      "text": "Run five work-to-game cycles with one hand on the rim. The arm should land softly on each stop, the pin should drop straight into the desk socket, the plate shouldn’t rock when you turn the wheel hard, and the parked rim must stay clear of the wall.",
+      "parts": [],
+      "ru": {
+        "title": "Проверьте",
+        "text": "Сделайте пять циклов из рабочего режима в игровой и обратно, держа руль за обод. Рычаг должен мягко вставать на упоры, штифт сразу входить в гнездо, платформа не качаться при резком повороте руля, а обод на парковке не касаться стены."
+      }
+    }
+  ]
+}
